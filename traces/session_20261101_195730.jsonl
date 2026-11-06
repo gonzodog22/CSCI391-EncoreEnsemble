@@ -1,0 +1,6 @@
+{"ts": "2026-11-02T02:58:08.696745+00:00", "session_id": "20261101_195730", "event": "memory_read", "count": 1, "scores": [[0.4963503470148569]]}
+{"ts": "2026-11-02T02:58:10.179549+00:00", "session_id": "20261101_195730", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 448, "tokens_out": 206, "latency_ms": 1482, "cost": 0}
+{"ts": "2026-11-02T02:58:10.183427+00:00", "session_id": "20261101_195730", "event": "route", "message": "what is listenbrainz api limit?", "domains": ["memory"]}
+{"ts": "2026-11-02T02:58:11.417046+00:00", "session_id": "20261101_195730", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 390, "tokens_out": 239, "latency_ms": 1233, "cost": 0}
+{"ts": "2026-11-02T02:58:13.943298+00:00", "session_id": "20261101_195730", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 265, "tokens_out": 444, "latency_ms": 2517, "cost": 0}
+{"ts": "2026-11-02T02:58:14.319679+00:00", "session_id": "20261101_195730", "event": "memory_write", "action": "add"}

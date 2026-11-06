@@ -1,0 +1,15 @@
+{"ts": "2026-11-01T20:08:36.021320+00:00", "session_id": "20261101_130830", "event": "memory_read", "count": 2, "scores": [[0.9106511833847796], [0.48884887716333564]]}
+{"ts": "2026-11-01T20:08:40.572414+00:00", "session_id": "20261101_130830", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 421, "tokens_out": 418, "latency_ms": 4550, "cost": 0}
+{"ts": "2026-11-01T20:08:40.576128+00:00", "session_id": "20261101_130830", "event": "route", "message": "i hate pop music", "domains": ["library", "catalog"]}
+{"ts": "2026-11-01T20:08:43.144515+00:00", "session_id": "20261101_130830", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 2830, "tokens_out": 320, "latency_ms": 2568, "cost": 0}
+{"ts": "2026-11-01T20:08:47.110067+00:00", "session_id": "20261101_130830", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 1836, "tokens_out": 134, "latency_ms": 3963, "cost": 0}
+{"ts": "2026-11-01T20:09:04.995439+00:00", "session_id": "20261101_130830", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 1976, "tokens_out": 1137, "latency_ms": 17883, "cost": 0}
+{"ts": "2026-11-01T20:09:04.997910+00:00", "session_id": "20261101_130830", "event": "final", "status": "answered", "steps": 2}
+{"ts": "2026-11-01T20:09:21.036709+00:00", "session_id": "20261101_130830", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 436, "tokens_out": 254, "latency_ms": 3197, "cost": 0}
+{"ts": "2026-11-01T20:09:21.041238+00:00", "session_id": "20261101_130830", "event": "route", "message": "make me a 3 song playlist", "domains": ["library", "discovery", "catalog"]}
+{"ts": "2026-11-01T20:09:24.520031+00:00", "session_id": "20261101_130830", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 3627, "tokens_out": 415, "latency_ms": 3478, "cost": 0}
+{"ts": "2026-11-01T20:09:27.130513+00:00", "session_id": "20261101_130830", "event": "tool_call", "tool": "lb_radio", "args": {"prompt": "artist:(Tyler Childers)", "mode": "easy", "count": 3}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-01T20:09:30.348276+00:00", "session_id": "20261101_130830", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 3914, "tokens_out": 289, "latency_ms": 3217, "cost": 0}
+{"ts": "2026-11-01T20:09:39.471051+00:00", "session_id": "20261101_130830", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 647, "tokens_out": 381, "latency_ms": 4572, "cost": 0}
+{"ts": "2026-11-01T20:09:43.094229+00:00", "session_id": "20261101_130830", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 577, "tokens_out": 705, "latency_ms": 3617, "cost": 0}
+{"ts": "2026-11-01T20:09:43.448869+00:00", "session_id": "20261101_130830", "event": "memory_write", "action": "add"}

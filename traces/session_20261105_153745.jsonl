@@ -1,0 +1,10 @@
+{"ts": "2026-11-05T22:37:49.348089+00:00", "session_id": "20261105_153745", "event": "memory_read", "count": 1, "scores": [[0.538714584890425]]}
+{"ts": "2026-11-05T22:37:50.361728+00:00", "session_id": "20261105_153745", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 478, "tokens_out": 24, "latency_ms": 1012, "cost": 0.0001256}
+{"ts": "2026-11-05T22:37:50.365637+00:00", "session_id": "20261105_153745", "event": "route", "message": "who do i love?", "domains": ["listening", "memory"]}
+{"ts": "2026-11-05T22:37:51.578158+00:00", "session_id": "20261105_153745", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 2347, "tokens_out": 18, "latency_ms": 1212, "cost": 0.0004919}
+{"ts": "2026-11-05T22:37:52.331041+00:00", "session_id": "20261105_153745", "event": "tool_call", "tool": "get_feedback", "args": {"score": "love"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-05T22:37:53.753785+00:00", "session_id": "20261105_153745", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 2565, "tokens_out": 78, "latency_ms": 1422, "cost": 0.00035706}
+{"ts": "2026-11-05T22:37:53.925690+00:00", "session_id": "20261105_153745", "event": "final", "status": "answered", "steps": 2}
+{"ts": "2026-11-05T23:12:47.368684+00:00", "session_id": "20261105_153745", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 482, "tokens_out": 144, "latency_ms": 2313, "cost": 0.0002764}
+{"ts": "2026-11-05T23:12:49.526691+00:00", "session_id": "20261105_153745", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 499, "tokens_out": 187, "latency_ms": 2144, "cost": 0.00033355}
+{"ts": "2026-11-05T23:12:50.128926+00:00", "session_id": "20261105_153745", "event": "memory_write", "action": "add"}

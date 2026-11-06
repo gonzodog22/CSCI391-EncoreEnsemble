@@ -1,0 +1,13 @@
+{"ts": "2026-11-01T20:41:37.285471+00:00", "session_id": "20261101_134130", "event": "memory_read", "count": 1, "scores": [[0.6434957301001245]]}
+{"ts": "2026-11-01T20:41:41.434876+00:00", "session_id": "20261101_134130", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 444, "tokens_out": 389, "latency_ms": 4148, "cost": 0}
+{"ts": "2026-11-01T20:41:41.438876+00:00", "session_id": "20261101_134130", "event": "route", "message": "i hate pop music", "domains": ["memory"]}
+{"ts": "2026-11-01T20:41:44.801777+00:00", "session_id": "20261101_134130", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 1619, "tokens_out": 445, "latency_ms": 3362, "cost": 0}
+{"ts": "2026-11-01T20:41:44.806946+00:00", "session_id": "20261101_134130", "event": "tool_call", "tool": "note_preference", "args": {"query": "pop music", "sentiment": "hate"}, "success": false, "error_category": "input", "message": "Bad tool call note_preference -- note_preference() got an unexpected keyword argument 'query'"}
+{"ts": "2026-11-01T20:41:45.876765+00:00", "session_id": "20261101_134130", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 1653, "tokens_out": 95, "latency_ms": 1069, "cost": 0}
+{"ts": "2026-11-01T20:41:45.880263+00:00", "session_id": "20261101_134130", "event": "tool_call", "tool": "note_preference", "args": {"preference": "pop music", "sentiment": "hate"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-01T20:41:48.325890+00:00", "session_id": "20261101_134130", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 1685, "tokens_out": 137, "latency_ms": 2445, "cost": 0}
+{"ts": "2026-11-01T20:41:49.838331+00:00", "session_id": "20261101_134130", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 1991, "tokens_out": 79, "latency_ms": 1510, "cost": 0}
+{"ts": "2026-11-01T20:41:49.840716+00:00", "session_id": "20261101_134130", "event": "final", "status": "answered", "steps": 3}
+{"ts": "2026-11-01T20:51:04.337468+00:00", "session_id": "20261101_134130", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 484, "tokens_out": 311, "latency_ms": 3701, "cost": 0}
+{"ts": "2026-11-01T20:51:08.216999+00:00", "session_id": "20261101_134130", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 370, "tokens_out": 609, "latency_ms": 3874, "cost": 0}
+{"ts": "2026-11-01T20:51:08.585419+00:00", "session_id": "20261101_134130", "event": "memory_write", "action": "add"}

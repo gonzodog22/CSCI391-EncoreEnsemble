@@ -1,0 +1,4 @@
+{"ts": "2026-11-05T07:44:46.985460+00:00", "session_id": "20261105_004443", "event": "memory_read", "count": 2, "scores": [[0.4223852564437829], [0.35412295192329846]]}
+{"ts": "2026-11-05T07:44:54.250738+00:00", "session_id": "20261105_004443", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 449, "tokens_out": 419, "latency_ms": 7264, "cost": 0}
+{"ts": "2026-11-05T07:44:54.256854+00:00", "session_id": "20261105_004443", "event": "route", "message": "love Scared of Love by Juice Wrld", "domains": ["memory"]}
+{"ts": "2026-11-05T07:45:05.931764+00:00", "session_id": "20261105_004443", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 391, "tokens_out": 299, "latency_ms": 5119, "cost": 0}

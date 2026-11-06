@@ -1,0 +1,11 @@
+{"ts": "2026-11-05T23:36:46.771434+00:00", "session_id": "20261105_163615", "event": "memory_read", "count": 1, "scores": [[0.31741303516311165]]}
+{"ts": "2026-11-05T23:36:47.668162+00:00", "session_id": "20261105_163615", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 480, "tokens_out": 24, "latency_ms": 895, "cost": 0.000126}
+{"ts": "2026-11-05T23:36:47.674044+00:00", "session_id": "20261105_163615", "event": "route", "message": "lookup blink and get their fresh releases", "domains": ["catalog", "discovery"]}
+{"ts": "2026-11-05T23:36:48.898316+00:00", "session_id": "20261105_163615", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 3469, "tokens_out": 57, "latency_ms": 1223, "cost": 0.00076505}
+{"ts": "2026-11-05T23:36:51.027840+00:00", "session_id": "20261105_163615", "event": "tool_call", "tool": "lookup_artist", "args": {"name": "blink-182"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-05T23:36:51.680474+00:00", "session_id": "20261105_163615", "event": "tool_call", "tool": "get_fresh_releases", "args": {"days": 90, "when": "past"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-05T23:36:53.612998+00:00", "session_id": "20261105_163615", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 4370, "tokens_out": 193, "latency_ms": 1918, "cost": 0.00067749}
+{"ts": "2026-11-05T23:36:53.781400+00:00", "session_id": "20261105_163615", "event": "final", "status": "answered", "steps": 2}
+{"ts": "2026-11-05T23:37:07.847672+00:00", "session_id": "20261105_163615", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 616, "tokens_out": 191, "latency_ms": 1962, "cost": 0.00036195}
+{"ts": "2026-11-05T23:37:10.021506+00:00", "session_id": "20261105_163615", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 707, "tokens_out": 231, "latency_ms": 2165, "cost": 0.00043015}
+{"ts": "2026-11-05T23:37:10.633083+00:00", "session_id": "20261105_163615", "event": "memory_write", "action": "add"}

@@ -1,0 +1,11 @@
+{"ts": "2026-11-01T20:51:16.465481+00:00", "session_id": "20261101_135112", "event": "memory_read", "count": 2, "scores": [[0.6434659382511068], [0.6298315014229144]]}
+{"ts": "2026-11-01T20:51:17.907088+00:00", "session_id": "20261101_135112", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 444, "tokens_out": 173, "latency_ms": 1441, "cost": 0}
+{"ts": "2026-11-01T20:51:17.911067+00:00", "session_id": "20261101_135112", "event": "route", "message": "i hate pop music", "domains": ["none"]}
+{"ts": "2026-11-01T20:51:23.890858+00:00", "session_id": "20261101_135112", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 1695, "tokens_out": 776, "latency_ms": 5979, "cost": 0}
+{"ts": "2026-11-01T20:51:23.893714+00:00", "session_id": "20261101_135112", "event": "tool_call", "tool": "note_preference", "args": {"entity_id": "26b7d350-5928-4ed3-8e7e-4f0b8f3b8e7d", "entity_type": "recording", "score": -1, "reason": "User explicitly states hatred for pop music"}, "success": false, "error_category": "input", "message": "Tool isnt avalible for this request note_preference. Use a valid tool or call final_answer"}
+{"ts": "2026-11-01T20:51:26.334499+00:00", "session_id": "20261101_135112", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 1377, "tokens_out": 332, "latency_ms": 2440, "cost": 0}
+{"ts": "2026-11-01T20:51:48.669049+00:00", "session_id": "20261101_135112", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 2088, "tokens_out": 353, "latency_ms": 22332, "cost": 0}
+{"ts": "2026-11-01T20:51:48.671051+00:00", "session_id": "20261101_135112", "event": "final", "status": "answered", "steps": 2}
+{"ts": "2026-11-01T20:51:58.094490+00:00", "session_id": "20261101_135112", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 443, "tokens_out": 265, "latency_ms": 2701, "cost": 0}
+{"ts": "2026-11-01T20:52:00.684967+00:00", "session_id": "20261101_135112", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 321, "tokens_out": 303, "latency_ms": 2584, "cost": 0}
+{"ts": "2026-11-01T20:52:01.076428+00:00", "session_id": "20261101_135112", "event": "memory_write", "action": "add"}

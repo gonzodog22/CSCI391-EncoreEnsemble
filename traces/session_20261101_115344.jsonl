@@ -1,0 +1,6 @@
+{"ts": "2026-11-01T18:53:50.334492+00:00", "session_id": "20261101_115344", "event": "memory_read", "count": 1, "scores": [[0.20786739514339486]]}
+{"ts": "2026-11-01T18:53:51.953467+00:00", "session_id": "20261101_115344", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 422, "tokens_out": 134, "latency_ms": 1618, "cost": 0}
+{"ts": "2026-11-01T18:53:51.956829+00:00", "session_id": "20261101_115344", "event": "route", "message": "what happened last session?", "domains": ["memory"]}
+{"ts": "2026-11-01T18:53:54.060183+00:00", "session_id": "20261101_115344", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 387, "tokens_out": 445, "latency_ms": 2103, "cost": 0}
+{"ts": "2026-11-01T18:54:00.209117+00:00", "session_id": "20261101_115344", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 290, "tokens_out": 720, "latency_ms": 6139, "cost": 0}
+{"ts": "2026-11-01T18:54:00.576371+00:00", "session_id": "20261101_115344", "event": "memory_write", "action": "add"}

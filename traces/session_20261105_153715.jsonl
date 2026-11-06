@@ -1,0 +1,9 @@
+{"ts": "2026-11-05T22:37:19.107738+00:00", "session_id": "20261105_153715", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 477, "tokens_out": 26, "latency_ms": 1150, "cost": 0.0001279}
+{"ts": "2026-11-05T22:37:19.117043+00:00", "session_id": "20261105_153715", "event": "route", "message": "i love Zach Bryan", "domains": ["memory", "discovery", "catalog"]}
+{"ts": "2026-11-05T22:37:20.461671+00:00", "session_id": "20261105_153715", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 3691, "tokens_out": 31, "latency_ms": 1343, "cost": 0.00077695}
+{"ts": "2026-11-05T22:37:20.469601+00:00", "session_id": "20261105_153715", "event": "tool_call", "tool": "note_preference", "args": {"preference": "Zach Bryan (artist preference)", "sentiment": "love"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-05T22:37:22.104143+00:00", "session_id": "20261105_153715", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 3781, "tokens_out": 79, "latency_ms": 1633, "cost": 0.00041719}
+{"ts": "2026-11-05T22:37:22.288420+00:00", "session_id": "20261105_153715", "event": "final", "status": "answered", "steps": 2}
+{"ts": "2026-11-05T22:37:37.560156+00:00", "session_id": "20261105_153715", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 413, "tokens_out": 63, "latency_ms": 1389, "cost": 0.00016135}
+{"ts": "2026-11-05T22:37:38.412769+00:00", "session_id": "20261105_153715", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 346, "tokens_out": 25, "latency_ms": 844, "cost": 0.00010045}
+{"ts": "2026-11-05T22:37:39.230823+00:00", "session_id": "20261105_153715", "event": "memory_write", "action": "add"}

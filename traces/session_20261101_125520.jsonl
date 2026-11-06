@@ -1,0 +1,11 @@
+{"ts": "2026-11-01T19:55:49.469922+00:00", "session_id": "20261101_125520", "event": "memory_read", "count": 1, "scores": [[0.9398128601636541]]}
+{"ts": "2026-11-01T19:55:51.330269+00:00", "session_id": "20261101_125520", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 423, "tokens_out": 177, "latency_ms": 1859, "cost": 0}
+{"ts": "2026-11-01T19:55:51.333975+00:00", "session_id": "20261101_125520", "event": "route", "message": "what are my loved songs?", "domains": ["listening"]}
+{"ts": "2026-11-01T19:55:52.146908+00:00", "session_id": "20261101_125520", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 1460, "tokens_out": 79, "latency_ms": 812, "cost": 0}
+{"ts": "2026-11-01T19:55:53.901798+00:00", "session_id": "20261101_125520", "event": "tool_call", "tool": "get_feedback", "args": {"score": "love"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-01T19:55:55.916987+00:00", "session_id": "20261101_125520", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 1571, "tokens_out": 267, "latency_ms": 2014, "cost": 0}
+{"ts": "2026-11-01T19:56:00.691073+00:00", "session_id": "20261101_125520", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 2008, "tokens_out": 187, "latency_ms": 4771, "cost": 0}
+{"ts": "2026-11-01T19:56:00.692885+00:00", "session_id": "20261101_125520", "event": "final", "status": "answered", "steps": 2}
+{"ts": "2026-11-01T19:56:09.505122+00:00", "session_id": "20261101_125520", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 533, "tokens_out": 328, "latency_ms": 1630, "cost": 0}
+{"ts": "2026-11-01T19:56:16.793894+00:00", "session_id": "20261101_125520", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 430, "tokens_out": 516, "latency_ms": 7282, "cost": 0}
+{"ts": "2026-11-01T19:56:17.157108+00:00", "session_id": "20261101_125520", "event": "memory_write", "action": "add"}

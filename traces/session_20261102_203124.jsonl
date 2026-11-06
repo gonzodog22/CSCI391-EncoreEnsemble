@@ -1,0 +1,9 @@
+{"ts": "2026-11-03T03:31:35.891929+00:00", "session_id": "20261102_203124", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 449, "tokens_out": 146, "latency_ms": 2181, "cost": 0}
+{"ts": "2026-11-03T03:31:35.895858+00:00", "session_id": "20261102_203124", "event": "route", "message": "what is the weather like in missoula?", "domains": ["none"]}
+{"ts": "2026-11-03T03:31:37.560724+00:00", "session_id": "20261102_203124", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 1442, "tokens_out": 253, "latency_ms": 1664, "cost": 0}
+{"ts": "2026-11-03T03:31:41.502650+00:00", "session_id": "20261102_203124", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 1949, "tokens_out": 141, "latency_ms": 3937, "cost": 0}
+{"ts": "2026-11-03T03:31:46.644644+00:00", "session_id": "20261102_203124", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 2181, "tokens_out": 160, "latency_ms": 5140, "cost": 0}
+{"ts": "2026-11-03T03:31:46.646563+00:00", "session_id": "20261102_203124", "event": "final", "status": "answered", "steps": 2}
+{"ts": "2026-11-03T03:31:56.726065+00:00", "session_id": "20261102_203124", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 481, "tokens_out": 230, "latency_ms": 2204, "cost": 0}
+{"ts": "2026-11-03T03:31:59.467171+00:00", "session_id": "20261102_203124", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 379, "tokens_out": 453, "latency_ms": 2734, "cost": 0}
+{"ts": "2026-11-03T03:31:59.922854+00:00", "session_id": "20261102_203124", "event": "memory_write", "action": "add"}

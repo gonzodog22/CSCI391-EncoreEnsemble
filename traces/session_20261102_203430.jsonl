@@ -1,0 +1,8 @@
+{"ts": "2026-11-03T03:34:33.531549+00:00", "session_id": "20261102_203430", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 447, "tokens_out": 116, "latency_ms": 1203, "cost": 0}
+{"ts": "2026-11-03T03:34:33.536472+00:00", "session_id": "20261102_203430", "event": "route", "message": "Delete my playlist called Road Trip.", "domains": ["library", "catalog"]}
+{"ts": "2026-11-03T03:34:35.710187+00:00", "session_id": "20261102_203430", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 2990, "tokens_out": 293, "latency_ms": 2173, "cost": 0}
+{"ts": "2026-11-03T03:34:36.277699+00:00", "session_id": "20261102_203430", "event": "tool_call", "tool": "find_playlists", "args": {}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-03T03:34:37.916779+00:00", "session_id": "20261102_203430", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 3677, "tokens_out": 395, "latency_ms": 1638, "cost": 0}
+{"ts": "2026-11-03T03:34:47.623574+00:00", "session_id": "20261102_203430", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 2985, "tokens_out": 661, "latency_ms": 9704, "cost": 0}
+{"ts": "2026-11-03T03:35:40.917069+00:00", "session_id": "20261102_203430", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 3848, "tokens_out": 651, "latency_ms": 53290, "cost": 0}
+{"ts": "2026-11-03T03:35:40.919408+00:00", "session_id": "20261102_203430", "event": "final", "status": "answered", "steps": 3}

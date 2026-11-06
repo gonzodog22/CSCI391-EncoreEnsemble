@@ -1,0 +1,24 @@
+{"ts": "2026-11-02T03:02:56.707115+00:00", "session_id": "20261101_200247", "event": "memory_read", "count": 3, "scores": [[0.8461769430047323], [0.5134035328724993], [0.40510333220671724]]}
+{"ts": "2026-11-02T03:03:06.851422+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 449, "tokens_out": 196, "latency_ms": 10143, "cost": 0}
+{"ts": "2026-11-02T03:03:06.854976+00:00", "session_id": "20261101_200247", "event": "route", "message": "what is the listenbrainz api limit?", "domains": ["memory"]}
+{"ts": "2026-11-02T03:03:13.114220+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 2247, "tokens_out": 270, "latency_ms": 6256, "cost": 0}
+{"ts": "2026-11-02T03:03:17.909651+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 2491, "tokens_out": 200, "latency_ms": 4794, "cost": 0}
+{"ts": "2026-11-02T03:03:17.911591+00:00", "session_id": "20261101_200247", "event": "final", "status": "answered", "steps": 1}
+{"ts": "2026-11-02T03:04:01.283736+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 475, "tokens_out": 166, "latency_ms": 1463, "cost": 0}
+{"ts": "2026-11-02T03:04:01.287163+00:00", "session_id": "20261101_200247", "event": "route", "message": "what is the max time in the past listenbrainz will allow a release to be searched?", "domains": ["memory"]}
+{"ts": "2026-11-02T03:04:02.566957+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 2279, "tokens_out": 87, "latency_ms": 1279, "cost": 0}
+{"ts": "2026-11-02T03:04:02.808476+00:00", "session_id": "20261101_200247", "event": "tool_call", "tool": "search_music_knowledge", "args": {"query": "ListenBrainz search time limit for releases"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-02T03:04:04.353069+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 64, "tokens_out": 159, "latency_ms": 1544, "cost": 0}
+{"ts": "2026-11-02T03:04:04.355122+00:00", "session_id": "20261101_200247", "event": "compress", "tokens_before": 2121, "tokens_after": 2196}
+{"ts": "2026-11-02T03:04:10.977834+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 3134, "tokens_out": 609, "latency_ms": 6622, "cost": 0}
+{"ts": "2026-11-02T03:04:22.108081+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 4060, "tokens_out": 407, "latency_ms": 11128, "cost": 0}
+{"ts": "2026-11-02T03:04:22.109954+00:00", "session_id": "20261101_200247", "event": "final", "status": "answered", "steps": 2}
+{"ts": "2026-11-02T03:05:04.882836+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 483, "tokens_out": 296, "latency_ms": 1715, "cost": 0}
+{"ts": "2026-11-02T03:05:04.885998+00:00", "session_id": "20261101_200247", "event": "route", "message": "If i delete a play form my listenbrainz history is it gone right away?", "domains": ["memory"]}
+{"ts": "2026-11-02T03:05:07.667638+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 88, "tokens_out": 201, "latency_ms": 2781, "cost": 0}
+{"ts": "2026-11-02T03:05:07.669968+00:00", "session_id": "20261101_200247", "event": "compress", "tokens_before": 2602, "tokens_after": 2309}
+{"ts": "2026-11-02T03:05:08.593888+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 3243, "tokens_out": 62, "latency_ms": 923, "cost": 0}
+{"ts": "2026-11-02T03:05:08.782165+00:00", "session_id": "20261101_200247", "event": "tool_call", "tool": "search_music_knowledge", "args": {"query": "deleting listens from ListenBrainz history"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-02T03:05:11.383901+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 4036, "tokens_out": 330, "latency_ms": 2601, "cost": 0}
+{"ts": "2026-11-02T03:05:21.522633+00:00", "session_id": "20261101_200247", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 5167, "tokens_out": 198, "latency_ms": 10136, "cost": 0}
+{"ts": "2026-11-02T03:05:21.524595+00:00", "session_id": "20261101_200247", "event": "final", "status": "answered", "steps": 2}

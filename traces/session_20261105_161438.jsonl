@@ -1,0 +1,7 @@
+{"ts": "2026-11-05T23:14:48.826958+00:00", "session_id": "20261105_161438", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 478, "tokens_out": 21, "latency_ms": 847, "cost": 0.00012185}
+{"ts": "2026-11-05T23:14:48.831960+00:00", "session_id": "20261105_161438", "event": "route", "message": "who is T swift?", "domains": ["none"]}
+{"ts": "2026-11-05T23:14:50.148868+00:00", "session_id": "20261105_161438", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 1541, "tokens_out": 77, "latency_ms": 1316, "cost": 0.00040445}
+{"ts": "2026-11-05T23:14:50.317133+00:00", "session_id": "20261105_161438", "event": "final", "status": "answered", "steps": 1}
+{"ts": "2026-11-05T23:15:02.197443+00:00", "session_id": "20261105_161438", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 348, "tokens_out": 56, "latency_ms": 1457, "cost": 0.0001396}
+{"ts": "2026-11-05T23:15:03.570038+00:00", "session_id": "20261105_161438", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 274, "tokens_out": 89, "latency_ms": 1363, "cost": 0.00016605}
+{"ts": "2026-11-05T23:15:04.049386+00:00", "session_id": "20261105_161438", "event": "memory_write", "action": "add"}

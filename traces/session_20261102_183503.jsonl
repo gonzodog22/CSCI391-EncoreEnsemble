@@ -1,0 +1,14 @@
+{"ts": "2026-11-03T01:35:16.612997+00:00", "session_id": "20261102_183503", "event": "memory_read", "count": 2, "scores": [[0.7572133556672576], [0.2925531873148594]]}
+{"ts": "2026-11-03T01:35:18.633595+00:00", "session_id": "20261102_183503", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 451, "tokens_out": 399, "latency_ms": 2019, "cost": 0}
+{"ts": "2026-11-03T01:35:18.636880+00:00", "session_id": "20261102_183503", "event": "route", "message": "who is ABBA? i think i really like them", "domains": ["catalog", "memory"]}
+{"ts": "2026-11-03T01:35:19.832022+00:00", "session_id": "20261102_183503", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 3318, "tokens_out": 216, "latency_ms": 1191, "cost": 0}
+{"ts": "2026-11-03T01:35:21.874003+00:00", "session_id": "20261102_183503", "event": "tool_call", "tool": "lookup_artist", "args": {"name": "ABBA"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-03T01:35:24.378719+00:00", "session_id": "20261102_183503", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 3826, "tokens_out": 153, "latency_ms": 2504, "cost": 0}
+{"ts": "2026-11-03T01:35:24.382077+00:00", "session_id": "20261102_183503", "event": "tool_call", "tool": "note_preference", "args": {"preference": "ABBA", "sentiment": "love"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-03T01:35:26.260081+00:00", "session_id": "20261102_183503", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 3858, "tokens_out": 327, "latency_ms": 1878, "cost": 0}
+{"ts": "2026-11-03T01:35:30.106663+00:00", "session_id": "20261102_183503", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 3297, "tokens_out": 233, "latency_ms": 3845, "cost": 0}
+{"ts": "2026-11-03T01:35:37.922354+00:00", "session_id": "20261102_183503", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 3720, "tokens_out": 486, "latency_ms": 7813, "cost": 0}
+{"ts": "2026-11-03T01:35:37.925360+00:00", "session_id": "20261102_183503", "event": "final", "status": "answered", "steps": 4}
+{"ts": "2026-11-03T01:35:41.005586+00:00", "session_id": "20261102_183503", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 780, "tokens_out": 362, "latency_ms": 2690, "cost": 0}
+{"ts": "2026-11-03T01:35:42.601726+00:00", "session_id": "20261102_183503", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 671, "tokens_out": 379, "latency_ms": 1588, "cost": 0}
+{"ts": "2026-11-03T01:35:42.981370+00:00", "session_id": "20261102_183503", "event": "memory_write", "action": "add"}

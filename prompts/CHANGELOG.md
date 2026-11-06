@@ -1,0 +1,16 @@
+# System prompt changelog
+
+## v1
+- Initial version.
+
+## v1.1
+- Added tool definitions overtime while working through the first half of schema and tools.
+## v1.2
+- Updated to include heads-up reminders about memory injection. ex: "relevant past sessions"
+- Added "NEVER reply in plain text". The model was skipping formatting on its responses. Possibly due to the cheap model not being very bright.
+## v1.3
+- Removed "find_playlists before create_playlist". create_playlist checks for duplicates itself.
+- Added a section for the "Long-term preferences".
+- Updated the rule that helps decypher which tool to use over another to match the current setup; more clear and concise.
+- Corrected spelling errors
+- Added the rule for the model to determine if a write succeded only by the result of the call.

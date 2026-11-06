@@ -1,0 +1,1 @@
+{"ts": "2026-11-01T19:50:32.903741+00:00", "session_id": "20261101_125029", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 530, "tokens_out": 263, "latency_ms": 3148, "cost": 0}

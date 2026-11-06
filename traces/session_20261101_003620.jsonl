@@ -1,0 +1,8 @@
+{"ts": "2026-11-01T06:36:23.863409+00:00", "session_id": "20261101_003620", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 429, "tokens_out": 212, "latency_ms": 1482, "cost": 0}
+{"ts": "2026-11-01T06:36:23.867192+00:00", "session_id": "20261101_003620", "event": "route", "message": "who is the artist of the last song i listened to?", "domains": ["listening", "catalog"]}
+{"ts": "2026-11-01T06:36:24.901895+00:00", "session_id": "20261101_003620", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 2461, "tokens_out": 190, "latency_ms": 1034, "cost": 0}
+{"ts": "2026-11-01T06:36:25.479153+00:00", "session_id": "20261101_003620", "event": "tool_call", "tool": "get_recent_listens", "args": {"count": 1}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-01T06:36:26.826003+00:00", "session_id": "20261101_003620", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 2529, "tokens_out": 170, "latency_ms": 1346, "cost": 0}
+{"ts": "2026-11-01T06:37:14.306052+00:00", "session_id": "20261101_003620", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 1765, "tokens_out": 133, "latency_ms": 47478, "cost": 0}
+{"ts": "2026-11-01T06:37:14.308139+00:00", "session_id": "20261101_003620", "event": "final", "status": "answered", "steps": 2}
+{"ts": "2026-11-01T06:37:22.660404+00:00", "session_id": "20261101_003620", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 458, "tokens_out": 161, "latency_ms": 1091, "cost": 0}

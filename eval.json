@@ -1,0 +1,22 @@
+[
+    {"question": "Where do I get the token that lets an app send my plays?", "answer": "https://listenbrainz.org/settings/"},
+    {"question": "Will I see my private playlists if I call the playlists endpoint with my token?", "answer": "private playlists as well as public playlists"},
+    {"question": "What are the mode settings for the lb radio feature?", "answer": "easy, medium or hard."},
+    {"question": "What error do I get when I send too many requests through the API?", "answer": "429: Too Many Requests"},
+    {"question": "What format deos a new playlist need to be sent in?", "answer": "JSPF format with MusicBrainz extensions"},
+    {"question": "How much of a song has to play before ListenBrainz should count it?", "answer": "half the track or 4 minutes of the track"},
+    {"question": "How far back can the new-music feed look?", "answer": "Default 14. Max 90."},
+    {"question": "How many calls a second does the API allow?", "answer": "never make more than ONE call per second"},
+    {"question": "What does MusicBrainz send back when it throttles me?", "answer": "503 Service Unavailable"},
+    {"question": "How do I force an exact-name match when searching MusicBrainz?", "answer": "surround your search with double quotes"},
+    {"question": "Is an API key needed for MusicBrainz?", "answer": "you must have a meaningful user-agent string"},
+    {"question": "Which country style is basically hip-hop with a twang?", "answer": "BRO COUNTRY"},
+    {"question": "Which country style is raw-sounding and from the mid-southwest", "answer": "RED DIRT COUNTRY"},
+    {"question": "How fast can one IP address query MusicBrainz before it's blocked?", "answer": "(on average) 1 request per second"},
+    {"question": "Should I ever put my token in a log, URL, tool result, or a model prompt?", "answer": "do not include them in URLs, logs, model prompts, or tool results"},
+    {"question": "If I delete a play from my history, is it gone right away?", "answer": "is scheduled for deletion"},
+    {"question": "What's it called when a rapper makes up lyrics on the spot?", "answer": "FREESTYLE"},
+    {"question": "What kind of music should I play at the gym?", "answer": "WORKOUT MUSIC"},
+    {"question": "What is an Album?", "answer": "A collection of songs released together as a musical piece."},
+    {"question": "How can I tell if my ListenBrainz token still works?", "answer": "Check whether a User Token is a valid entry"}
+]

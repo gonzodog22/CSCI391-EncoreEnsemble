@@ -1,0 +1,10 @@
+{"ts": "2026-11-06T02:43:41.216086+00:00", "session_id": "20261105_194331", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 481, "tokens_out": 23, "latency_ms": 1118, "cost": 0.00012495}
+{"ts": "2026-11-06T02:43:41.222311+00:00", "session_id": "20261105_194331", "event": "route", "message": "export my ragaee playlist to spotify", "domains": ["catalog", "library"]}
+{"ts": "2026-11-06T02:43:42.453652+00:00", "session_id": "20261105_194331", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 4072, "tokens_out": 15, "latency_ms": 1230, "cost": 0.00083315}
+{"ts": "2026-11-06T02:43:43.019543+00:00", "session_id": "20261105_194331", "event": "tool_call", "tool": "find_playlists", "args": {}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-06T02:43:44.598882+00:00", "session_id": "20261105_194331", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 5059, "tokens_out": 47, "latency_ms": 1575, "cost": 0.00063279}
+{"ts": "2026-11-06T02:44:07.923679+00:00", "session_id": "20261105_194331", "event": "approval", "tool": "export_playlist", "args": {"playlist_mbid": "0d44fe94-777d-4c9f-9dc9-3a898d727555", "service": "spotify"}, "success": true, "message": "user approved the write"}
+{"ts": "2026-11-06T02:44:10.722391+00:00", "session_id": "20261105_194331", "event": "tool_call", "tool": "export_playlist", "args": {"playlist_mbid": "0d44fe94-777d-4c9f-9dc9-3a898d727555", "service": "spotify"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-06T02:44:12.255082+00:00", "session_id": "20261105_194331", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 5258, "tokens_out": 92, "latency_ms": 1532, "cost": 0.00054452}
+{"ts": "2026-11-06T02:44:12.370060+00:00", "session_id": "20261105_194331", "event": "final", "status": "answered", "steps": 3}
+{"ts": "2026-11-06T02:46:59.827980+00:00", "session_id": "20261105_194331", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 607, "tokens_out": 118, "latency_ms": 1564, "cost": 0.0002689}

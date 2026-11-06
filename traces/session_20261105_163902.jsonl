@@ -1,0 +1,11 @@
+{"ts": "2026-11-05T23:39:05.082201+00:00", "session_id": "20261105_163902", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 481, "tokens_out": 21, "latency_ms": 974, "cost": 0.00012245}
+{"ts": "2026-11-05T23:39:05.087799+00:00", "session_id": "20261105_163902", "event": "route", "message": "lookup blink and get their top_recordings", "domains": ["catalog"]}
+{"ts": "2026-11-05T23:39:06.067556+00:00", "session_id": "20261105_163902", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 2570, "tokens_out": 18, "latency_ms": 978, "cost": 9.874e-05}
+{"ts": "2026-11-05T23:39:09.200382+00:00", "session_id": "20261105_163902", "event": "tool_call", "tool": "lookup_artist", "args": {"name": "blink"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-05T23:39:10.218667+00:00", "session_id": "20261105_163902", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 2851, "tokens_out": 50, "latency_ms": 1017, "cost": 0.00019494}
+{"ts": "2026-11-05T23:39:11.026312+00:00", "session_id": "20261105_163902", "event": "tool_call", "tool": "get_top_recordings_for_artist", "args": {"artist_mbid": "a613bfaa-9091-4ed8-9cf1-6c70d761edca", "count": 10}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-05T23:39:13.594355+00:00", "session_id": "20261105_163902", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 3564, "tokens_out": 243, "latency_ms": 2567, "cost": 0.00039447}
+{"ts": "2026-11-05T23:39:13.747985+00:00", "session_id": "20261105_163902", "event": "final", "status": "answered", "steps": 3}
+{"ts": "2026-11-05T23:39:22.293177+00:00", "session_id": "20261105_163902", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 608, "tokens_out": 175, "latency_ms": 1897, "cost": 0.00034035}
+{"ts": "2026-11-05T23:39:23.827500+00:00", "session_id": "20261105_163902", "event": "llm_call", "model": "openai/gpt-5.4-nano", "tier": "cheap", "tokens_in": 672, "tokens_out": 115, "latency_ms": 1525, "cost": 0.00027815}
+{"ts": "2026-11-05T23:39:24.305778+00:00", "session_id": "20261105_163902", "event": "memory_write", "action": "add"}

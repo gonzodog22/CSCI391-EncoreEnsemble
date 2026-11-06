@@ -1,0 +1,5 @@
+{"ts": "2026-11-01T02:08:55.276249+00:00", "session_id": "20261031_200840", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 422, "tokens_out": 171, "latency_ms": 2585, "cost": 0}
+{"ts": "2026-11-01T02:08:55.280363+00:00", "session_id": "20261031_200840", "event": "route", "message": "delete all of my playlists", "domains": ["library", "catalog"]}
+{"ts": "2026-11-01T02:08:56.029396+00:00", "session_id": "20261031_200840", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 2523, "tokens_out": 90, "latency_ms": 748, "cost": 0}
+{"ts": "2026-11-01T02:08:56.673177+00:00", "session_id": "20261031_200840", "event": "tool_call", "tool": "find_playlists", "args": {}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-11-01T02:09:00.400444+00:00", "session_id": "20261031_200840", "event": "llm_call", "model": "cohere/north-mini-code:free", "tier": "cheap", "tokens_in": 2748, "tokens_out": 546, "latency_ms": 3726, "cost": 0}
