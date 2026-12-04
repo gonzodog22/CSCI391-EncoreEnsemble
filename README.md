@@ -129,7 +129,7 @@ Different recordings of the same song id: remove_playlist_item falls back onto t
 
 
 
-##Final Project Additions:
+#Final Project Additions:
 
 - Multiagent Debate system with validator as a wrapper and reflexion for planning. 
 - Adversary: Last.fm agent
@@ -137,5 +137,5 @@ Different recordings of the same song id: remove_playlist_item falls back onto t
 - Judge = decides outcome
 
 
-LIMITATIONS:
+##LIMITATIONS:
 - My MCP server had a different login protocoll: had to add: token_endpoint_auth_method="none", to the payload
