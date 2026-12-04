@@ -126,3 +126,16 @@ Cheap model choosing tools: When deciding what tool to choose, even with explici
 Model Quirk: When implementing episodic memory, i noticed that the model wrote calls as plain json text, so summarize_session now accepts both depending on what the model chooses.
 
 Different recordings of the same song id: remove_playlist_item falls back onto the title now if it can't find the song with a specific id in a playlist.
+
+
+
+##Final Project Additions:
+
+- Multiagent Debate system with validator as a wrapper and reflexion for planning. 
+- Adversary: Last.fm agent
+- Curator: Listenbrainz agent
+- Judge = decides outcome
+
+
+LIMITATIONS:
+- My MCP server had a different login protocoll: had to add: token_endpoint_auth_method="none", to the payload

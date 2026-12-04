@@ -1,0 +1,2 @@
+{"ts": "2026-12-04T01:28:10.970371+00:00", "session_id": "20261203_182758", "event": "memory_read", "count": 1, "scores": [[0.3690203311315351]]}
+{"ts": "2026-12-04T01:28:11.390893+00:00", "session_id": "20261203_182758", "event": "final", "status": "stuck", "steps": 0, "message": "Error Code: 402 -- Response Text: {\"error\":{\"message\":\"This request would exceed your available cred"}

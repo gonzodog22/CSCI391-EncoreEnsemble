@@ -1,0 +1,1 @@
+{"ts": "2026-12-04T01:32:08.633516+00:00", "session_id": "20261203_183207", "event": "final", "status": "stuck", "steps": 0, "message": "Error Code: 404 -- Response Text: {\"error\":{\"message\":\"No endpoints found that support the provided "}

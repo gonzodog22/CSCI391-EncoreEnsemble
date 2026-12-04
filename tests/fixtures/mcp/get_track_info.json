@@ -1,0 +1,13 @@
+{
+    "meta": null,
+    "content": [
+        {
+            "type": "text",
+            "text": "\ud83c\udfb5 **Track Information**\n\n**Track:** let me know (I wonder why freestyle)\n**Artist:** Juice WRLD\n**Album:** Unknown\n\n**Stats:**\n\u2022 Total plays: 10378664\n\u2022 Total listeners: 712303\n\u2022 Plays by rygonzo22: 0\n\n**Tags:** rap, Hip-Hop, alternative rap, melodic, alt-pop\n\n**Description:** \"Let Me Know (I Wonder Why Freestyle)\" is a song by rapper & singer Juice WRLD, it was originally released on June 15, 2017 as apart of his 999 EP & re-released as a standalone single on December 7th, 2019, over 2 years after it's debut on SoundCloud, the song received an official release on streaming platforms, coinciding with the track's rising popularity on the social media app TikTok. The new version included a cleaner and polished mix than its original version. Read more on Last.fm.\n\n\n\n---\n**Next steps:**\n- `get_similar_tracks(artist=\"Juice WRLD\", track=\"let me know (I wonder why freestyle)\")` \u2014 find more like this track\n- `get_artist_info(artist=\"Juice WRLD\")` \u2014 pull bio, tags, and similar artists\n- `get_album_info(artist=\"Juice WRLD\", album=\"\")` \u2014 pull tracklist and album-level stats",
+            "annotations": null,
+            "meta": null
+        }
+    ],
+    "structuredContent": null,
+    "isError": false
+}
