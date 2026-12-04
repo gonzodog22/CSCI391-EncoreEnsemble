@@ -1,6 +1,6 @@
-# Encore — CSCI 391 Midterm Starter
+# Encore — CSCI 391 Midterm/Final Project
 
-A ListenBrainz music agent that remembers. The full assignment is in `Midterm.html`.
+A ListenBrainz music agent that remembers. And a debate agent that makes sure you get the right suggestions.
 
 ```
 encore.py            the starter: complete every TODO (Part 8)
