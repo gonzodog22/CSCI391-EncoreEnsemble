@@ -13,7 +13,7 @@ SERVER_URL = "https://lastfm-mcp.com/mcp"
 
 ALLOWLIST = ["get_similar_artists", "get_similar_tracks", "get_artist_info", "get_track_info"]
 
-DO_NOT_USE={"get_similar_artists": "Do NOT use this for checking weater the user has heard an artist(that's Listenbrainz since it has the users account linked), not for getting MBID's", "get_similar_tracks": "Do NOT use this unless you have both an artist and a track name", "get_artist_info": "Do NOT use this for confirming weather a recording exists (instead use verify_recordings)", "get_track_info": "Do NOT use this for deciding weather the user has heard a track (use ListenBrainz)."}
+DO_NOT_USE={"get_similar_artists": "Do NOT use this for checking whether the user has heard an artist(that's Listenbrainz since it has the users account linked), not for getting MBID's", "get_similar_tracks": "Do NOT use this unless you have both an artist and a track name", "get_artist_info": "Do NOT use this for confirming weather a recording exists (instead use verify_recordings)", "get_track_info": "Do NOT use this for deciding weather the user has heard a track (use ListenBrainz)."}
 async def handle_redirect(auth_url: str) -> None:
     print(f"Visit: {auth_url}")
 
@@ -70,3 +70,71 @@ def make_auth():
             callback_handler=handle_callback,
         )
     return oauth_auth
+
+async def _discover():
+    oauth_auth = make_auth()
+
+    async with httpx.AsyncClient(auth=oauth_auth) as http_client:
+        # Connect to a streamable HTTP server
+        async with streamable_http_client(SERVER_URL, http_client=http_client) as (
+            read_stream,
+            write_stream,
+            _,
+        ):
+            # Create a session using the client streams
+            async with ClientSession(read_stream, write_stream) as session:
+                # Initialize the connection
+                init_result = await session.initialize()
+                # List available tools
+                tools = await session.list_tools()
+            
+            
+                return init_result, tools
+
+def discover():
+    init_result, tools = asyncio.run(_discover())
+    schemas = []
+
+    for tool in tools.tools: 
+        if tool.name in ALLOWLIST:
+            params = dict(tool.inputSchema)
+            copyProperties = dict(params.get("properties", {}))
+            copyProperties.pop("username", None)
+            params.update({"properties": copyProperties})
+            params.pop("$schema", None)
+
+            schemas.append({
+                "type": "function",
+                "function": {
+                    "name":tool.name,
+                    "description": (tool.description or "")+". "+DO_NOT_USE[tool.name],
+                    "parameters": params
+                }
+            })
+    return {
+        "protocol_version": init_result.protocolVersion,
+        "server_name": init_result.serverInfo.name,
+        "server_version": init_result.serverInfo.version,
+        "schemas": schemas
+    }
+
+def call_tool(name, args, timeout=20):
+    async def _call(name, args):
+        oauth_auth = make_auth()
+
+        async with httpx.AsyncClient(auth=oauth_auth) as http_client:
+            # Connect to a streamable HTTP server
+            async with streamable_http_client(SERVER_URL, http_client=http_client) as (
+                read_stream,
+                write_stream,
+                _,
+            ):
+                # Create a session using the client streams
+                async with ClientSession(read_stream, write_stream) as session:
+                    # Initialize the connection
+                    await session.initialize()
+                
+                    return await session.call_tool(name, args)
+    args = dict(args)
+    args.pop("username", None)
+    return asyncio.run(asyncio.wait_for(_call(name,args), timeout))
