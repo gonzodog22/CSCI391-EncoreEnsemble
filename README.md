@@ -139,3 +139,7 @@ Different recordings of the same song id: remove_playlist_item falls back onto t
 
 ##LIMITATIONS:
 - My MCP server had a different login protocoll: had to add: token_endpoint_auth_method="none", to the payload
+
+MCP (Last.fm) ALLOWLIST:
+get_similar_artists, get_similar_tracks, get_artist_info,
+get_track_info

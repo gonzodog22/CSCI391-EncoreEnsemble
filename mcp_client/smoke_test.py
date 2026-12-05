@@ -1,6 +1,7 @@
 import asyncio
 import json
 from pathlib import Path
+from mcp_client.lastfm import make_auth
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from mcp import ClientSession
@@ -44,19 +45,7 @@ async def handle_callback() -> tuple[str, str | None]:
     return params["code"][0], params.get("state", [None])[0]
 
 async def main():
-    oauth_auth = OAuthClientProvider(
-        server_url="https://lastfm-mcp.com",
-        client_metadata=OAuthClientMetadata(
-            client_name="Encore",
-            redirect_uris=[AnyUrl("http://localhost:3000/callback")],
-            grant_types=["authorization_code", "refresh_token"],
-            response_types=["code"],
-            token_endpoint_auth_method="none",
-        ),
-        storage=InMemoryTokenStorage(),
-        redirect_handler=handle_redirect,
-        callback_handler=handle_callback,
-    )
+    oauth_auth = make_auth()
 
     async with httpx.AsyncClient(auth=oauth_auth) as http_client:
         # Connect to a streamable HTTP server

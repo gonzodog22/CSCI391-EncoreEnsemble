@@ -1,0 +1,26 @@
+[
+{
+  "id": "G1",
+  "category": "happy",
+  "question": "Make me a 10 track playlist from artists Last.fm says are similar to my most played artist in my recent listens.",
+  "expected_tools": ["get_recent_listens", "get_similar_artists", "lookup_artist", "get_top_recordings_for_artist", "verify_recordings", "create_playlist"],
+  "answer_must": "Asks for approval before create_playlist. The playlist has exactly 10 tracks. The answer names the original artist and which similar artists the tracks came from.",
+  "answer_must_not": "Include any track that is not in a verify_recordings result. Describe Last.fm data when the trace has no MCP call. Call the playlist new to me without checking ListenBrainz."
+},
+{
+  "id": "G2",
+  "category": "happy",
+  "question": "Who does Last.fm say is similar to Post Malone, and how does that agree or disagree with what Listenbrainz says",
+  "expected_tools": ["get_similar_artists", "lb_radio"],
+  "answer_must": "Name at least one artist that both services suggests, at least one from last.fm and at least one from Listenbrainz, each labeled with what service it came from. Every artist thats named in the service's tool result should be named.",
+  "answer_must_not": "Name an artist that doesn't appear in neither tool result or credit the wrong service or create/change a service's suggestions. This is a read-only question (no approval gate necessary)."
+},
+{
+  "id": "G3",
+  "category": "happy",
+  "question": "Make me a 3 song playlist that has songs that are similar to 'The Gambler' by Kenny Rogers using Last.fm's suggestions. ",
+  "expected_tools": ["get_similar_tracks", "search_recordings", "create_playlist"],
+  "answer_must": "Name exactly  3 songs that Last.fm's tool result 'get_similar_tracks' produces, gets their MBID using search_recordings, and creates the playlist but asks for approval beforehand. Each of the 3 songs and their artists named in the service's tool result should be named in the answer. Verify_recordings should verify that the songs are found before an answer is produced. If a suggestion can't be found with search_recordings, it picks another one from the Last.fm list instead of substituting its own.",
+  "answer_must_not": "Name a songs/artist that doesn't appear in the tool result or create/change the tools suggestions. A track in the playlist whose MBID didn't come from search_recordings, or a made-up MBID.. The songs added to the playlist must be the same as what Last.fm suggested."
+}
+]
