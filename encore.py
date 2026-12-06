@@ -311,7 +311,7 @@ def get_feedback(score: str) -> str:
 
     status, body, _ = http("GET", f"{LB_API}/feedback/user/{LB_USER}/get-feedback", params=params,
                            timeout=SLOW_READ_TIMEOUT_S)
-    if status != 200:
+    if status != 200 or not isinstance(body, dict):
         return fail(classify_status(status), f"ListenBrainz feedback request failed (HTTP {status}).").to_json()
     feedback = []
     for item in body["feedback"]:
@@ -504,7 +504,7 @@ def lookup_artist(name: str) -> str:
     if name.strip().lower() in _artist_cache:
         return ok(_artist_cache[name.strip().lower()]).to_json()
     
-    status, body, _ = http("GET", f"{MB_API}/artist", params={"query": f'artist:"{name}"', "limit": 3})
+    status, body, _ = http("GET", f"{MB_API}/artist", params={"query": f'artist:"{name}"', "limit": 3}, timeout=SLOW_READ_TIMEOUT_S)
 
     if status == 400:
         return fail("input", f"Name input was inccorrect: {body.get("error") if isinstance(body, dict) else str(body)}. Rewrite the name.").to_json()
@@ -592,7 +592,7 @@ def search_recordings(title: str, artist: str = "", limit: int = 5) -> str:
     if not title.strip():
         return fail("input", "title must not be empty.").to_json()
     query = f'recording:"{title}"' + (f' AND artist:"{artist}"' if artist else "")
-    status, body, _ = http("GET", f"{MB_API}/recording", params={"query": query, "limit": limit})
+    status, body, _ = http("GET", f"{MB_API}/recording", params={"query": query, "limit": limit}, timeout=SLOW_READ_TIMEOUT_S)
     if status != 200:
         return fail(classify_status(status), f"MusicBrainz search failed (HTTP {status}).").to_json()
     hits = [{
@@ -1984,15 +1984,20 @@ def run_debate(request, mode, run_id=None):
 
     
 def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_fields, budget, mode, tier="cheap", max_steps=8):
+    submit_schema = submit_tool(output_model, fixed_fields)
     TRACE_CONTEXT["agent"] = agent_name
 
     messages = [{"role": "system", "content": system_prompt}, {"role": "user", "content": task}]
 
-    tools = [SCHEMAS_BY_NAME[name] for name in tool_names if name in SCHEMAS_BY_NAME]+[submit_tool(output_model, fixed_fields)]
+    tools = [SCHEMAS_BY_NAME[name] for name in tool_names if name in SCHEMAS_BY_NAME]+[submit_schema]
 
     for step in range(max_steps):
         budget.spend()
-        message, _ = chat(messages, tools, tier, mode, tool_choice="required", reinject=False)
+        if step == max_steps-1:
+            messages.append({"role": "user", "content": "This is your last step. Call submit now with the tracks you already have."})
+            message, _ = chat(messages, [submit_schema], tier, mode, tool_choice={"type": "function", "function": {"name": "submit"}}, reinject=False)
+        else:
+            message, _ = chat(messages, tools, tier, mode, tool_choice="required", reinject=False)
         messages.append({"role": "assistant", "content": message.get("content"), "tool_calls": message.get("tool_calls")})
 
         for call in message.get("tool_calls") or []:
@@ -2007,7 +2012,10 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
                     trace("agent_msg", valid=False, error=str(e)[:300])
                     content = fail("input", f"incorrect input: {e}").to_json()
             elif name in tool_names:
-                content = run_tool(name, args)
+                try:
+                    content = run_tool(name, args)
+                except (KeyError, TypeError) as error:
+                    content = fail("input", f"Bad tool call {name} -- {error}").to_json()
                 parsed = json.loads(content)
                 trace("tool_call", tool=name, args=args, success=parsed["success"], error_category=parsed.get("error_category"), message=parsed.get("error"))
             else:
