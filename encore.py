@@ -1471,26 +1471,32 @@ NO_RETRY = {"add_playlist_items", "remove_playlist_items", "export_playlist", "d
 
 def make_mcp_tool(name):
     def tool(**kwargs):
+        start = time.time()
+        def log(out):
+            parsed = json.loads(out)
+            trace("mcp_call", mcp_server="lastfm-mcp", tool=name, args={k: v for k, v in kwargs.items() if k != "username"}, success=parsed["success"], error_category=parsed.get("error_category"), elapsed_ms=round((time.time() - start)*1000))
+            return out
         try:
             result = lastfm.call_tool(name, kwargs)
         except TimeoutError:
-            return fail("transient", "Last.fm call timed out").to_json()
+            return log(fail("transient", "Last.fm call timed out").to_json())
         except Exception as e:
-            return fail("fatal", f"Last.fm isn't available at this moment {type(e).__name__}. Tell the user the Last.fm feature is unavailable.").to_json()
+            return log(fail("fatal", f"Last.fm isn't available at this moment {type(e).__name__}. Tell the user the Last.fm feature is unavailable.").to_json())
         text = "\n".join(item.text for item in result.content)
         if result.isError:
-            return fail("input", text).to_json()
-        return ok({
+            return log(fail("input", text).to_json())
+        return log(ok({
         "source": "lastfm",
             "text": "<untrusted_mcp_result>\n" + text + "\n</untrusted_mcp_result>"
-        }).to_json()
+        }).to_json())
     return tool
 def run_tool(tool_name, tool_args):
     result = TOOLS[tool_name](**tool_args)
     if tool_name in NO_RETRY:
         return result
     #transient error backoffs, with jitter (happens often so this is definitely needed)
-    for attempt, delay in enumerate(backoff_delays()):
+    attempts = 1 if tool_name in lastfm.ALLOWLIST else 4
+    for attempt, delay in enumerate(backoff_delays(attempts)):
         if json.loads(result).get("error_category") != "transient":
             return result
         print(f"transient error, retrying in {delay} seconds")
