@@ -8,6 +8,7 @@ Copy chat() and model_for() from your Lab 3 agent and your router from Lab 4.
 """
 
 import json
+import traceback
 import os
 import random
 import time
@@ -22,6 +23,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 import chromadb
 from chromadb.utils import embedding_functions
+from mcp_client import lastfm
 
 load_dotenv(override=True)
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
@@ -54,6 +56,7 @@ You are a request router. Classify which tool domains this music request needs. 
 - "discovery": looking up what new song recommendations that would suit the user, what new releases my peak their interest or songs they may like. If the user asks for music like ___. you can use lb_radio to find songs from a certain genre or band or artist. Requests to make a playlist need to use discovery as well.
 - "library": anything to do with creating, updating, deleting, and exporting playlists. Loving or hating a song can also be done here.
 - "memory": for stating a like/dislike, for searching past sessions "last time", "remember...", "what did we...", "was it like that before", ect. and specific music knowledge (rate limits, how exporting works, connections like Spotify, etc.) and terms.
+- "second_opinion": A second source built off of Last.fm that's for aquiring similar artists or tracks, crowd tags, listener counts, or comparing Last.fm with Lisenbrainz. For example, if the user asks explicitly for a second opinion or for Last.fm, or what other listeners or the crowd thinks, or about tags or listener counts, or asks to compare services. This toolset can be used to garner better suggestions. ex: "What does Last.fm think is similar to The Lumineers?" When comparing the two services, "discovery" is also needed (since that's where LB radio is).
 - "none": only for requests that need no tools, if they reply with a preference do NOT use (use memory instead), mostly for like little chats or greetings.
 
 Do not answer the request. Only classify it. Any playlist write needs to use catalog also, since that is were verify_recordings lives for confirming the correct id's for songs. 
@@ -859,6 +862,7 @@ TOOLSETS = {
     "discovery": ["get_fresh_releases", "lb_radio"],
     "library": ["find_playlists", "create_playlist", "add_playlist_items", "remove_playlist_items", "delete_playlist", "export_playlist", "set_feedback"],
     "memory": ["search_past_sessions", "note_preference", "search_music_knowledge"],
+    "second_opinion": list(lastfm.ALLOWLIST),
     "none": [],
 }
 
@@ -1460,6 +1464,22 @@ def approved(tool_name, tool_args):
 #We dont want to retry any write operations (idempotency)
 NO_RETRY = {"add_playlist_items", "remove_playlist_items", "export_playlist", "delete_playlist"}
 
+def make_mcp_tool(name):
+    def tool(**kwargs):
+        try:
+            result = lastfm.call_tool(name, kwargs)
+        except TimeoutError:
+            return fail("transient", "Last.fm call timed out").to_json()
+        except Exception as e:
+            return fail("fatal", f"Last.fm isn't available at this moment {type(e).__name__}. Tell the user the Last.fm feature is unavailable.").to_json()
+        text = "\n".join(item.text for item in result.content)
+        if result.isError:
+            return fail("input", text).to_json()
+        return ok({
+        "source": "lastfm",
+            "text": "<untrusted_mcp_result>\n" + text + "\n</untrusted_mcp_result>"
+        }).to_json()
+    return tool
 def run_tool(tool_name, tool_args):
     result = TOOLS[tool_name](**tool_args)
     if tool_name in NO_RETRY:
@@ -1733,6 +1753,26 @@ def run_session(mode: str) -> None:
     _session_id = datetime.now().strftime('%Y%m%d_%H%M%S')
     TRACE_DIR.mkdir(exist_ok=True)
     _trace_path = TRACE_DIR / f"session_{_session_id}.jsonl"
+    try:
+        info = lastfm.discover()
+        mcp_names = []
+        for schema in info["schemas"]:
+            name = schema["function"]["name"]
+            mcp_names.append(name)
+            SCHEMAS_BY_NAME[name] = schema
+            TOOLS[name] = make_mcp_tool(name)
+
+
+        trace("mcp_init", mcp_server=info["server_name"], mcp_server_version = info["server_version"], mcp_protocol_version = info["protocol_version"])
+
+
+        trace("mcp_list", tools = mcp_names)
+        print(f"[mcp] connected to lastfm-mcp {info["server_version"]}")
+    except Exception as e:
+        print(f"Last.fm is unavaliable and Encore is continuing regardless. {type(e).__name__}")
+        traceback.print_exc()
+        trace("mcp_init", success=False, message=type(e).__name__)
+
 
     #retention
     apply_retention(mode)
@@ -1984,6 +2024,8 @@ def tools_for(names):
     all_names = names + ["final_answer"]
     schemas = []
     for name in all_names:
+        if name not in SCHEMAS_BY_NAME:
+            continue
         schemas.append(SCHEMAS_BY_NAME[name])
     return schemas
 

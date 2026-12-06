@@ -1,0 +1,12 @@
+{"ts": "2026-12-06T00:37:45.740497+00:00", "session_id": "20261205_173744", "event": "mcp_init", "mcp_server": "lastfm-mcp", "mcp_server_version": "2.9.0", "mcp_protocol_version": "2025-11-25"}
+{"ts": "2026-12-06T00:37:45.741403+00:00", "session_id": "20261205_173744", "event": "mcp_list", "tools": ["get_track_info", "get_artist_info", "get_similar_artists", "get_similar_tracks"]}
+{"ts": "2026-12-06T00:37:58.339439+00:00", "session_id": "20261205_173744", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 871, "tokens_out": 365, "latency_ms": 2585, "cost": 0}
+{"ts": "2026-12-06T00:37:58.343360+00:00", "session_id": "20261205_173744", "event": "route", "message": "\"What does Last.fm think is similar to Radiohead?", "domains": ["second_opinion"]}
+{"ts": "2026-12-06T00:38:00.384773+00:00", "session_id": "20261205_173744", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 2548, "tokens_out": 92, "latency_ms": 2041, "cost": 0}
+{"ts": "2026-12-06T00:38:02.507446+00:00", "session_id": "20261205_173744", "event": "tool_call", "tool": "get_similar_artists", "args": {"artist": "Radiohead", "limit": 30}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-12-06T00:38:06.828094+00:00", "session_id": "20261205_173744", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 3215, "tokens_out": 819, "latency_ms": 4320, "cost": 0}
+{"ts": "2026-12-06T00:38:13.120096+00:00", "session_id": "20261205_173744", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 3416, "tokens_out": 496, "latency_ms": 6290, "cost": 0}
+{"ts": "2026-12-06T00:38:13.121984+00:00", "session_id": "20261205_173744", "event": "final", "status": "answered", "steps": 2}
+{"ts": "2026-12-06T00:38:47.702853+00:00", "session_id": "20261205_173744", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 947, "tokens_out": 435, "latency_ms": 3522, "cost": 0}
+{"ts": "2026-12-06T00:38:50.105084+00:00", "session_id": "20261205_173744", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 741, "tokens_out": 357, "latency_ms": 2395, "cost": 0}
+{"ts": "2026-12-06T00:38:50.468548+00:00", "session_id": "20261205_173744", "event": "memory_write", "action": "add"}
