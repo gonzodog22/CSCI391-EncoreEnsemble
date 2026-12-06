@@ -1,0 +1,4 @@
+{"ts": "2026-12-06T03:31:09.766192+00:00", "session_id": "20261205_203108", "event": "mcp_init", "mcp_server": "lastfm-mcp", "mcp_server_version": "2.9.0", "mcp_protocol_version": "2025-11-25"}
+{"ts": "2026-12-06T03:31:09.767142+00:00", "session_id": "20261205_203108", "event": "mcp_list", "tools": ["get_track_info", "get_artist_info", "get_similar_artists", "get_similar_tracks"]}
+{"ts": "2026-12-06T03:31:22.045406+00:00", "session_id": "20261205_203108", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 788, "tokens_out": 241, "latency_ms": 7356, "cost": 0}
+{"ts": "2026-12-06T03:31:25.153380+00:00", "session_id": "20261205_203108", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 551, "tokens_out": 354, "latency_ms": 3097, "cost": 0}
