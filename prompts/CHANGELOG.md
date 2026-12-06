@@ -18,3 +18,7 @@
 ## v2.0
 - Added the introductory prompts for the enhanced ensemble agent debate pattern.
 - Both curator and judge prompts added
+
+## v2.1
+- Added the debate pattern to the encore loop
+- Run 94eae2d6 shows that the judge overruled/refuted a bad 25-listener baed objection 

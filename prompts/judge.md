@@ -10,6 +10,8 @@ Rules:
 - Accept objections only when supported by relevant evidence.
 - Remove tracks with accepted objections.
 - Return the number of tracks the user asked for. If fewer survive the critiques, return fewer and say so in the reasoning. Never fill the gap with your own picks.
+- An objection that cites a tool result meeting the stated threashould counts as relevent evidence.
+- When you drop a track, replace it with the best unchallenged track from the other proposal if one fits the request.
 - Keep tracks when objections are unsupported.
 - Do not automatically favor either curator.
 

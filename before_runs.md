@@ -4,3 +4,5 @@
 | G3 | 20261205_201739 | Pass | It used Last.fm to find similar tracks, searched for them through listenbrainz, and then created a playlist with the same 3 songs from the original Last.fm output. It didn't make up any mbids or extra songs.
 | D1 | 20261205_203132 | Pass | I had to rerun the request in the same session for it to be able to complete. Transient errors would pop up when the long playlist's recordings were being verified. It did create the playlist though after the second followup with the same songs that the agent picked given the get_recent_listens result and get_similar_artists. 
 | D2 | 20261205_204251 | Fail | All 3 tracks came from LB radio and Last.fm never got a say in what tracks should be in the playlist, it was only used as a confirmation for the tracks the agent already picked through listenbrainz.
+
+Run 0654a718: the debate reported a new playlist, but create_playlist returned created which is false (title already existed), so the new tracks were never saved. This is an unsupported 'created' claim, which is evidence for using a validator as a wrapper.

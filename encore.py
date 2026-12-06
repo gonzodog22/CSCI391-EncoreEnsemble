@@ -1809,6 +1809,7 @@ def run_debate(request, mode, run_id=None):
     def run_stage(stage, model_cls, fn):
         TRACE_CONTEXT["stage"] = stage
         if stage in ckpt:
+            print(f"[debate] {stage} already done, skipping")
             trace("resume", stage=stage, skipped=True)
             return model_cls.model_validate(ckpt[stage])
         else:
@@ -1818,7 +1819,8 @@ def run_debate(request, mode, run_id=None):
             save()
             trace("checkpoint", stage=stage)
             return result
-        
+
+    print(f"[debate] Starting debate run {run_id}")
     budget = RunBudget(30)
     lb_prompt = Path("prompts/lb_curator.md").read_text(encoding="utf-8")
     lastfm_prompt = Path("prompts/lastfm_curator.md").read_text(encoding="utf-8")
@@ -1835,13 +1837,32 @@ def run_debate(request, mode, run_id=None):
     judge_fixed = {"version": "1.0", "run_id": run_id}
 
     try:
-        lb_prop = run_stage("propose_lb", Proposal, lambda: run_agent("lb_curator", lb_prompt, f"MODE: propose\nRequest: {request}", LB_TOOLS, Proposal, lb_fixed, budget, mode))
+        print("[debate] Reading your ListenBrainz taste...")
+        if "taste" in ckpt:
+            taste = ckpt["taste"]
+        else:
+            fb = json.loads(run_tool("get_feedback", {"score": "love"}))
+            artists = []
+            if fb["success"]:
+                for x in fb["data"]["Feedback"]:
+                   if x["artist"] not in artists:
+                        artists.append(x["artist"])
+
+            taste = ", ".join(artists[:10])
+            if taste == "":
+                taste = "unknown"
+            ckpt["taste"] = taste
+            save()
+
+        print("[debate] ListenBrainz curator proposing...")
+        lb_prop = run_stage("propose_lb", Proposal, lambda: run_agent("lb_curator", lb_prompt, f"MODE: propose\nRequest: {request}\nThe user's loved artists (from ListenBrainz): {taste}", LB_TOOLS, Proposal, lb_fixed, budget, mode))
 
         #Last.FM STAGE
         lastfm_prop = None
         if all(name in SCHEMAS_BY_NAME for name in lastfm.ALLOWLIST):
             try:
-                lastfm_prop = run_stage("propose_lastfm", Proposal, lambda: run_agent("lastfm_curator", lastfm_prompt, f"MODE: propose\nRequest: {request}", LASTFM_TOOLS, Proposal, lastfm_fixed, budget, mode))
+                print("[debate] Last.fm curator proposing...")
+                lastfm_prop = run_stage("propose_lastfm", Proposal, lambda: run_agent("lastfm_curator", lastfm_prompt, f"MODE: propose\nRequest: {request}\nThe user's loved artists (from ListenBrainz): {taste}", LASTFM_TOOLS, Proposal, lastfm_fixed, budget, mode))
             except (AgentFailed, RuntimeError) as e:
                 TRACE_CONTEXT["agent"] = "orchestrator"
                 trace("agent_error", optional=True, message=str(e)[:200])
@@ -1856,12 +1877,14 @@ def run_debate(request, mode, run_id=None):
         critique_lastfm = None
         if lastfm_prop is not None:
             try:
+                print("[debate] Last.fm curator critiquing ListenBrainz picks...")
                 critique_lb = run_stage("critique_lb", Critique, lambda: run_agent("lastfm_curator", lastfm_prompt, f"MODE: critique\nRequest: {request}\nThe ListenBrainz curator proposed:\n{lb_prop.model_dump_json()}", LASTFM_TOOLS, Critique, lastfm_critque_fixed, budget, mode))
             except (AgentFailed, RuntimeError) as e:
                         TRACE_CONTEXT["agent"] = "orchestrator"
                         trace("agent_error", optional=True, message=str(e)[:200])
                         print("[debate] Last.fm curator's critique failed, continuing without it.")
             try:
+                print("[debate] ListenBrainz curator critiquing Last.fm picks...")
                 critique_lastfm = run_stage("critique_lastfm", Critique, lambda: run_agent("lb_curator", lb_prompt, f"MODE: critique\nRequest: {request}\nThe Last.fm curator proposed:\n{lastfm_prop.model_dump_json()}", LB_TOOLS, Critique, lb_critque_fixed, budget, mode))
             except (AgentFailed, RuntimeError) as e:
                 TRACE_CONTEXT["agent"] = "orchestrator"
@@ -1869,6 +1892,7 @@ def run_debate(request, mode, run_id=None):
                 print("[debate] ListenBrainz curator's critique failed, continuing without it.")
                 
         #Judging STAGE
+        print("[debate] Judge deciding...")
         judge_task = "\n\n".join([f"Request: {request}", "ListenBrainz curator proposal:\n"+lb_prop.model_dump_json(), "Last.fm curator proposal:\n"+(lastfm_prop.model_dump_json() if lastfm_prop else "not avaliable"), "Last.fm's critique of the ListenBrainz picks:\n"+(critique_lb.model_dump_json() if critique_lb else "not available"), "ListenBrainz's critique of the Last.fm picks:\n"+(critique_lastfm.model_dump_json() if critique_lastfm else "not avaliable")])
 
         verdict = run_stage("judge", Verdict, lambda: run_agent("judge", judge_prompt, judge_task, [], Verdict, judge_fixed, budget, mode, tier="expensive"))
@@ -1883,7 +1907,8 @@ def run_debate(request, mode, run_id=None):
             print("playlist already created this run, resuming...")
             trace("resume", stage="write", skipped=True)
             return
-        
+
+        print("[debate] Verifying the judge's picks...")
         verdict_mbids = [t.recording_mbid for t in verdict.tracks]
 
         result = json.loads(run_tool("verify_recordings", {"recording_mbids": verdict_mbids}))
@@ -1914,12 +1939,14 @@ def run_debate(request, mode, run_id=None):
 
         #approval gate
         args = {
-            "title": "Second Opinion Mix",
+            "title": f"Second Opinion Mix {run_id}",
             "description": f"Composed by Encore's ListenBrainz/Last.fm debate for: {request[:100]}",
             "recording_mbids": verified
         }
+
+        print(answer)
         if not approved("create_playlist", args):
-            print(f"You declined, no playlist was created. Here's what it would have been: {answer}")
+            print(f"You declined, no playlist was created.")
             trace("final", status="answered", message="user declined the write")
             return answer
 
@@ -1929,12 +1956,16 @@ def run_debate(request, mode, run_id=None):
             trace("final", status="stuck", message=created.get("error"))
             print(f"Playlist couldn't be created: {created.get("error")}")
             return
+        if not created["data"].get("created", True):
+            print(f"a playlist with that title already exists, nothing new was saved: {created["data"]["title"]}")
+            trace("final", status="stuck", message="playlist already existed")
+            return
         ckpt["write"] = created["data"]
         save()
         trace("checkpoint", stage="write")
 
         #finish & return answer
-        print(answer)
+        
         print(f"Playlist Title: {created["data"]["title"]} \nPlaylist MBID: {created["data"]["playlist_mbid"]}")
         trace("final", status="answered", steps=budget.used)
         return answer
