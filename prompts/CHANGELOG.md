@@ -22,3 +22,6 @@
 ## v2.1
 - Added the debate pattern to the encore loop
 - Run 94eae2d6 shows that the judge overruled/refuted a bad 25-listener baed objection 
+
+## v2.2
+- After the first successful debate run, I changed teh judge and lastfm_curator .md's to not be as strict/overreaching in comparing tracks
