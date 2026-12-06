@@ -30,6 +30,7 @@ from messages import Proposal, Critique, Verdict
 load_dotenv(override=True)
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
+DISABLED = set()
 LB_API = "https://api.listenbrainz.org/1"
 MB_API = "https://musicbrainz.org/ws/2"
 LB_TOKEN = os.getenv("LISTENBRAINZ_TOKEN")        # never log or store this
@@ -178,6 +179,7 @@ def http(method: str, url: str, *, params=None, body=None, auth=False, timeout=R
 
 # ---------------------------------------------------------------- worked examples
 
+CHECKPOINT_DIR = Path("checkpoints")
 TRACE_DIR = Path("traces")
 _trace_path = None
 _session_id = None
@@ -1771,6 +1773,184 @@ def submit_tool(output_model, fixed_fields):
             "parameters": schema
         }
     }
+
+LB_TOOLS = ["lb_radio", "get_recent_listens", "get_feedback", "lookup_artist", "get_top_recordings_for_artist"]
+LASTFM_TOOLS = list(lastfm.ALLOWLIST) + ["search_recordings"]
+
+
+def run_debate(request, mode, run_id=None):
+    if run_id is None:
+        run_id = uuid.uuid4().hex[:8]
+    TRACE_CONTEXT["run_id"] = run_id
+    TRACE_CONTEXT["agent"] = "orchestrator"
+
+    ckptpath = CHECKPOINT_DIR / f"{run_id}.json"
+    if ckptpath.exists():
+        with open(ckptpath, "r", encoding="utf-8") as f:
+            ckpt = json.load(f)
+    else:
+        ckpt = {}
+
+    def save():
+        CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+        with open(ckptpath, "w", encoding="utf-8") as f:
+            json.dump(ckpt, f, indent=2)
+
+    if "request" in ckpt:
+        request = ckpt["request"]
+    else:
+        if not request:
+            print(f"No checkpoint found for run {run_id}.")
+            return
+        ckpt["request"] = request
+        save()
+
+
+    def run_stage(stage, model_cls, fn):
+        TRACE_CONTEXT["stage"] = stage
+        if stage in ckpt:
+            trace("resume", stage=stage, skipped=True)
+            return model_cls.model_validate(ckpt[stage])
+        else:
+            result = fn()
+            TRACE_CONTEXT["agent"] = "orchestrator"
+            ckpt[stage] = result.model_dump(mode="json")
+            save()
+            trace("checkpoint", stage=stage)
+            return result
+        
+    budget = RunBudget(30)
+    lb_prompt = Path("prompts/lb_curator.md").read_text(encoding="utf-8")
+    lastfm_prompt = Path("prompts/lastfm_curator.md").read_text(encoding="utf-8")
+    judge_prompt = Path("prompts/judge.md").read_text(encoding="utf-8")
+
+    #LB STAGE
+    lb_fixed = {"version": "1.0", "run_id": run_id, "agent": "lb_curator"}
+
+    lastfm_fixed = {"version": "1.0", "run_id": run_id, "agent": "lastfm_curator"}
+
+    lastfm_critque_fixed = {**lastfm_fixed, "target": "lb_curator"}
+    lb_critque_fixed = {**lb_fixed, "target": "lastfm_curator"}
+
+    judge_fixed = {"version": "1.0", "run_id": run_id}
+
+    try:
+        lb_prop = run_stage("propose_lb", Proposal, lambda: run_agent("lb_curator", lb_prompt, f"MODE: propose\nRequest: {request}", LB_TOOLS, Proposal, lb_fixed, budget, mode))
+
+        #Last.FM STAGE
+        lastfm_prop = None
+        if all(name in SCHEMAS_BY_NAME for name in lastfm.ALLOWLIST):
+            try:
+                lastfm_prop = run_stage("propose_lastfm", Proposal, lambda: run_agent("lastfm_curator", lastfm_prompt, f"MODE: propose\nRequest: {request}", LASTFM_TOOLS, Proposal, lastfm_fixed, budget, mode))
+            except (AgentFailed, RuntimeError) as e:
+                TRACE_CONTEXT["agent"] = "orchestrator"
+                trace("agent_error", optional=True, message=str(e)[:200])
+                print("[debate] Last.fm curator failed, continuing with ListenBrainz only.")
+        else:
+            TRACE_CONTEXT["agent"] = "orchestrator"
+            trace("agent_error", optional=True, message="Last.fm not connected.")
+            print("[debate] Last.fm isn't connected, continuing with ListenBrainz only.")
+
+    #Critiques Stage
+        critique_lb = None
+        critique_lastfm = None
+        if lastfm_prop is not None:
+            try:
+                critique_lb = run_stage("critique_lb", Critique, lambda: run_agent("lastfm_curator", lastfm_prompt, f"MODE: critique\nRequest: {request}\nThe ListenBrainz curator proposed:\n{lb_prop.model_dump_json()}", LASTFM_TOOLS, Critique, lastfm_critque_fixed, budget, mode))
+            except (AgentFailed, RuntimeError) as e:
+                        TRACE_CONTEXT["agent"] = "orchestrator"
+                        trace("agent_error", optional=True, message=str(e)[:200])
+                        print("[debate] Last.fm curator's critique failed, continuing without it.")
+            try:
+                critique_lastfm = run_stage("critique_lastfm", Critique, lambda: run_agent("lb_curator", lb_prompt, f"MODE: critique\nRequest: {request}\nThe Last.fm curator proposed:\n{lastfm_prop.model_dump_json()}", LB_TOOLS, Critique, lb_critque_fixed, budget, mode))
+            except (AgentFailed, RuntimeError) as e:
+                TRACE_CONTEXT["agent"] = "orchestrator"
+                trace("agent_error", optional=True, message=str(e)[:200])
+                print("[debate] ListenBrainz curator's critique failed, continuing without it.")
+                
+        #Judging STAGE
+        judge_task = "\n\n".join([f"Request: {request}", "ListenBrainz curator proposal:\n"+lb_prop.model_dump_json(), "Last.fm curator proposal:\n"+(lastfm_prop.model_dump_json() if lastfm_prop else "not avaliable"), "Last.fm's critique of the ListenBrainz picks:\n"+(critique_lb.model_dump_json() if critique_lb else "not available"), "ListenBrainz's critique of the Last.fm picks:\n"+(critique_lastfm.model_dump_json() if critique_lastfm else "not avaliable")])
+
+        verdict = run_stage("judge", Verdict, lambda: run_agent("judge", judge_prompt, judge_task, [], Verdict, judge_fixed, budget, mode, tier="expensive"))
+
+        TRACE_CONTEXT["agent"] = "orchestrator"
+        TRACE_CONTEXT["stage"] = "write"
+        if not verdict.tracks:
+            print(verdict.reasoning)
+            trace("final", status="stuck", message="judge returned no tracks")
+            return
+        if "write" in ckpt:
+            print("playlist already created this run, resuming...")
+            trace("resume", stage="write", skipped=True)
+            return
+        
+        verdict_mbids = [t.recording_mbid for t in verdict.tracks]
+
+        result = json.loads(run_tool("verify_recordings", {"recording_mbids": verdict_mbids}))
+
+        if not result["success"]:
+            trace("final", status="stuck", message=result.get("error"))
+            print(f"verification vailed, {result.get("error")}")
+            return
+
+        verified = [verified["recording_mbid"] for verified in result["data"]["verified"]]
+        not_found = result["data"]["not_found"]
+
+        if not_found:
+            print(f"Dropped recordings (not found): {not_found}")
+            
+        recording_mbids = verified
+        lines = []
+        for track in verdict.tracks:
+            if track.recording_mbid in recording_mbids:
+                lines.append(f"- {track.title} by {track.artist} ({track.evidence})")
+        if verdict.accepted_objections:
+            lines.append("Dropped after critique:")
+            for objection in verdict.accepted_objections:
+                lines.append(f" - {objection.recording_mbid} : {objection.reason}")
+        lines.append(f"Judge's reasoning: {verdict.reasoning}")
+        answer = "\n".join(lines)
+        #validator goes here
+
+        #approval gate
+        args = {
+            "title": "Second Opinion Mix",
+            "description": f"Composed by Encore's ListenBrainz/Last.fm debate for: {request[:100]}",
+            "recording_mbids": verified
+        }
+        if not approved("create_playlist", args):
+            print(f"You declined, no playlist was created. Here's what it would have been: {answer}")
+            trace("final", status="answered", message="user declined the write")
+            return answer
+
+        #create & checkpoint
+        created = json.loads(run_tool("create_playlist", args))
+        if not created["success"]:
+            trace("final", status="stuck", message=created.get("error"))
+            print(f"Playlist couldn't be created: {created.get("error")}")
+            return
+        ckpt["write"] = created["data"]
+        save()
+        trace("checkpoint", stage="write")
+
+        #finish & return answer
+        print(answer)
+        print(f"Playlist Title: {created["data"]["title"]} \nPlaylist MBID: {created["data"]["playlist_mbid"]}")
+        trace("final", status="answered", steps=budget.used)
+        return answer
+    except BudgetExceeded:
+        TRACE_CONTEXT["agent"] = "orchestrator"
+        trace("final", status="budget_exceeded", steps=budget.used)
+        print(f"Budget ran out: {budget.used}/{budget.max_steps}")
+        print(f"To resume: --resume {run_id}")
+    except AgentFailed as e:
+        TRACE_CONTEXT["agent"] = "orchestrator"
+        trace("final", status="stuck", message=str(e)[:200])
+        print(f"Agent Failed: {e}")
+        print(f"To resume: --resume {run_id}")
+    finally:
+        TRACE_CONTEXT.clear()
+
     
 def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_fields, budget, mode, tier="cheap", max_steps=8):
     TRACE_CONTEXT["agent"] = agent_name
@@ -1805,7 +1985,7 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": content})
     raise AgentFailed(f"Agent did not submit within {max_steps}")
 
-def run_session(mode: str) -> None:
+def run_session(mode: str, resume_id=None) -> None:
     # TODO 3: session start -- load procedural memory (prompts/system_v1.md) and hot state,
     #         retrieve episodic memories for the first message, and front-load them (Part 5)
     #TRACING
@@ -1833,7 +2013,9 @@ def run_session(mode: str) -> None:
         traceback.print_exc()
         trace("mcp_init", success=False, message=type(e).__name__)
 
-
+    if resume_id:
+        run_debate(None, mode, run_id=resume_id)
+        return
     #retention
     apply_retention(mode)
 
@@ -1891,6 +2073,12 @@ def run_session(mode: str) -> None:
 
             print(f"[route] {route['domains']}")
             tools = tools_for(route["tools"])
+            if ("debate" not in DISABLED) and ("second_opinion" in route["domains"]) and ("library" in route["domains"]):
+                answer = run_debate(user_message, mode)
+                if answer:
+                    messages.append({"role": "assistant", "content": answer})
+                previous_message = user_message
+                continue
             done = False
 
             # TODO 4: bounded ReAct loop -- route tools (Lab 4), reinject constraints every call
@@ -2193,10 +2381,17 @@ def chat(messages, tools, tier, mode, tool_choice="auto", reinject=True):
     return message, response_data.get("usage", {})
 
 if __name__ == "__main__":
+    if "--disable" in sys.argv:
+        index = sys.argv.index("--disable")
+        DISABLED.add(sys.argv[index + 1])
+    resume_id = None
+    if "--resume" in sys.argv:
+        index = sys.argv.index("--resume")
+        resume_id = sys.argv[index + 1]
     if "--now" in sys.argv:
         i = sys.argv.index("--now") 
         _current_time_override = datetime.strptime(sys.argv[i + 1], "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()
     if "--forget" in sys.argv:
         forget_user(ENCORE_USER_ID)
     else: 
-        run_session(sys.argv[1] if len(sys.argv) > 1 else "online")
+        run_session(sys.argv[1] if len(sys.argv) > 1 else "online", resume_id=resume_id)
