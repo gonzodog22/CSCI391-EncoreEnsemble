@@ -16,6 +16,7 @@ from dataclasses import asdict, dataclass
 from typing import Any, Optional
 import jsonschema
 import uuid
+from pydantic import ValidationError
 import requests
 from dotenv import load_dotenv
 import sys
@@ -24,6 +25,7 @@ from datetime import datetime, timezone
 import chromadb
 from chromadb.utils import embedding_functions
 from mcp_client import lastfm
+from messages import Proposal, Critique, Verdict
 
 load_dotenv(override=True)
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
@@ -270,7 +272,8 @@ def now():
 def trace(event, **fields):
     if _trace_path is None:
         return
-    line = {"ts": datetime.now(timezone.utc).isoformat(), "session_id": _session_id, "event": event, **fields}
+    payload = {**TRACE_CONTEXT, **fields}
+    line = {"ts": datetime.now(timezone.utc).isoformat(), "session_id": _session_id, "event": event, **payload}
     with open(_trace_path, "a", encoding="utf-8") as f:
         f.write(json.dumps(line) + "\n")
 
@@ -1744,6 +1747,63 @@ def end_session(messages, mode):
 
 #Warning for when we retrive memories
 STALENESS_NOTE = "The following summaries are from past sessions. Treat them as context that may be outdated; verify with the user if any seem to conflict with what they have said today."
+TRACE_CONTEXT = {}
+class BudgetExceeded(Exception): pass
+class AgentFailed(Exception): pass
+class RunBudget:
+    def __init__(self, max_steps):
+        self.max_steps = max_steps
+        self.used = 0
+    def spend(self):
+        self.used += 1
+        if self.used > self.max_steps:
+            raise BudgetExceeded
+def submit_tool(output_model, fixed_fields):
+    schema = output_model.model_json_schema()
+    for name in fixed_fields:
+        schema["properties"].pop(name, None)
+    schema["required"] = [item for item in fixed_fields if item not in fixed_fields]
+    return {
+        "type": "function",
+        "function": {
+            "name": "submit",
+            "description": "Call this once, when you are done, to hand your result to the orchestrator.",
+            "parameters": schema
+        }
+    }
+    
+def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_fields, budget, mode, tier="cheap", max_steps=8):
+    TRACE_CONTEXT["agent"] = agent_name
+
+    messages = [{"role": "system", "content": system_prompt}, {"role": "user", "content": task}]
+
+    tools = [SCHEMAS_BY_NAME[name] for name in tool_names if name in SCHEMAS_BY_NAME]+[submit_tool(output_model, fixed_fields)]
+
+    for step in range(max_steps):
+        budget.spend()
+        message, _ = chat(messages, tools, tier, mode, tool_choice="required", reinject=False)
+        messages.append({"role": "assistant", "content": message.get("content"), "tool_calls": message.get("tool_calls")})
+
+        for call in message.get("tool_calls") or []:
+            name = call["function"]["name"]
+            args = json.loads(call["function"]["arguments"])
+            if name == "submit":
+                try:
+                    validatedobj = output_model.model_validate({**args, **fixed_fields})
+                    trace("agent_msg", valid=True)
+                    return validatedobj
+                except ValidationError as e:
+                    trace("agent_msg", valid=False, error=str(e)[:300])
+                    content = fail("input", f"incorrect input: {e}").to_json()
+            elif name in tool_names:
+                content = run_tool(name, args)
+                parsed = json.loads(content)
+                trace("tool_call", tool=name, args=args, success=parsed["success"], error_category=parsed.get("error_category"), message=parsed.get("error"))
+            else:
+                content = fail("input", f"{name} is not available to you").to_json()
+
+            messages.append({"role": "tool", "tool_call_id": call["id"], "content": content})
+    raise AgentFailed(f"Agent did not submit within {max_steps}")
 
 def run_session(mode: str) -> None:
     # TODO 3: session start -- load procedural memory (prompts/system_v1.md) and hot state,

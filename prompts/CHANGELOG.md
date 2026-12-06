@@ -14,3 +14,7 @@
 - Updated the rule that helps decypher which tool to use over another to match the current setup; more clear and concise.
 - Corrected spelling errors
 - Added the rule for the model to determine if a write succeded only by the result of the call.
+
+## v2.0
+- Added the introductory prompts for the enhanced ensemble agent debate pattern.
+- Both curator and judge prompts added
