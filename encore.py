@@ -38,6 +38,7 @@ LB_USER = os.getenv("LISTENBRAINZ_USER")
 ENCORE_USER_ID = os.getenv("ENCORE_USER_ID", LB_USER)  # deletion key for all memory
 USER_AGENT = f"Encore-CSCI391/0.1 ( {os.getenv('CONTACT_EMAIL', 'you@umontana.edu')} )"
 
+MAX_REFLECTIONS = 3
 MAX_STEPS = 12          # bounded loop (Lab 2)
 TOKEN_BUDGET = 2000
 KEEP_RECENT = 6
@@ -1988,6 +1989,27 @@ def run_debate(request, mode, run_id=None):
     finally:
         TRACE_CONTEXT.clear()
 
+REFLECTION_PROMPT = Path("prompts/reflection.md").read_text(encoding="utf-8")
+
+def reflect(failed_step, error, history, prior, mode):
+    user_text = "\n\n".join([f"Failed step: {failed_step}", f"Error: {error}", "Recent steps:\n" + ("\n".join(history) or "none"), "Earlier reflections:\n" + ("\n".join(prior) or "none")])
+
+    messages = [{
+        "role": "system",
+        "content": REFLECTION_PROMPT,
+    },
+    {
+        "role": "user", 
+        "content": user_text,
+    }]
+
+    message, _ = chat(messages, None, "cheap", mode, reinject=False)
+
+    text = (message.get("content") or "").strip()
+    if not text.startswith("[REFLECTION]"):
+        text = "[REFLECTION] " + text
+    return text
+
     
 def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_fields, budget, mode, tier="cheap", max_steps=8):
     submit_schema = submit_tool(output_model, fixed_fields)
@@ -1997,6 +2019,11 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
 
     tools = [SCHEMAS_BY_NAME[name] for name in tool_names if name in SCHEMAS_BY_NAME]+[submit_schema]
 
+    ##REFLECTION##
+    reflections = []
+    history = []
+    seen_failures = set()
+
     for step in range(max_steps):
         budget.spend()
         if step == max_steps-1:
@@ -2005,7 +2032,7 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
         else:
             message, _ = chat(messages, tools, tier, mode, tool_choice="required", reinject=False)
         messages.append({"role": "assistant", "content": message.get("content"), "tool_calls": message.get("tool_calls")})
-
+        failure = None
         for call in message.get("tool_calls") or []:
             name = call["function"]["name"]
             args = json.loads(call["function"]["arguments"])
@@ -2017,6 +2044,8 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
                 except ValidationError as e:
                     trace("agent_msg", valid=False, error=str(e)[:300])
                     content = fail("input", f"incorrect input: {e}").to_json()
+                    if failure is None:
+                        failure = (f"submit({json.dumps(args)[:300]})", str(e)[:300], "schema")
             elif name in tool_names:
                 try:
                     content = run_tool(name, args)
@@ -2024,10 +2053,29 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
                     content = fail("input", f"Bad tool call {name} -- {error}").to_json()
                 parsed = json.loads(content)
                 trace("tool_call", tool=name, args=args, success=parsed["success"], error_category=parsed.get("error_category"), message=parsed.get("error"))
+
+                outcome = "ok" if parsed["success"] else parsed.get("error_category")
+                history.append(f"{name}({json.dumps(args)}) --> {outcome}")
+                if not parsed["success"] and parsed.get("error_category") in ("input", "resource"):
+                    signature = (name, json.dumps(args, sort_keys=True), content)
+                    if signature in seen_failures:
+                        trace("reflection_ignored", tool=name, args=args)
+                    else:
+                        seen_failures.add(signature)
+                        if failure is None:
+                            failure = (f"{name}({json.dumps(args)})", parsed.get("error"), parsed["error_category"])
+
+                    
             else:
                 content = fail("input", f"{name} is not available to you").to_json()
 
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": content})
+        if failure and "reflexion" not in DISABLED and len(reflections) < MAX_REFLECTIONS:
+            text = reflect(failure[0], failure[1], history[-5:], reflections, mode)
+            reflections.append(text)
+            trace("reflection", trigger=failure[2], failed_step=failure[0][:200], reflection=text, count=len(reflections))
+            messages.append({"role": "user", "content": text})
+            print(f"[reflexion] {text}")
     raise AgentFailed(f"Agent did not submit within {max_steps}")
 
 def run_session(mode: str, resume_id=None) -> None:

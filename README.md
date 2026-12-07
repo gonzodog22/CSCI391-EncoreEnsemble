@@ -143,3 +143,8 @@ Different recordings of the same song id: remove_playlist_item falls back onto t
 MCP (Last.fm) ALLOWLIST:
 get_similar_artists, get_similar_tracks, get_artist_info,
 get_track_info
+
+- REFLEXION:
+- Run 171800 = first reflexion success
+- Reflexions built off of eachother: the curator retried after taking advice from reflexion 1 but it failed again, so reflection 2 told the curator to abandon it; the accumulation worked. 
+- Reflexion was mediocre, it took 2 reflections because searching by title alone wasn't going to find the artist's name, which just exemplifies why reflections need to accumulate
