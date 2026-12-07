@@ -1,0 +1,11 @@
+{"ts": "2026-12-07T16:38:39.506704+00:00", "session_id": "20261207_093826", "event": "mcp_init", "mcp_server": "lastfm-mcp", "mcp_server_version": "2.9.0", "mcp_protocol_version": "2025-11-25"}
+{"ts": "2026-12-07T16:38:39.507565+00:00", "session_id": "20261207_093826", "event": "mcp_list", "tools": ["get_track_info", "get_artist_info", "get_similar_artists", "get_similar_tracks"]}
+{"ts": "2026-12-07T16:38:45.909438+00:00", "session_id": "20261207_093826", "event": "memory_read", "count": 3, "scores": [[0.5876313158393152], [0.580336834952873], [0.554044184632581]]}
+{"ts": "2026-12-07T16:38:48.287975+00:00", "session_id": "20261207_093826", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 867, "tokens_out": 225, "latency_ms": 2377, "cost": 0}
+{"ts": "2026-12-07T16:38:48.291375+00:00", "session_id": "20261207_093826", "event": "route", "message": "What have I been listening to lately?", "domains": ["listening"]}
+{"ts": "2026-12-07T16:38:49.302043+00:00", "session_id": "20261207_093826", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 2638, "tokens_out": 69, "latency_ms": 1010, "cost": 0}
+{"ts": "2026-12-07T16:38:50.310048+00:00", "session_id": "20261207_093826", "event": "tool_call", "tool": "get_recent_listens", "args": {"count": 10}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-12-07T16:38:50.311016+00:00", "session_id": "20261207_093826", "event": "final", "status": "budget_exceeded", "steps": 1}
+{"ts": "2026-12-07T16:48:08.937421+00:00", "session_id": "20261207_093826", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 943, "tokens_out": 642, "latency_ms": 6344, "cost": 0}
+{"ts": "2026-12-07T16:48:15.033292+00:00", "session_id": "20261207_093826", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 778, "tokens_out": 679, "latency_ms": 6089, "cost": 0}
+{"ts": "2026-12-07T16:48:15.435827+00:00", "session_id": "20261207_093826", "event": "memory_write", "action": "add"}

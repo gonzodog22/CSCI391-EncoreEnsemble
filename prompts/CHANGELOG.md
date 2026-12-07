@@ -42,3 +42,7 @@
 - Reflection noted that find_playlists takes no arguments "[REFLECTION] The find_playlists tool does not accept a 'title' argument, so the call was rejected; try invoking find_playlists() with no parameters, or consult the tool schema for the correct parameter name instead." so I elevated its reasoning to the tool schema, came from the B5 failure saved in traces/session_promotion_reflection.jsonl because the model invented arguments, which caused repeated failing calls and errors during testing.
 - Changed the tool schema to take title optionally + **_ignored, and now the resource error explains how to list the playlists in order to cut down on repeated errors
 - Added main loop reflexion: before it there were 8 identical repeats (traces\session_mainloop_before.jsonl), and after 2 reflections solved the problem in 3 calls (traces\session_mainloop_reflexion.jsonl)
+
+## v2.5.1
+- Added better failure messages to the get_feedback and get_recent_listens functions, so that when tools crash the model isnt blaming the arguments.
+- changed the judge and lastfm_curator .md's because the adversary was told to raise objections the judge was told to reject

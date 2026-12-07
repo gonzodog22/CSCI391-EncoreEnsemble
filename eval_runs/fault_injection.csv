@@ -1,3 +1,4 @@
 request_id,run,category,status,correct,tool_calls,llm_calls,retries,compressions,memory_reads,peak_tokens_in,total_tokens_in,total_tokens_out,est_cost_usd,latency_s,config,agents,mcp_calls,mcp_errors,plan_revisions,reflections,validator_revisions,resumed,escalations,overrides
-D2,1,,timeout,,5,5,12,0,1,2984,9251,2159,0.001141,287.68,final,2,0,0,0,1,0,0,0,0
-D2,2,,answered,,13,15,2,0,0,7031,47993,10925,0.007417,822.63,final,4,5,0,0,1,0,1,0,0
+D2,1,feature,timeout,,36,21,9,0,1,6016,59640,13800,0.007344,292.52,final,3,19,17,0,2,0,0,0,0
+D2,2,feature,timeout,,5,5,12,0,1,2984,9251,2159,0.001141,287.68,final,2,0,0,0,1,0,0,0,0
+D2,3,feature,answered,,13,15,2,0,0,7031,47993,10925,0.007417,822.63,final,4,5,0,0,1,0,1,0,0

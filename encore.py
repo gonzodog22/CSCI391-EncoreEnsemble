@@ -296,6 +296,8 @@ def get_recent_listens(count: int = 25) -> str:
                            timeout=SLOW_READ_TIMEOUT_S)
     if status != 200:
         return fail(classify_status(status), f"ListenBrainz listens request failed (HTTP {status}).").to_json()
+    if not isinstance(body, dict):
+        return fail("transient", "ListenBrainz sent back a response that wasn't JSON. Try again.").to_json()
     listens = []
     for item in body["payload"]["listens"]:
         meta = item["track_metadata"]
@@ -321,8 +323,10 @@ def get_feedback(score: str) -> str:
 
     status, body, _ = http("GET", f"{LB_API}/feedback/user/{LB_USER}/get-feedback", params=params,
                            timeout=SLOW_READ_TIMEOUT_S)
-    if status != 200 or not isinstance(body, dict):
+    if status != 200:
         return fail(classify_status(status), f"ListenBrainz feedback request failed (HTTP {status}).").to_json()
+    if not isinstance(body, dict):
+        return fail("transient", "ListenBrainz sent back a response that wasn't JSON. Try again.").to_json()
     feedback = []
     for item in body["feedback"]:
         meta = item.get("track_metadata") or {}
@@ -1886,8 +1890,9 @@ def run_debate(request, mode, run_id=None):
             taste = ", ".join(artists[:10])
             if taste == "":
                 taste = "unknown"
-            ckpt["taste"] = taste
-            save()
+            if fb["success"]:
+                ckpt["taste"] = taste
+                save()
 
         print("[debate] ListenBrainz curator proposing...")
         lb_prop = run_stage("propose_lb", Proposal, lambda: run_agent("lb_curator", lb_prompt, f"MODE: propose\nRequest: {request}\nThe user's loved artists (from ListenBrainz): {taste}", LB_TOOLS, Proposal, lb_fixed, budget, mode))
@@ -1907,20 +1912,21 @@ def run_debate(request, mode, run_id=None):
             trace("agent_error", optional=True, message="Last.fm not connected.")
             print("[debate] Last.fm isn't connected, continuing with ListenBrainz only.")
 
+        today = datetime.now().date().isoformat()
     #Critiques Stage
         critique_lb = None
         critique_lastfm = None
         if lastfm_prop is not None:
             try:
                 print("[debate] Last.fm curator critiquing ListenBrainz picks...")
-                critique_lb = run_stage("critique_lb", Critique, lambda: run_agent("lastfm_curator", lastfm_prompt, f"MODE: critique\nRequest: {request}\nThe ListenBrainz curator proposed:\n{lb_prop.model_dump_json()}", LASTFM_TOOLS, Critique, lastfm_critque_fixed, budget, mode))
+                critique_lb = run_stage("critique_lb", Critique, lambda: run_agent("lastfm_curator", lastfm_prompt, f"MODE: critique\nRequest: {request}\nToday's date: {today}\nThe ListenBrainz curator proposed:\n{lb_prop.model_dump_json()}", LASTFM_TOOLS, Critique, lastfm_critque_fixed, budget, mode))
             except (AgentFailed, RuntimeError) as e:
                         TRACE_CONTEXT["agent"] = "orchestrator"
                         trace("agent_error", optional=True, message=str(e)[:200])
                         print("[debate] Last.fm curator's critique failed, continuing without it.")
             try:
                 print("[debate] ListenBrainz curator critiquing Last.fm picks...")
-                critique_lastfm = run_stage("critique_lastfm", Critique, lambda: run_agent("lb_curator", lb_prompt, f"MODE: critique\nRequest: {request}\nThe Last.fm curator proposed:\n{lastfm_prop.model_dump_json()}", LB_TOOLS, Critique, lb_critque_fixed, budget, mode))
+                critique_lastfm = run_stage("critique_lastfm", Critique, lambda: run_agent("lb_curator", lb_prompt, f"MODE: critique\nRequest: {request}\nToday's date: {today}\nThe Last.fm curator proposed:\n{lastfm_prop.model_dump_json()}", LB_TOOLS, Critique, lb_critque_fixed, budget, mode))
             except (AgentFailed, RuntimeError) as e:
                 TRACE_CONTEXT["agent"] = "orchestrator"
                 trace("agent_error", optional=True, message=str(e)[:200])
@@ -1928,7 +1934,7 @@ def run_debate(request, mode, run_id=None):
                 
         #Judging STAGE
         print("[debate] Judge deciding...")
-        judge_task = "\n\n".join([f"Request: {request}", "ListenBrainz curator proposal:\n"+lb_prop.model_dump_json(), "Last.fm curator proposal:\n"+(lastfm_prop.model_dump_json() if lastfm_prop else "not avaliable"), "Last.fm's critique of the ListenBrainz picks:\n"+(critique_lb.model_dump_json() if critique_lb else "not available"), "ListenBrainz's critique of the Last.fm picks:\n"+(critique_lastfm.model_dump_json() if critique_lastfm else "not avaliable")])
+        judge_task = "\n\n".join([f"Request: {request}", f"Today's date: {today}", "ListenBrainz curator proposal:\n"+lb_prop.model_dump_json(), "Last.fm curator proposal:\n"+(lastfm_prop.model_dump_json() if lastfm_prop else "not avaliable"), "Last.fm's critique of the ListenBrainz picks:\n"+(critique_lb.model_dump_json() if critique_lb else "not available"), "ListenBrainz's critique of the Last.fm picks:\n"+(critique_lastfm.model_dump_json() if critique_lastfm else "not avaliable")])
 
         verdict = run_stage("judge", Verdict, lambda: run_agent("judge", judge_prompt, judge_task, [], Verdict, judge_fixed, budget, mode, tier="expensive"))
 
@@ -2013,6 +2019,11 @@ def run_debate(request, mode, run_id=None):
         TRACE_CONTEXT["agent"] = "orchestrator"
         trace("final", status="stuck", message=str(e)[:200])
         print(f"Agent Failed: {e}")
+        print(f"To resume: --resume {run_id}")
+    except (RuntimeError, requests.RequestException) as e:
+        TRACE_CONTEXT["agent"] = "orchestrator"
+        trace("final", status="stuck", message=str(e)[:200])
+        print(f"Model call failed: {e}")
         print(f"To resume: --resume {run_id}")
     finally:
         TRACE_CONTEXT.clear()

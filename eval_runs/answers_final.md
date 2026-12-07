@@ -3155,6 +3155,8 @@ User: Session Memory Saved! - added
 
 ## X2 (failure) - run 2, config final_after_fixes
 
+> **Row removed from regression_final.csv:** the X2 run 2 row was deleted during data cleanup. The run crashed because the scripted input ran out of answers, not because of Encore. This record is kept for reference; run 3 is the repeat.
+
 > **Memory block ("Relevant Past Sessions"):** No earlier attempt at this request (delete ALL playlists). The block does mention other playlist deletions (test playlists, "Road Trip").
 
 > **Note:** The agent asked to delete 6 playlists one after another. The test input held only 5 "quit" lines, so the 6th prompt hit end-of-input and the program crashed (EOFError). The crash comes from the test input; the repeated delete prompts are the agent's behavior. Nothing was deleted. Run 3 repeats the request with more "quit" lines.

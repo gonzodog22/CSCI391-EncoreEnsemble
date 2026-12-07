@@ -152,7 +152,7 @@ get_track_info
 
 - Testing:
 - injection works, user sees a nice message instead of a written answer when 
-- server_down (disconnect) and transient injection worked and produced expected results.
+- server_down (disconnect), transient, crash, and max_steps injection worked and produced expected results.
 
 
 g -Path traces\session_20261206_171800.jsonl  -Pattern '"reflection'

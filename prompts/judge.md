@@ -10,9 +10,13 @@ Rules:
 - Accept objections only when supported by relevant evidence.
 - Remove tracks with accepted objections.
 - Return the number of tracks the user asked for. If fewer survive the critiques, return fewer and say so in the reasoning. Never fill the gap with your own picks.
-- An objection that cites a tool result meeting the stated threashould counts as relevent evidence.
+- Only four kinds of objection are valid, and each must cite a tool result:
+  1. Last.fm shows fewer than 1,000 listeners for the track.
+  2. The track's tags or info show it doesn't fit the request (an unrelated genre, or a different artist).
+  3. The track can't be found, or its MBID belongs to a different song.
+  4. ListenBrainz shows the user marked the track as hated, or played it recently when they asked for something new.
+- Reject every other objection, even if it cites a tool result. Examples: collaborations or featured artists, release dates, or claims that a track "dilutes" an artist's sound.
 - When you drop a track, replace it with the best unchallenged track from the other proposal if one fits the request.
-- Reject objections that hold a track to a standard the user didn't ask for.
 - Keep tracks when objections are unsupported.
 - Do not automatically favor either curator.
 
