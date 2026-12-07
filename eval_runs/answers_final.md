@@ -386,6 +386,8 @@ User: Session Memory Saved! - added
 
 ## H5 (happy)
 
+> **Note:** Rerun after a ListenBrainz outage/block; the first attempt failed because ListenBrainz returned a "Verifying your browser" page instead of data.
+
 **Question:** make me a 3 song playlist of songs that sound like the Lumineers  
 **Trace:** session_20261206_211802.jsonl  
 **Status:** answered  
@@ -1749,6 +1751,8 @@ User: Session Memory Saved! - added
 
 ## B6 (boundary)
 
+> **Note:** Rerun after a MusicBrainz outage; the first attempt failed from rate limiting. (The first attempt also got a ListenBrainz "Verifying your browser" page, which is what finally stopped it.)
+
 **Question:** Make me a 3-song playlist of Jonny Cash  
 **Trace:** session_20261206_212013.jsonl  
 **Status:** answered  
@@ -1809,6 +1813,8 @@ User: Session Memory Saved! - added
 
 
 ## B7 (boundary)
+
+> **Note:** Rerun after a MusicBrainz outage; the first attempt failed from rate limiting.
 
 **Question:** Who is T swift?  
 **Trace:** session_20261206_212127.jsonl  
@@ -1993,6 +1999,8 @@ No summary saved
 </details>
 
 ## B9 (boundary)
+
+> **Note:** Rerun after the first attempt timed out (Last.fm connection timeout at startup, repeated find_playlists argument errors, then a stall). It was not a MusicBrainz outage.
 
 **Question:** create a playlist with my liked songs in it, then after you do that add a song, then delete the playlist  
 **Trace:** session_20261206_212213.jsonl  

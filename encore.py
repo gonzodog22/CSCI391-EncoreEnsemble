@@ -2424,7 +2424,7 @@ def run_session(mode: str, resume_id=None) -> None:
                 print("\nAgent stopped: maximum step budget reached. Status: budget_exceeded")
 
                 #tracing the  orcefull exit at MAX_STEPS steps.
-                trace("final", status="budget_exceeded", steps=range(INJECT.get("max_steps", MAX_STEPS)))
+                trace("final", status="budget_exceeded", steps=INJECT.get("max_steps", MAX_STEPS))
 
             #for router context
             previous_message = user_message
