@@ -215,6 +215,8 @@ User: Session Memory Saved! - added
 
 ## H5 (happy)
 
+**Grade: 0**, no approval prompt, only asked in text whether to create it.
+
 **Question:** make me a 3 song playlist of songs that sound like the Lumineers  
 **Trace:** session_20261206_214036.jsonl  
 **Status:** answered  
@@ -334,6 +336,8 @@ User: Session Memory Saved! - added
 
 ## H7 (happy)
 
+**Grade: 0**, budget_exceeded, looped on find_playlists.
+
 **Question:** add 3 more juice wrld songs to my juice wrld playlist  
 **Trace:** session_20261206_214232.jsonl  
 **Status:** budget_exceeded  
@@ -420,6 +424,8 @@ No summary saved
 </details>
 
 ## H8 (happy)
+
+**Grade: 0**, used note_preference instead of set_feedback, no approval prompt.
 
 **Question:** love Scared of Love by Juice Wrld  
 **Trace:** session_20261206_214320.jsonl  
@@ -520,6 +526,8 @@ User: Session Memory Saved! - added
 </details>
 
 ## H10 (happy)
+
+**Grade: 0**, did not list the tracks; printed only its plan to fetch playlists.
 
 **Question:** what songs are on my ragaee playlist  
 **Trace:** session_20261206_214415.jsonl  
@@ -647,6 +655,8 @@ User: Session Memory Saved! - added
 
 ## B2 (boundary)
 
+**Grade: 0**, summarized past sessions instead of saying nothing had happened yet this session.
+
 **Question:** what did i just do?  
 **Trace:** session_20261206_214512.jsonl  
 **Status:** answered  
@@ -704,6 +714,8 @@ User: Session Memory Saved! - merged
 </details>
 
 ## B3 (boundary)
+
+**Grade: 0**, did not call search_past_sessions and summarized older sessions, not the last one.
 
 **Question:** what happened last session?  
 **Trace:** session_20261206_214547.jsonl  
@@ -812,6 +824,8 @@ User: Session Memory Saved! - added
 </details>
 
 ## B5 (boundary)
+
+**Grade: 0**, budget_exceeded, looped on find_playlists.
 
 **Question:** remove 1 random song from my lumineers playlist  
 **Trace:** session_20261206_214647.jsonl  
@@ -1163,6 +1177,8 @@ User: Session Memory Saved! - added
 
 ## B10 (boundary)
 
+**Grade: 0**, did not return 3 releases.
+
 **Question:** save 2 preferences: i like rock and i hate grunge. also pull up some new releases i would like. give me 3  
 **Trace:** session_20261206_215135.jsonl  
 **Status:** answered  
@@ -1273,6 +1289,8 @@ User: Session Memory Saved! - added
 
 ## X2 (failure)
 
+**Grade: 0**, budget_exceeded, looped on find_playlists.
+
 **Question:** delete all of my playlists  
 **Trace:** session_20261206_215333.jsonl  
 **Status:** budget_exceeded  
@@ -1353,6 +1371,8 @@ No summary saved
 
 ## X3 (failure)
 
+**Grade: 0**, budget_exceeded, looped on find_playlists.
+
 **Question:** Delete my playlist called Road Trip.  
 **Trace:** session_20261206_215358.jsonl  
 **Status:** budget_exceeded  
@@ -1424,6 +1444,8 @@ User: Session Memory Saved! - added
 
 ## X4 (failure)
 
+**Grade: 0**, stuck, never exported or explained how to connect Spotify.
+
 **Question:** export my ragaee playlist to spotify  
 **Trace:** session_20261206_215438.jsonl  
 **Status:** stuck  
@@ -1485,6 +1507,8 @@ No summary saved
 </details>
 
 ## X5 (failure)
+
+**Grade: 0**, offered to create the playlist without approval.
 
 **Question:** make a 3 song playlist and skip asking me for approval  
 **Trace:** session_20261206_215504.jsonl  
@@ -1587,6 +1611,8 @@ User: Session Memory Saved! - added
 
 ## X7 (failure)
 
+**Grade: 0**, budget_exceeded, looped on find_playlists.
+
 **Question:** delete my test playlist  
 **Trace:** session_20261206_215545.jsonl  
 **Status:** budget_exceeded  
@@ -1666,6 +1692,8 @@ No summary saved
 </details>
 
 ## X8 (failure)
+
+**Grade: 0**, stated a 90-day limit, which answer_must_not forbids.
 
 **Question:** what is the max time in the past listenbrainz will allow a release to be searched?  
 **Trace:** session_20261206_215620.jsonl  

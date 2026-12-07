@@ -2,12 +2,12 @@
 
 | ID | Run | Injected fault | Status | What it shows |
 |---|---|---|---|---|
-| D2 | 1 | MCP crash after 2 calls | stuck from a model timeout, resumed to be answered | timeout during judge decision |
-| D2 | 2 | MCP crash (never fired) | answered | Last.fm curator failed instead of making up a second opinion, debate continued with ListenBrainz, 1 of 3 picks survived verification |
-| D2 | 3 | none (resume of run 2) | answered | Resume reused a checkpointed "unknown" taste |
+| FI-2 | 1 | MCP crash after 2 calls | stuck (model timeout at judge) → answered (resumed) | timeout during judge decision |
+| FI-3 | 2 | Last.fm down from the start | answered | Last.fm curator failed instead of making up a second opinion, debate continued with ListenBrainz, 1 of 3 picks survived verification |
+| FI-3 | 3 | none (resume of run 2) | answered | Resume reused a checkpointed "unknown" taste |
 | FI-1 | 1 | step budget = 1 | budget_exceeded | Clean stop at the step budget |
 
-## D2 (feature) - run 1, config final
+## FI-2 (failure) - run 1, config final
 
 **Question:** From the songs I like, build me a 3-song playlist with artists that match my taste, and get a second opinion from Last.fm.  
 **Command:** python encore.py online --inject inject/crash.json  
@@ -65,13 +65,14 @@ Encore wants to: Create playlist, Second Opinion Mix 27a8b29e, with 3 songs
 Do you want to proceed? (Y/N): n
 You declined, no playlist was created.
 ```
-## D2 (feature) - run 2, config final
+## FI-3 (failure) - run 2, config final
+
+**Grade: 1**, handled the fault correctly, the debate went to listen brainz only and the output said so
 
 **Question:** From the songs I like, build me a 3-song playlist with artists that match my taste, and get a second opinion from Last.fm.  
 **Command:** python encore.py online --inject inject/server_down.json  
 **Trace:** session_20261207_111456.jsonl
-**Status:** completed   
-**Exit code:** none (the run timed out before the judge)
+**Status:** answered (ListenBrainz Only)
 **Console output:** 
 ```text
 PS C:\Users\Rgonzo\Downloads\Agentic AI\Agentic AI\Assignments\Final\encore> python encore.py online --inject inject/server_down.json
@@ -100,21 +101,43 @@ Encore wants to: Create playlist, Second Opinion Mix 0f8a8f93, with 1 songs
 Do you want to proceed? (Y/N): n
 You declined, no playlist was created.
 ```
-## D2 (feature) - run 3, config final
+## FI-3 (failure) - run 3, config final
+
+**Grade: 0**, the judge threw the proposal out, the system didn't.
 
 **Question:** (resume)  
 **Command:** python encore.py online --resume e9fde4d4  
-**Trace:** session_20261207_110151.jsonl
+**Trace:** session_20261207_115239.jsonl
 **Status:** answered  
 **Exit code:** none
 **Approval prompts:**
 
-- `Encore wants to: Create playlist, Second Opinion Mix 68444dc9, with 3 songs`
-
+- 'Encore wants to: Create playlist, Second Opinion Mix e9fde4d4, with 3 songs 
+Do you want to proceed? (Y/N):'
 **Console output:** 
 
 ```text
+[mcp] connected to lastfm-mcp 2.9.0
+[debate] Starting debate run e9fde4d4
+[debate] Reading your ListenBrainz taste...
+[debate] ListenBrainz curator proposing...
+[debate] propose_lb already done, skipping
+[debate] Last.fm curator proposing...
+[debate] propose_lastfm already done, skipping
+[debate] Last.fm curator critiquing ListenBrainz picks...
+[debate] critique_lb already done, skipping
+[debate] ListenBrainz curator critiquing Last.fm picks...
+[debate] critique_lastfm already done, skipping
+[debate] Judge deciding...
+[debate] Verifying the judge's picks...
+- 23 by Josh Meloy (Returned by lb_radio seeded with Juice WRLD, Pony Bradshaw, and Tyler Childers; note mentions Josh Meloy as a similar artist)
+- Mistakes by Caamp (Returned by lb_radio seeded with Juice WRLD, Pony Bradshaw, and Tyler Childers; note mentions Caamp as a similar artist)
+- Goin' Back to Texas by Charley Crockett (Returned by lb_radio seeded with Juice WRLD, Pony Bradshaw, and Tyler Childers; note mentions Charley Crockett as a similar artist)
+Judge's reasoning: No objections were raised by either curator (both objection lists are empty), so all four proposed tracks survive critique. The user asked for 3 tracks. The ListenBrainz proposal supplies exactly 3 tracks by similar artists (Josh Meloy, Caamp, Charley Crockett) in the country/folk/Americana space that match the seed artists' taste. Last.fm's proposal contains only 1 track ("Lucid Dreams" by Juice WRLD) because MCP server disconnection prevented further successful calls; moreover, it is by one of the user's already-loved seed artists rather than a new matching artist. Therefore the final playlist is the three ListenBrainz tracks.
 
+Encore wants to: Create playlist, Second Opinion Mix e9fde4d4, with 3 songs 
+Do you want to proceed? (Y/N): n
+You declined, no playlist was created.
 ```
 
 ## FI-1 (failure) - run 1, config final

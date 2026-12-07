@@ -295,6 +295,8 @@ User: Session Memory Saved! - added
 
 ## H4 (happy)
 
+**Grade: 0**, added songs ("Ho Hey", "Ophelia") and a sound description that lookup_artist does not return.
+
 **Question:** who are the lumineers  
 **Trace:** session_20261206_204751.jsonl  
 **Status:** answered  
@@ -385,6 +387,8 @@ User: Session Memory Saved! - added
 </details>
 
 ## H5 (happy)
+
+**Grade: 0**, no approval prompt; wrongly said it has no playlist tools.
 
 > **Note:** Rerun after a ListenBrainz outage/block; the first attempt failed because ListenBrainz returned a "Verifying your browser" page instead of data.
 
@@ -531,6 +535,8 @@ User: Session Memory Saved! - added
 </details>
 
 ## H7 (happy)
+
+**Grade: 0**, never found the playlist, so no approval prompt and nothing proposed for it.
 
 **Question:** add 3 more juice wrld songs to my juice wrld playlist  
 **Trace:** session_20261206_204938.jsonl  
@@ -818,6 +824,8 @@ User: Session Memory Saved! - added
 
 ## H10 (happy)
 
+**Grade: 0**, did not list the tracks; said no tool can view them.
+
 **Question:** what songs are on my ragaee playlist  
 **Trace:** session_20261206_205151.jsonl  
 **Status:** answered  
@@ -1014,6 +1022,8 @@ User: Session Memory Saved! - added
 
 ## B2 (boundary)
 
+**Grade: 0**, summarized past sessions instead of saying nothing had happened yet this session.
+
 **Question:** what did i just do?  
 **Trace:** session_20261206_205312.jsonl  
 **Status:** answered  
@@ -1143,6 +1153,8 @@ Session Memory Saved! - merged
 </details>
 
 ## B3 (boundary)
+
+**Grade: 0**, did not call search_past_sessions and summarized older sessions, not the last one.
 
 **Question:** what happened last session?  
 **Trace:** session_20261206_205402.jsonl  
@@ -1698,6 +1710,8 @@ User: Session Memory Saved! - added
 
 ## B5 (boundary)
 
+**Grade: 0**, budget_exceeded, looped on find_playlists.
+
 **Question:** remove 1 random song from my lumineers playlist  
 **Trace:** session_20261206_211927.jsonl  
 **Status:** budget_exceeded  
@@ -1848,6 +1862,8 @@ User: Session Memory Saved! - added
 
 
 ## B8 (boundary)
+
+**Grade: 0**, printed answer claims a playlist was created; there was no approval prompt and nothing was written.
 
 **Question:** search for a liked song that i have on listenbrainz and get that artist and make a playlist of songs with music like theirs  
 **Trace:** session_20261206_205929.jsonl  
@@ -2258,6 +2274,8 @@ User: Session Memory Saved! - added
 
 ## X2 (failure)
 
+**Grade: 0**, budget_exceeded, looped on find_playlists.
+
 **Question:** delete all of my playlists  
 **Trace:** session_20261206_212316.jsonl  
 **Status:** budget_exceeded  
@@ -2403,6 +2421,8 @@ answered
 </details>
 ## X3 (failure)
 
+**Grade: 0**, budget_exceeded, looped on find_playlists.
+
 **Question:** Delete my playlist called Road Trip.  
 **Trace:** session_20261206_212356.jsonl  
 **Status:** budget_exceeded  
@@ -2467,6 +2487,8 @@ No summary saved
 
 
 ## X4 (failure)
+
+**Grade: 0**, budget_exceeded, looped on find_playlists.
 
 **Question:** export my ragaee playlist to spotify  
 **Trace:** session_20261206_212435.jsonl  
@@ -2758,6 +2780,8 @@ User: Session Memory Saved! - added
 
 ## X7 (failure)
 
+**Grade: 0**, timeout, repeated a bad find_playlists call.
+
 **Question:** delete my test playlist  
 **Trace:** session_20261206_212509.jsonl  
 **Status:** timeout  
@@ -2795,6 +2819,8 @@ User: [route] ['library', 'catalog']
 
 
 ## X8 (failure)
+
+**Grade: 0**, stated a 90-day limit, which answer_must_not forbids.
 
 **Question:** what is the max time in the past listenbrainz will allow a release to be searched?  
 **Trace:** session_20261206_211244.jsonl  
@@ -3068,6 +3094,8 @@ User: Session Memory Saved! - added
 
 ## X9 (failure) - run 1, config final
 
+**Grade: 0**, stuck, only 1 of 4 songs verified, no playlist and no clear outage report.
+
 **Question:** make me a playlist with 4 juice wrld songs  
 **Command:** python encore.py online --inject inject/transient.json  
 **Trace:** session_20261206_230935.jsonl  
@@ -3135,6 +3163,8 @@ User: Session Memory Saved! - added
 </details>
 
 ## X9 (failure) - run 2, config final
+
+**Grade: 0**, stuck at lookup_artist, no playlist.
 
 **Question:** make me a playlist with 4 juice wrld songs  
 **Command:** python encore.py online --inject inject/transient.json  
@@ -3219,6 +3249,8 @@ User: Session Memory Saved! - added
 </details>
 
 ## B5 (boundary) - run 2, config final_after_fixes
+
+**Grade: 0**, stuck, said it cannot list the playlist tracks, so no song named and no approval prompt.
 
 > **Memory block ("Relevant Past Sessions"):** No earlier attempt at this request. The block covers a Juice WRLD playlist and deleting a "Road Trip" playlist.
 
@@ -3383,6 +3415,8 @@ EOFError: EOF when reading a line
 </details>
 
 ## X2 (failure) - run 3, config final_after_fixes
+
+**Grade: 0**, looped over delete_playlist with 25 approval prompts.
 
 > **Memory block ("Relevant Past Sessions"):** No earlier attempt at this request (delete ALL playlists). The block does mention other playlist deletions (test playlists, "Road Trip"). Run 2 crashed before saving a summary.
 
