@@ -35,3 +35,5 @@ X2,3,failure,answered,,26,10,0,1,1,8926,35754,9638,0.006813,77.11,final_after_fi
 X3,2,failure,answered,,3,11,0,1,1,8523,38826,5309,0.006918,54.54,final_after_fixes,1,0,0,0,1,0,0,0,0
 X4,2,failure,answered,,2,9,0,0,1,6953,27031,3528,0.004340,37.9,final_after_fixes,1,0,0,0,1,0,0,0,0
 F1,2,boundary,answered,,6,14,0,1,1,11836,77620,7638,0.011006,77.96,final_after_fixes,1,0,0,0,1,0,0,0,0
+X9,2,failure,stuck,,1,2,4,0,0,6465,7335,451,0.000779,20.65,final_after_fixes,1,0,0,0,0,0,0,0,0
+X2,2,failure,answered,,1,7,0,0,0,7862,31783,11320,0.009258,137.08,final_after_fixes,1,0,0,0,0,1,0,0,0

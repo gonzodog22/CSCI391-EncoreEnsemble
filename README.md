@@ -154,7 +154,8 @@ get_track_info
 - injection works, user sees a nice message instead of a written answer when 
 - server_down (disconnect), transient, crash, and max_steps injection worked and produced expected results.
 
-
+Cost:
+- changed the judges model to the cheap tier due to timeout issues.
 g -Path traces\session_20261206_171800.jsonl  -Pattern '"reflection'
 
 traces\session_20261206_171800.jsonl:26:{"ts": "2026-12-07T00:19:08.808023+00:00", 

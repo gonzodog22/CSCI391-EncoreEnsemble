@@ -367,7 +367,10 @@ def verify_recordings(recording_mbids: list):
         if mbid in _recording_cache: #its already verified
             verified_ids.append(_recording_cache[mbid])
             continue
-        status, body, _ = http("GET", f"{MB_API}/recording/{mbid}", params={"inc":"artist-credits"}, timeout=SLOW_READ_TIMEOUT_S)
+        for attempt in range(3):
+            status, body, _ = http("GET", f"{MB_API}/recording/{mbid}", params={"inc":"artist-credits"}, timeout=SLOW_READ_TIMEOUT_S)
+            if status == 200 or status in (400, 404):
+                break
 
         if status == 200:
             _recording_cache[mbid] = {"recording_mbid": body["id"], "title": body.get("title"), "artist":   "".join(c["name"] + c.get("joinphrase", "") for c in body.get("artist-credit", [])), "length_s": (body.get("length") or 0) // 1000}
@@ -1936,7 +1939,7 @@ def run_debate(request, mode, run_id=None):
         print("[debate] Judge deciding...")
         judge_task = "\n\n".join([f"Request: {request}", f"Today's date: {today}", "ListenBrainz curator proposal:\n"+lb_prop.model_dump_json(), "Last.fm curator proposal:\n"+(lastfm_prop.model_dump_json() if lastfm_prop else "not avaliable"), "Last.fm's critique of the ListenBrainz picks:\n"+(critique_lb.model_dump_json() if critique_lb else "not available"), "ListenBrainz's critique of the Last.fm picks:\n"+(critique_lastfm.model_dump_json() if critique_lastfm else "not avaliable")])
 
-        verdict = run_stage("judge", Verdict, lambda: run_agent("judge", judge_prompt, judge_task, [], Verdict, judge_fixed, budget, mode, tier="expensive"))
+        verdict = run_stage("judge", Verdict, lambda: run_agent("judge", judge_prompt, judge_task, [], Verdict, judge_fixed, budget, mode, tier="cheap"))
 
         TRACE_CONTEXT["agent"] = "orchestrator"
         TRACE_CONTEXT["stage"] = "write"
@@ -1964,6 +1967,9 @@ def run_debate(request, mode, run_id=None):
 
         if not_found:
             print(f"Dropped recordings (not found): {not_found}")
+        unconfirmed = result["data"]["unconfirmed"]
+        if unconfirmed:
+            print(f"Dropped recordings (MusicBrainz didn't answer): {unconfirmed}")
             
         recording_mbids = verified
         lines = []
@@ -2079,9 +2085,10 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
 
     ##REFLECTION##
     reflections = []
+    mcp_ok = 0
     history = []
     seen_failures = set()
-
+   
     for step in range(max_steps):
         budget.spend()
         if step == max_steps-1:
@@ -2101,6 +2108,8 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
                     items = getattr(validatedobj, "tracks", [])+getattr(validatedobj, "objections", [])+ getattr(validatedobj, "accepted_objections", [])
                     submitted = [item.recording_mbid for item in items]
                     unsupported = [m for m in submitted if m not in seen_mbids]
+                    if agent_name == "lastfm_curator" and mcp_ok == 0:
+                        raise AgentFailed("Last.fm curator got no Last.fm data, so its output would be ungrounded.")
                     if not unsupported:
                         trace("agent_msg", valid=True)
                         return validatedobj
@@ -2121,6 +2130,8 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
                 parsed = json.loads(content)
                 if parsed["success"]:
                     seen_mbids.update(UUID_RE.findall(content))
+                    if name in lastfm.ALLOWLIST:
+                        mcp_ok += 1
 
                 trace("tool_call", tool=name, args=args, success=parsed["success"], error_category=parsed.get("error_category"), message=parsed.get("error"))
 
@@ -2249,6 +2260,8 @@ def run_session(mode: str, resume_id=None) -> None:
             reflections = []
             history = []
             seen_failures = set()
+            write_declined = False
+            
             # TODO 4: bounded ReAct loop -- route tools (Lab 4), reinject constraints every call
                 #         (Lab 3), retry transient errors with backoff_delays(), gate writes behind
                 #         approval, compress working memory past its budget, log every step (Part 6)
@@ -2368,9 +2381,14 @@ def run_session(mode: str, resume_id=None) -> None:
                                 result = fail("input", f"Tool isnt avalible for this request {tool_name}. Use a valid tool or call final_answer").to_json()
                             elif tool_name in MBID_WRITES and unverified:
                                 result = fail("input", f"These MBIDs weren't verified yet: {unverified}. Use verify_recordings first.").to_json()
+
+                            elif tool_name in WRITE_TOOLS and write_declined:
+                                result = fail("resource", "The user already declined a write in this request. Don't ask again. Call final_answer and ask what they want to change.").to_json()
+                                force_final_answer = True
                             #checking with user if they want to write and spitting a resource error back to the agent for the tool call
                             elif tool_name in WRITE_TOOLS and not approved(tool_name, tool_args):
-                                result = fail("resource", "The user decliend this write. Do not retry but rather ask what they want to change.").to_json()
+                                write_declined = True
+                                result = fail("resource", "The user declined this write. Do not retry; call final_answer and ask what they want to change.").to_json()
                             else:
                                 result = run_tool(tool_name, tool_args)
                                 #after a successful verify recordings call:

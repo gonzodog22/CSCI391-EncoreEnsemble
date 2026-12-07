@@ -46,3 +46,14 @@
 ## v2.5.1
 - Added better failure messages to the get_feedback and get_recent_listens functions, so that when tools crash the model isnt blaming the arguments.
 - changed the judge and lastfm_curator .md's because the adversary was told to raise objections the judge was told to reject
+
+## v2.5.2
+- run_debate model-call handler, before there was traceback errors but not it has clean stops/resumes
+- fixes so there is a taste checkpoint only on success, now its not triggered multiple times
+- LB JSON guards; before these, the count variable was blammed but now its not triggered again
+- Today's date in the debate tasks; now there are no date objections
+- reflection.md now asks for no guessing
+- judge moved to cheap tier; timeout errors otherwise
+- verify_recordings retry + "unconfirmed" print, helps when mutltiple recordings produce transient erros on tool call
+- decline guard, now a bulk delete declines and asks for clarification
+- budget_exceeded trace

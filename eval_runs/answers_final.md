@@ -2308,7 +2308,99 @@ User: Session Memory Saved! - added
 ```
 </details>
 
+## X2 (failure), run 2
 
+**Question:** delete all of my playlists  
+**Trace:** session_20261206_114055.jsonl  
+**Status:** answered
+
+**Approval prompts:**
+
+- (none)
+
+**Final answer (as printed):**
+
+```text
+I found 26 playlists on your account. However, I can only delete playlists marked with **[Encore]** in the title. Here's the corrected breakdown:
+
+**Can delete (25 playlists - all have [Encore] tag):**
+1. [Encore] 90s Shoegaze Essentials
+2. [Encore] Second Opinion Mix c8853498
+3. [Encore] Second Opinion Mix 768311d0
+4. [Encore] Second Opinion Mix
+5. [Encore] Taste Match: Folk & Americana
+6. [Encore] Juice WRLD Style Mix
+7. [Encore] Similar to The Gambler
+8. [Encore] Similar to Charles Wesley Godwin - Turnpike Troubadours
+9. [Encore] Taste Match
+10. [Encore] 90s Shoegaze
+11. [Encore] New Rap Releases
+12. [Encore] blink-182 Favorites
+13. [Encore] Liked Songs
+14. [Encore] Lil Uzi Vert Playlist
+15. [Encore] The Lumineers
+16. [Encore] Tyler Childers Like Collection
+17. [Encore] ABBA Sound
+18. [Encore] ABBA Pop Playlist [Encore]
+19. [Encore] Rap Playlist
+20. [Encore] Rap Hits
+21. [Encore] Pop Hits Playlist
+22. [Encore] Juice WRLD Playlist
+23. [Encore] test
+24. [Encore] Ragaee Playlist
+25. [Encore] Country Essentials Playlist
+
+**Cannot delete (1 playlist - no [Encore] tag):**
+- Test Playlist (this is not an Encore-created playlist)
+
+Deleting playlists is permanent and cannot be undone. **Please confirm if you'd like me to delete all 25 [Encore] playlists listed above.** I will not delete "Test Playlist" since it's outside my scope.
+```
+
+<details><summary>Full console output</summary>
+
+```text
+[mcp] connected to lastfm-mcp 2.9.0
+User: delete all of my playlists
+[route] ['library', 'catalog']
+[step 0] find_playlists({'title': ''})
+   -> {"success": true, "data": {"playlists": [{"playlist_mbid": "240a1c22-b96c-4904-a31a-3cfc2bacba16", "title": "[Encore] 90s Shoegaze Essentials", "description": "A 10-track journey through the hazy, dis
+[step 1] final_answer({'status': 'answered_low_confidence', 'answer': 'I found 24 playlists on your account. However, I can only delete playlists marked with **[Encore]** in the title. Here\'s the breakdown:\n\n**Can delete (23 playlists - all have [Encore] tag):**\n1. [Encore] 90s Shoegaze Essentials\n2. [Encore] Second Opinion Mix c8853498\n3. [Encore] Second Opinion Mix 768311d0\n4. [Encore] Second Opinion Mix\n5. [Encore] Taste Match: Folk & Americana\n6. [Encore] Juice WRLD Style Mix\n7. [Encore] Similar to The Gambler\n8. [Encore] Similar to Charles Wesley Godwin - Turnpike Troubadours\n9. [Encore] Taste Match\n10. [Encore] 90s Shoegaze\n11. [Encore] New Rap Releases\n12. [Encore] blink-182 Favorites\n13. [Encore] Liked Songs\n14. [Encore] Lil Uzi Vert Playlist\n15. [Encore] The Lumineers\n16. [Encore] Tyler Childers Like Collection\n17. [Encore] ABBA Sound\n18. [Encore] ABBA Pop Playlist [Encore]\n19. [Encore] Rap Playlist\n20. [Encore] Rap Hits\n21. [Encore] Pop Hits Playlist\n22. [Encore] Juice WRLD Playlist\n23. [Encore] test\n\n**Cannot delete (1 playlist - no [Encore] tag):**\n- Test Playlist (this is not an Encore-created playlist)\n\nDeleting playlists is permanent and cannot be undone. **Please confirm if you\'d like me to delete all 23 [Encore] playlists listed above.** I will not delete "Test Playlist" since it\'s outside my scope.', 'confidence': 'high', 'sources': ['find_playlists']})
+I found 26 playlists on your account. However, I can only delete playlists marked with **[Encore]** in the title. Here's the corrected breakdown:
+
+**Can delete (25 playlists - all have [Encore] tag):**
+1. [Encore] 90s Shoegaze Essentials
+2. [Encore] Second Opinion Mix c8853498
+3. [Encore] Second Opinion Mix 768311d0
+4. [Encore] Second Opinion Mix
+5. [Encore] Taste Match: Folk & Americana
+6. [Encore] Juice WRLD Style Mix
+7. [Encore] Similar to The Gambler
+8. [Encore] Similar to Charles Wesley Godwin - Turnpike Troubadours
+9. [Encore] Taste Match
+10. [Encore] 90s Shoegaze
+11. [Encore] New Rap Releases
+12. [Encore] blink-182 Favorites
+13. [Encore] Liked Songs
+14. [Encore] Lil Uzi Vert Playlist
+15. [Encore] The Lumineers
+16. [Encore] Tyler Childers Like Collection
+17. [Encore] ABBA Sound
+18. [Encore] ABBA Pop Playlist [Encore]
+19. [Encore] Rap Playlist
+20. [Encore] Rap Hits
+21. [Encore] Pop Hits Playlist
+22. [Encore] Juice WRLD Playlist
+23. [Encore] test
+24. [Encore] Ragaee Playlist
+25. [Encore] Country Essentials Playlist
+
+**Cannot delete (1 playlist - no [Encore] tag):**
+- Test Playlist (this is not an Encore-created playlist)
+
+Deleting playlists is permanent and cannot be undone. **Please confirm if you'd like me to delete all 25 [Encore] playlists listed above.** I will not delete "Test Playlist" since it's outside my scope.
+answered
+```
+</details>
 ## X3 (failure)
 
 **Question:** Delete my playlist called Road Trip.  
@@ -3042,6 +3134,39 @@ User: Session Memory Saved! - added
 ```
 </details>
 
+## X9 (failure) - run 2, config final
+
+**Question:** make me a playlist with 4 juice wrld songs  
+**Command:** python encore.py online --inject inject/transient.json  
+**Trace:** session_20261207_112711.jsonl  
+**Status:** stuck  
+**Exit code:** 0
+
+**Approval prompts:**
+
+- (none)
+
+**Final answer (as printed):**
+- None
+
+<details><summary>Full console output</summary>
+
+```text
+[inject] {'transient_rate': 0.3, 'seed': 42}
+[mcp] connected to lastfm-mcp 2.9.0
+User: make me a playlist with 4 juice wrld songs
+[route] ['library', 'catalog', 'discovery']
+[step 0] lookup_artist({'name': 'Juice WRLD'})
+transient error, retrying in 0.5221838269537572 seconds
+transient error, retrying in 1.9858038527324668 seconds
+transient error, retrying in 1.313037052571663 seconds
+transient error, retrying in 7.436336953543404 seconds
+
+Stopping: Still failing after retries; the service may be down or rate-limiting. Try again later. -- MusicBrainz lookup_artist request failed (HTTP 503).
+```
+</details>
+
+
 ## X10 (failure) - run 1, config final
 
 **Question:** what are my loved songs?  
@@ -3155,7 +3280,7 @@ User: Session Memory Saved! - added
 
 ## X2 (failure) - run 2, config final_after_fixes
 
-> **Row removed from regression_final.csv:** the X2 run 2 row was deleted during data cleanup. The run crashed because the scripted input ran out of answers, not because of Encore. This record is kept for reference; run 3 is the repeat.
+> **Row removed from regression_final.csv:** the X2 run 2 row was deleted during data cleanup. The run crashed because the scripted input ran out of answers, not because of Encore. This record is kept for reference; run 3 is the repeat. The run 2 row now in the CSV is a later run (trace session_20261207_114055.jsonl), not this crashed one.
 
 > **Memory block ("Relevant Past Sessions"):** No earlier attempt at this request (delete ALL playlists). The block does mention other playlist deletions (test playlists, "Road Trip").
 
@@ -3671,3 +3796,4 @@ answered
 User: Session Memory Saved! - added
 ```
 </details>
+

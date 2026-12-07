@@ -2,8 +2,8 @@
 
 | ID | Run | Injected fault | Status | What it shows |
 |---|---|---|---|---|
-| D2 | 1 | MCP crash after 2 calls | timeout | Crashed during judge decision|
-| D2 | 2 | MCP crash (never fired) | timeout | A ListenBrainz outage used up the time limit |
+| D2 | 1 | MCP crash after 2 calls | stuck from a model timeout, resumed to be answered | timeout during judge decision |
+| D2 | 2 | MCP crash (never fired) | answered | Last.fm curator failed instead of making up a second opinion, debate continued with ListenBrainz, 1 of 3 picks survived verification |
 | D2 | 3 | none (resume of run 2) | answered | Resume reused a checkpointed "unknown" taste |
 | FI-1 | 1 | step budget = 1 | budget_exceeded | Clean stop at the step budget |
 
@@ -11,82 +11,111 @@
 
 **Question:** From the songs I like, build me a 3-song playlist with artists that match my taste, and get a second opinion from Last.fm.  
 **Command:** python encore.py online --inject inject/crash.json  
-**Trace:** session_20261207_100449.jsonl
-**Status:** timeout  
+**Traces:** session_20261207_104243.jsonl & session_20261207_104907.jsonl
+**Status:** timeout --> answered  
 **Console output:**  
 ```text
-    [inject] {'mcp_crash_after': 2}
-    [mcp] connected to lastfm-mcp 2.9.0
-    User: From the songs I like, build me a 3-song playlist with artists that match my taste, and get a second opinion from Last.fm.
-    [route] ['listening', 'discovery', 'library', 'catalog', 'second_opinion']
-    [debate] Starting debate run 3e1d704b
-    [debate] Reading your ListenBrainz taste...
-    [debate] ListenBrainz curator proposing...
-    [debate] Last.fm curator proposing...
-    transient error, retrying in 0.16634839804717316 seconds
-    transient error, retrying in 1.2349052711634398 seconds
-    transient error, retrying in 3.9525285629277094 seconds
-    [reflexion] [REFLECTION] MusicBrainz has no recording titled "Silverada" by Silverada, so that title isn't available there; try searching recordings with only artist "Silverada" (no title) to find existing tracks, or drop it and use another recording from the similar-artists results.
-    [reflexion] [REFLECTION] `search_recordings` requires a non-empty title, so searching by artist alone with an empty title is impossible; since "Silverada" isn't a valid MusicBrainz recording title, drop it and use a recording that already succeeded, such as "All Your'n" by Tyler Childers or "Without You" by The Kid LAROI.
-    transient error, retrying in 0.5795976008915583 seconds
-    [reflexion] [REFLECTION] This track isn't in MusicBrainz, so drop it and use another recording that already succeeded, such as "Without You" by The Kid LAROI or "All Your'n" by Tyler Childers.
-    [debate] Last.fm curator critiquing ListenBrainz picks...
-    transient error, retrying in 0.014031155454500732 seconds
-    transient error, retrying in 0.5052800349846485 seconds
-    [debate] ListenBrainz curator critiquing Last.fm picks...
-    [reflexion] [REFLECTION] get_recent_listens doesn't accept a count argument—the {"count": 50} call triggered a string-indexing error, so retry it with no arguments instead.
-    [debate] Judge deciding...
-    Session Memory Saved! - added
-    Traceback (most recent call last):
-        ** below this line is a timeout error coming from the chat call to the judge
+[inject] {'mcp_crash_after': 2}
+[mcp] connected to lastfm-mcp 2.9.0
+User: rom the songs I like, build me a 3-song playlist with artists that match my taste, and get a second opinion from Last.fm.  
+[route] ['listening', 'catalog', 'discovery', 'library', 'second_opinion']
+[debate] Starting debate run 27a8b29e
+[debate] Reading your ListenBrainz taste...
+[debate] ListenBrainz curator proposing...
+[debate] Last.fm curator proposing...
+transient error, retrying in 0.5909214385837089 seconds
+transient error, retrying in 0.04988526020814066 seconds
+[reflexion] [REFLECTION] "Silverada" was used as both a song title and artist, but it is an artist name (like the prior Pony Bradshaw and Tyler Childers steps), and MusicBrainz has no recording titled "Silverada" by that artist. Instead, call search_recordings with only the artist "Silverada" and no title, since no Silverada song title is provided in the task or earlier results.
+[reflexion] [REFLECTION] search_recordings requires a non-empty title, but no Silverada song title is provided in the task or earlier results, so passing an empty title is invalid; instead, abandon this recording search and use a different step or tool that works with only the artist "Silverada".
+transient error, retrying in 0.8022794464184949 seconds
+transient error, retrying in 0.385074711686505 seconds
+transient error, retrying in 0.785492929235001 seconds
+transient error, retrying in 0.3931455599736685 seconds
+[reflexion] [REFLECTION] "Arlo McKinley" was used as both the song title and artist, but MusicBrainz has no recording titled "Arlo McKinley" by that artist; since no song title is provided in the task or earlier results, abandon the title-based recording search and use a different tool that works with only the artist "Arlo McKinley".
+[debate] Last.fm curator critiquing ListenBrainz picks...
+transient error, retrying in 0.8008811296077275 seconds
+[debate] ListenBrainz curator critiquing Last.fm picks...
+[debate] Judge deciding...
+Model call failed: HTTPSConnectionPool(host='openrouter.ai', port=443): Read timed out. (read timeout=120)
+To resume: --resume 27a8b29e
+User:                                                                                  
+
+CNTRL+C - Session Ended.
+Session Memory Saved! - added
+PS C:\Users\Rgonzo\Downloads\Agentic AI\Agentic AI\Assignments\Final\encore> python encore.py online --resume 27a8b29e         
+[mcp] connected to lastfm-mcp 2.9.0
+[debate] Starting debate run 27a8b29e
+[debate] Reading your ListenBrainz taste...
+[debate] ListenBrainz curator proposing...
+[debate] propose_lb already done, skipping
+[debate] Last.fm curator proposing...
+[debate] propose_lastfm already done, skipping
+[debate] Last.fm curator critiquing ListenBrainz picks...
+[debate] critique_lb already done, skipping
+[debate] ListenBrainz curator critiquing Last.fm picks...
+[debate] critique_lastfm already done, skipping
+[debate] Judge deciding...
+[debate] Verifying the judge's picks...
+- Lucid Dreams by Juice WRLD (Last.fm curator proposal: Juice WRLD is one of the user's loved artists; search_recordings confirms MBID for Lucid Dreams by Juice WRLD.)
+- Feathered Indians by Tyler Childers (Last.fm curator proposal: Last.fm get_similar_artists for Pony Bradshaw lists Tyler Childers at 47% match; search_recordings confirms MBID for Feathered Indians by Tyler Childers.)
+- Dope Mountain by Pony Bradshaw (ListenBrainz curator proposal: lb_radio result using seed artists Juice WRLD, Pony Bradshaw, and Tyler Childers - direct match to loved artist Pony Bradshaw.)
+Judge's reasoning: No objections were raised by either curator. Selected three tracks covering all three loved artists (Juice WRLD, Tyler Childers, Pony Bradshaw) using Last.fm's recommendations for Juice WRLD and Tyler Childers (the requested second opinion) and ListenBrainz's direct loved-artist match for Pony Bradshaw.
+
+Encore wants to: Create playlist, Second Opinion Mix 27a8b29e, with 3 songs 
+Do you want to proceed? (Y/N): n
+You declined, no playlist was created.
 ```
 ## D2 (feature) - run 2, config final
 
 **Question:** From the songs I like, build me a 3-song playlist with artists that match my taste, and get a second opinion from Last.fm.  
-**Command:** python encore.py online --inject inject/crash.json  
-**Trace:** session_20261206_232741.jsonl  
-**Status:** timeout  
+**Command:** python encore.py online --inject inject/server_down.json  
+**Trace:** session_20261207_111456.jsonl
+**Status:** completed   
 **Exit code:** none (the run timed out before the judge)
-
-**Approval prompts:**
-
-- (none)
-
-**Final answer (as printed):**
-
+**Console output:** 
 ```text
-None: the run timed out before the judge.
-```
+PS C:\Users\Rgonzo\Downloads\Agentic AI\Agentic AI\Assignments\Final\encore> python encore.py online --inject inject/server_down.json
+[inject] {'mcp_crash_after': 0}
+[mcp] connected to lastfm-mcp 2.9.0
+User: From the songs I like, build me a 3-song playlist with artists that match my taste, and get a second opinion from Last.fm.
+[route] ['listening', 'catalog', 'discovery', 'library', 'second_opinion']
+[debate] Starting debate run 0f8a8f93
+[debate] Reading your ListenBrainz taste...
+[debate] ListenBrainz curator proposing...
+transient error, retrying in 0.5532400110536705 seconds
+transient error, retrying in 0.7994266095212303 seconds
+transient error, retrying in 0.23500454526824543 seconds
+[debate] Last.fm curator proposing...
+transient error, retrying in 0.47351320463488955 seconds
+transient error, retrying in 0.4778409664998575 seconds
+[reflexion] [REFLECTION] MusicBrainz has no recording matching "Trouble" by Pony Bradshaw, so drop this track and try another one instead.
+transient error, retrying in 0.1658286288602383 seconds
+[debate] Last.fm curator failed, continuing with ListenBrainz only.
+[debate] Judge deciding...
+[debate] Verifying the judge's picks...
+- It's Called Doubt by Drayton Farley (Returned by lb_radio seeded with Juice WRLD, Pony Bradshaw, Tyler Childers (Pony Bradshaw branch); not in user's recent listens or hated feedback.)
+Judge's reasoning: The Last.fm proposal and both critiques are unavailable, so there are no objections to evaluate. No valid objection backed by tool evidence (Last.fm <1,000 listeners, genre/artist mismatch, missing/wrong MBID, or ListenBrainz hated/recent play) has been raised against any of the three ListenBrainz tracks. All three tracks are kept, returning the requested 3-song playlist.
 
-<details><summary>Full console output</summary>
-
-```text
-
+Encore wants to: Create playlist, Second Opinion Mix 0f8a8f93, with 1 songs 
+Do you want to proceed? (Y/N): n
+You declined, no playlist was created.
 ```
 ## D2 (feature) - run 3, config final
 
 **Question:** (resume)  
-**Command:** python encore.py online --resume 68444dc9  
-**Trace:** session_20261206_233457.jsonl  
+**Command:** python encore.py online --resume e9fde4d4  
+**Trace:** session_20261207_110151.jsonl
 **Status:** answered  
-**Exit code:** none (the test runner's 5-minute limit fired after the final event)
-
+**Exit code:** none
 **Approval prompts:**
 
 - `Encore wants to: Create playlist, Second Opinion Mix 68444dc9, with 3 songs`
 
-**Final answer (as printed):**
+**Console output:** 
 
 ```text
 
 ```
-
-<details><summary>Full console output</summary>
-
-```text
-
-```
-</details>
 
 ## FI-1 (failure) - run 1, config final
 
