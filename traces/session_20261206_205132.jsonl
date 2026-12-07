@@ -1,0 +1,15 @@
+{"ts": "2026-12-07T03:51:33.784253+00:00", "session_id": "20261206_205132", "event": "mcp_init", "mcp_server": "lastfm-mcp", "mcp_server_version": "2.9.0", "mcp_protocol_version": "2025-11-25"}
+{"ts": "2026-12-07T03:51:33.785205+00:00", "session_id": "20261206_205132", "event": "mcp_list", "tools": ["get_track_info", "get_artist_info", "get_similar_artists", "get_similar_tracks"]}
+{"ts": "2026-12-07T03:51:34.166251+00:00", "session_id": "20261206_205132", "event": "memory_read", "count": 3, "scores": [[0.4810652774665336], [0.4783707094641257], [0.4437707341822577]]}
+{"ts": "2026-12-07T03:51:35.640090+00:00", "session_id": "20261206_205132", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 863, "tokens_out": 181, "latency_ms": 1470, "cost": 0}
+{"ts": "2026-12-07T03:51:35.643486+00:00", "session_id": "20261206_205132", "event": "route", "message": "i love Zach Bryan", "domains": ["memory"]}
+{"ts": "2026-12-07T03:51:36.533176+00:00", "session_id": "20261206_205132", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 2963, "tokens_out": 86, "latency_ms": 889, "cost": 0}
+{"ts": "2026-12-07T03:51:36.536938+00:00", "session_id": "20261206_205132", "event": "tool_call", "tool": "note_preference", "args": {"preference": "Zach Bryan", "sentiment": "love"}, "success": true, "error_category": null, "message": null}
+{"ts": "2026-12-07T03:51:37.589885+00:00", "session_id": "20261206_205132", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 3060, "tokens_out": 108, "latency_ms": 1052, "cost": 0}
+{"ts": "2026-12-07T03:51:40.679684+00:00", "session_id": "20261206_205132", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 2502, "tokens_out": 102, "latency_ms": 3088, "cost": 0}
+{"ts": "2026-12-07T03:51:42.755374+00:00", "session_id": "20261206_205132", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 597, "tokens_out": 224, "latency_ms": 2073, "cost": 0}
+{"ts": "2026-12-07T03:51:42.757410+00:00", "session_id": "20261206_205132", "event": "validator", "verdict": "pass", "reason": "The draft only notes that the user loves Zach Bryan, which is supported by the tool result showing success with \"Loves Zach Bryan\" noted in session preferences. No rule violations."}
+{"ts": "2026-12-07T03:51:42.757851+00:00", "session_id": "20261206_205132", "event": "final", "status": "answered", "steps": 2, "validator_revisions": 0}
+{"ts": "2026-12-07T03:51:44.744372+00:00", "session_id": "20261206_205132", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 846, "tokens_out": 265, "latency_ms": 1986, "cost": 0}
+{"ts": "2026-12-07T03:51:46.815998+00:00", "session_id": "20261206_205132", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 625, "tokens_out": 344, "latency_ms": 2065, "cost": 0}
+{"ts": "2026-12-07T03:51:47.215760+00:00", "session_id": "20261206_205132", "event": "memory_write", "action": "add"}

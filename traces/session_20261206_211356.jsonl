@@ -1,0 +1,15 @@
+{"ts": "2026-12-07T04:13:58.194147+00:00", "session_id": "20261206_211356", "event": "mcp_init", "mcp_server": "lastfm-mcp", "mcp_server_version": "2.9.0", "mcp_protocol_version": "2025-11-25"}
+{"ts": "2026-12-07T04:13:58.195219+00:00", "session_id": "20261206_211356", "event": "mcp_list", "tools": ["get_track_info", "get_artist_info", "get_similar_artists", "get_similar_tracks"]}
+{"ts": "2026-12-07T04:13:58.548180+00:00", "session_id": "20261206_211356", "event": "memory_read", "count": 3, "scores": [[0.6338330903609839], [0.6288196397575332], [0.6265731936326733]]}
+{"ts": "2026-12-07T04:13:59.649638+00:00", "session_id": "20261206_211356", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 865, "tokens_out": 109, "latency_ms": 1100, "cost": 0}
+{"ts": "2026-12-07T04:13:59.652765+00:00", "session_id": "20261206_211356", "event": "route", "message": "what are my loved songs?", "domains": ["listening"]}
+{"ts": "2026-12-07T04:14:00.410464+00:00", "session_id": "20261206_211356", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 2685, "tokens_out": 54, "latency_ms": 757, "cost": 0}
+{"ts": "2026-12-07T04:14:00.956663+00:00", "session_id": "20261206_211356", "event": "tool_call", "tool": "get_feedback", "args": {"score": "love"}, "success": false, "error_category": "input", "message": "ListenBrainz feedback request failed (HTTP 200)."}
+{"ts": "2026-12-07T04:14:03.891668+00:00", "session_id": "20261206_211356", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 2761, "tokens_out": 445, "latency_ms": 2934, "cost": 0}
+{"ts": "2026-12-07T04:14:07.418805+00:00", "session_id": "20261206_211356", "event": "llm_call", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "tier": "expensive", "tokens_in": 2634, "tokens_out": 150, "latency_ms": 3525, "cost": 0}
+{"ts": "2026-12-07T04:14:09.044735+00:00", "session_id": "20261206_211356", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 639, "tokens_out": 230, "latency_ms": 1623, "cost": 0}
+{"ts": "2026-12-07T04:14:09.046454+00:00", "session_id": "20261206_211356", "event": "validator", "verdict": "pass", "reason": "The draft answer accurately reports the failed ListenBrainz request without making unsupported claims about release years, user taste/history, or playlist creation."}
+{"ts": "2026-12-07T04:14:09.046865+00:00", "session_id": "20261206_211356", "event": "final", "status": "answered", "steps": 2, "validator_revisions": 0}
+{"ts": "2026-12-07T04:14:11.942602+00:00", "session_id": "20261206_211356", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 828, "tokens_out": 397, "latency_ms": 2895, "cost": 0}
+{"ts": "2026-12-07T04:14:28.814761+00:00", "session_id": "20261206_211356", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 643, "tokens_out": 296, "latency_ms": 16866, "cost": 0}
+{"ts": "2026-12-07T04:14:29.194578+00:00", "session_id": "20261206_211356", "event": "memory_write", "action": "add"}

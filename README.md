@@ -148,6 +148,12 @@ get_track_info
 - Run 171800 = first reflexion success
 - Reflexions built off of eachother: the curator retried after taking advice from reflexion 1 but it failed again, so reflection 2 told the curator to abandon it; the accumulation worked. 
 - Reflexion was mediocre, it took 2 reflections because searching by title alone wasn't going to find the artist's name, which just exemplifies why reflections need to accumulate
+- Added reflexion to the main loop: helps with find_playlist and other functions that make repeated tool calls with bad arguments.
+
+- Testing:
+- injection works, user sees a nice message instead of a written answer when 
+- server_down (disconnect) and transient injection worked and produced expected results.
+
 
 g -Path traces\session_20261206_171800.jsonl  -Pattern '"reflection'
 

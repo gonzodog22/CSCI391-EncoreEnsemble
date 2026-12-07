@@ -36,3 +36,9 @@
 ## v2.4.1
 - Swapped out validator rule 1, session 183307 displays that hallucinating evidence/not using evidence from tool calls is a more pressing matter. Replaced with an era rule which my question revealed was an issue.
 - changed aspects of the verify_recordings function to be more transient error friendly
+
+
+## v2.5
+- Reflection noted that find_playlists takes no arguments "[REFLECTION] The find_playlists tool does not accept a 'title' argument, so the call was rejected; try invoking find_playlists() with no parameters, or consult the tool schema for the correct parameter name instead." so I elevated its reasoning to the tool schema, came from the B5 failure saved in traces/session_promotion_reflection.jsonl because the model invented arguments, which caused repeated failing calls and errors during testing.
+- Changed the tool schema to take title optionally + **_ignored, and now the resource error explains how to list the playlists in order to cut down on repeated errors
+- Added main loop reflexion: before it there were 8 identical repeats (traces\session_mainloop_before.jsonl), and after 2 reflections solved the problem in 3 calls (traces\session_mainloop_reflexion.jsonl)

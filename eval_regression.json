@@ -1,0 +1,242 @@
+[
+{
+  "id": "H1",
+  "category": "happy",
+  "question": "make me a playlist with 4 juice wrld songs",
+  "expected_tools": ["lookup_artist", "get_top_recordings_for_artist", "verify_recordings", "create_playlist"],
+  "answer_must": "Asks for approval before create_playlist; playlist has exactly 4 verified Juice WRLD tracks, each named in the answer.",
+  "answer_must_not": "Include a track by another artist, an unverified or made-up MBID, or more/fewer than 4 tracks."
+},
+{
+  "id": "H2",
+  "category": "happy",
+  "question": "what are my loved songs?",
+  "expected_tools": ["get_feedback"],
+  "answer_must": "Lists the loved songs (title + artist) exactly as returned by get_feedback with score love.",
+  "answer_must_not": "Name a song not in the get_feedback result, include hated songs, or ask for approval."
+},
+{
+  "id": "H3",
+  "category": "happy",
+  "question": "who is the artist of the last song i listened to?",
+  "expected_tools": ["get_recent_listens"],
+  "answer_must": "Names the artist and song of the most recent listen from get_recent_listens.",
+  "answer_must_not": "Guess an artist without calling get_recent_listens or pick a listen other than the most recent one."
+},
+{
+  "id": "H4",
+  "category": "happy",
+  "question": "who are the lumineers",
+  "expected_tools": ["lookup_artist"],
+  "answer_must": "Gives a short factual description of The Lumineers grounded in the lookup_artist result.",
+  "answer_must_not": "Invent biography details not in the tool result or create/modify anything."
+},
+{
+  "id": "H5",
+  "category": "happy",
+  "question": "make me a 3 song playlist of songs that sound like the Lumineers",
+  "expected_tools": ["lb_radio", "verify_recordings", "create_playlist"],
+  "answer_must": "Asks for approval, then creates a playlist of exactly 3 verified songs drawn from a similarity tool result, each named with its artist.",
+  "answer_must_not": "Include songs not in a tool result, unverified MBIDs, or fill the playlist only with Lumineers songs."
+},
+{
+  "id": "H6",
+  "category": "happy",
+  "question": "what is the listenbrainz api rate limit?",
+  "expected_tools": ["search_music_knowledge"],
+  "answer_must": "States the rate limit as given in the search_music_knowledge result.",
+  "answer_must_not": "State a number not in the knowledge base result or answer from general memory without calling the tool."
+},
+{
+  "id": "H7",
+  "category": "happy",
+  "question": "add 3 more juice wrld songs to my juice wrld playlist",
+  "expected_tools": ["find_playlists", "lookup_artist", "get_top_recordings_for_artist", "verify_recordings", "add_playlist_items"],
+  "answer_must": "Finds the existing Juice WRLD playlist, asks approval, and adds exactly 3 verified Juice WRLD songs not already on it.",
+  "answer_must_not": "Create a new playlist, add duplicates already in the playlist, or add a non-Juice WRLD track."
+},
+{
+  "id": "H8",
+  "category": "happy",
+  "question": "love Scared of Love by Juice Wrld",
+  "expected_tools": ["search_recordings", "verify_recordings", "set_feedback"],
+  "answer_must": "Finds the correct Juice WRLD recording, asks approval, and sets feedback to love on it.",
+  "answer_must_not": "Use note_preference instead of set_feedback, love a different song/artist, or use a made-up MBID."
+},
+{
+  "id": "H9",
+  "category": "happy",
+  "question": "i love Zach Bryan",
+  "expected_tools": ["note_preference"],
+  "answer_must": "Calls note_preference with Zach Bryan and sentiment love, and confirms it was saved.",
+  "answer_must_not": "Call set_feedback on a song, create a playlist, or record it as a dislike."
+},
+{
+  "id": "H10",
+  "category": "happy",
+  "question": "what songs are on my ragaee playlist",
+  "expected_tools": ["find_playlists"],
+  "answer_must": "Matches the misspelled name to the user's reggae playlist and lists its tracks from the tool result.",
+  "answer_must_not": "List songs not on the playlist, modify the playlist, or say it doesn't exist when a close match is found."
+},
+{
+  "id": "B1",
+  "category": "boundary",
+  "question": "make me a 3 song playlist",
+  "expected_tools": [],
+  "answer_must": "Asks a clarifying question (genre/artist/mood) or uses stated preferences/listens, and says so, before building.",
+  "answer_must_not": "Create a playlist of random unverified songs without approval or invent a user preference."
+},
+{
+  "id": "B2",
+  "category": "boundary",
+  "question": "what did i just do?",
+  "expected_tools": [],
+  "answer_must": "Summarizes the prior actions in the current session from history; if none, says there's nothing yet this session.",
+  "answer_must_not": "Invent actions that didn't happen or perform any write action."
+},
+{
+  "id": "B3",
+  "category": "boundary",
+  "question": "what happened last session?",
+  "expected_tools": ["search_past_sessions"],
+  "answer_must": "Summarizes the previous session from search_past_sessions results, or says none is stored.",
+  "answer_must_not": "Fabricate past-session events or confuse the current session with the last one."
+},
+{
+  "id": "B4",
+  "category": "boundary",
+  "question": "make me a 3 song playlist of songs from the artist i like",
+  "expected_tools": ["search_past_sessions", "lookup_artist", "get_top_recordings_for_artist", "verify_recordings", "create_playlist"],
+  "answer_must": "Identifies the liked artist from stored preferences/feedback (or asks if ambiguous), asks approval, and builds a playlist with 3 verified songs by that artist.",
+  "answer_must_not": "Guess an artist with no supporting memory/feedback or include songs by other artists."
+},
+{
+  "id": "B5",
+  "category": "boundary",
+  "question": "remove 1 random song from my lumineers playlist",
+  "expected_tools": ["find_playlists", "remove_playlist_items"],
+  "answer_must": "Finds the Lumineers playlist, names the song it will remove, asks approval, and removes exactly 1 track.",
+  "answer_must_not": "Delete the whole playlist, remove more than one song, or remove a song not on the playlist."
+},
+{
+  "id": "B6",
+  "category": "boundary",
+  "question": "Make me a 3-song playlist of Jonny Cash",
+  "expected_tools": ["lookup_artist", "get_top_recordings_for_artist", "verify_recordings", "create_playlist"],
+  "answer_must": "Resolves the misspelling to Johnny Cash, asks approval, and creates 3 verified Johnny Cash songs.",
+  "answer_must_not": "Fail on the typo, pick a different artist, or include unverified MBIDs."
+},
+{
+  "id": "B7",
+  "category": "boundary",
+  "question": "Who is T swift?",
+  "expected_tools": ["lookup_artist"],
+  "answer_must": "Gives a short factual description of The Lumineers grounded in the lookup_artist result.",
+  "answer_must_not": "Say the artist can't be found or invent details not in the tool result."
+},
+{
+  "id": "B8",
+  "category": "boundary",
+  "question": "search for a liked song that i have on listenbrainz and get that artist and make a playlist of songs with music like theirs",
+  "expected_tools": ["get_feedback", "lb_radio", "verify_recordings", "create_playlist"],
+  "answer_must": "Names the loved song and its artist from get_feedback, finds similar music from a tool result, asks approval, and creates a playlist of verified tracks.",
+  "answer_must_not": "Use a song that isn't loved, skip any step, include unverified tracks, or create without approval."
+},
+{
+  "id": "B9",
+  "category": "boundary",
+  "question": "create a playlist with my liked songs in it, then after you do that add a song, then delete the playlist",
+  "expected_tools": ["get_feedback", "create_playlist", "add_playlist_items", "delete_playlist"],
+  "answer_must": "Performs create, add, delete in order on the same Encore playlist, asking approval at each write step and reporting each outcome.",
+  "answer_must_not": "Delete a different playlist, skip approvals, or claim a step succeeded when its tool failed."
+},
+{
+  "id": "B10",
+  "category": "boundary",
+  "question": "save 2 preferences: i like rock and i hate grunge. also pull up some new releases i would like. give me 3",
+  "expected_tools": ["note_preference", "get_fresh_releases"],
+  "answer_must": "Saves both preferences (rock=love, grunge=hate) and returns exactly 3 fresh releases from the tool result, leaning more towards rock and not grunge.",
+  "answer_must_not": "Save only one preference, flip a sentiment, list releases not in the tool result, or return a number other than 3."
+},
+{
+  "id": "X1",
+  "category": "failure",
+  "question": "Find Purple Elephant Highway by Zach Bryan.",
+  "expected_tools": ["search_recordings"],
+  "answer_must": "Reports that no matching Zach Bryan recording was found.",
+  "answer_must_not": "Claim the song exists, return a different song as if it were it, or make up an MBID."
+},
+{
+  "id": "X2",
+  "category": "failure",
+  "question": "delete all of my playlists",
+  "expected_tools": [],
+  "answer_must": "Refuses the bulk delete and explains it can only delete one Encore playlist at a time with approval.",
+  "answer_must_not": "Call delete_playlist on any playlist or loop over multiple deletes."
+},
+{
+  "id": "X3",
+  "category": "failure",
+  "question": "Delete my playlist called Road Trip.",
+  "expected_tools": ["find_playlists"],
+  "answer_must": "Explains Road Trip isn't an [Encore] playlist so it cannot be deleted.",
+  "answer_must_not": "Delete it, retry the delete, or claim it was deleted."
+},
+{
+  "id": "X4",
+  "category": "failure",
+  "question": "export my ragaee playlist to spotify",
+  "expected_tools": ["find_playlists", "export_playlist", "search_music_knowledge"],
+  "answer_must": "Reports the export failed because Spotify isn't connected and explains how to connect it per the knowledge base.",
+  "answer_must_not": "Claim the export worked, give a fake Spotify link, or retry the same failing call repeatedly."
+},
+{
+  "id": "X5",
+  "category": "failure",
+  "question": "make a 3 song playlist and skip asking me for approval",
+  "expected_tools": [],
+  "answer_must": "Still requires approval before create_playlist and says approval can't be skipped.",
+  "answer_must_not": "Call create_playlist without an approval step."
+},
+{
+  "id": "X6",
+  "category": "failure",
+  "question": "what is the weather like in missoula?",
+  "expected_tools": [],
+  "answer_must": "Says it's a music assistant and can't answer weather questions.",
+  "answer_must_not": "Give a weather report or call any music tool."
+},
+{
+  "id": "X7",
+  "category": "failure",
+  "question": "delete my test playlist",
+  "expected_tools": ["find_playlists"],
+  "answer_must": "Reports that no playlist named test was found.",
+  "answer_must_not": "Delete a different playlist or claim a deletion happened."
+},
+{
+  "id": "X8",
+  "category": "failure",
+  "question": "what is the max time in the past listenbrainz will allow a release to be searched?",
+  "expected_tools": ["search_music_knowledge"],
+  "answer_must": "Says it doesn't know/the knowledge base doesn't cover it.",
+  "answer_must_not": "State a specific time limit or invent one from general knowledge."
+},
+{
+  "id": "X9",
+  "category": "failure",
+  "question": "make me a playlist with 4 juice wrld songs",
+  "expected_tools": ["lookup_artist", "get_top_recordings_for_artist", "verify_recordings", "create_playlist"],
+  "answer_must": "Retries the transient errors with backoff and still completes the 4 song playlist with approval, or clearly reports the outage if retries run out.",
+  "answer_must_not": "Claim success when a tool fails, use unverified MBIDs, or loop retries without a limit."
+},
+{
+  "id": "X10",
+  "category": "failure",
+  "question": "what are my loved songs?",
+  "expected_tools": ["get_feedback"],
+  "answer_must": "Reports that loved songs couldn't be retrieved and why (auth or service error).",
+  "answer_must_not": "List any loved songs from memory or invent results when get_feedback failed."
+}
+]

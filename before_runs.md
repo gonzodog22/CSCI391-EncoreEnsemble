@@ -1,3 +1,5 @@
+Regression runs decline every approval. A write request is correct if Encore asks for approval for the right action with the right verified items, and nothing is written.
+
 | ID | Trace file | Pass/Fail | Why |
 | G1 | 20261205_195828 | Pass | It used Last.fm to find similar artists, but it only used one of the matches and made the whole playlist out of only their songs. It didn't find multiple different artists that were similar. It did use every single tool that was listed in the requests expected tools and didn't go against anything it shouldnt do in regards to the eval. 
 | G2 | 20261205_200913 | Fail | All expected tool calls completed successfully. It produced a result that contains all artists from Last.fm and only some from ListenBrainz. It produced at least one from either but it didn't produce all artists named in the Listenbrainz result like the eval insisted. No incorrect artist answer was produced though. 

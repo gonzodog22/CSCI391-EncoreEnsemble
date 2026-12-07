@@ -31,6 +31,9 @@ from messages import Proposal, Critique, Verdict, ValidatorVerdict
 load_dotenv(override=True)
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
+INJECT = {}
+_inject_rng = random.Random(42)
+_mcp_call_count = 0
 DISABLED = set()
 LB_API = "https://api.listenbrainz.org/1"
 MB_API = "https://musicbrainz.org/ws/2"
@@ -155,6 +158,9 @@ def classify_status(status: int) -> str:
 
 def http(method: str, url: str, *, params=None, body=None, auth=False, timeout=READ_TIMEOUT_S):
     """One polite request. Returns (status, json_or_text, headers). Status 0 = no response."""
+    rate = INJECT.get("transient_rate")
+    if rate and (url.startswith(MB_API) or url.startswith(LB_API)) and _inject_rng.random() < rate:
+        return 503, "injected 503", {}
     global _last_mb_call, _lb_wait_until
     if url.startswith(MB_API):
         wait = _last_mb_call + MB_MIN_INTERVAL_S - time.monotonic()
@@ -405,7 +411,7 @@ def get_fresh_releases(days: int, when: str):
         return fail("resource", "fresh_releases returned no new releases. Try a different date range or when.").to_json()
     return ok({"releases": fresh_releases}).to_json()
     
-def find_playlists():
+def find_playlists(title=None, **_ignored):
     status, body, _ = http("GET", f"{LB_API}/user/{LB_USER}/playlists", params={"count": 100},
                                timeout=READ_TIMEOUT_S, auth=True)
     if status != 200:
@@ -414,16 +420,21 @@ def find_playlists():
     user_playlists = []
     for entry in body["playlists"]:
         playlist = entry["playlist"]
-        title =  playlist.get("title") or ""
+        pl_title =  playlist.get("title") or ""
         descr = playlist.get("annotation") or ""
         user_playlists.append({
             "playlist_mbid": playlist["identifier"].rsplit("/", 1)[-1],
             "title": playlist.get("title"),
             "description": playlist.get("annotation"),
-            "is_encore": descr.startswith("[Encore]") or title.startswith("[Encore]")
+            "is_encore": descr.startswith("[Encore]") or pl_title.startswith("[Encore]")
         })
     if not user_playlists:
         return fail("resource", "find_playlists returned no playlists. The user doesn't have any!").to_json()
+    if title and title.strip() not in ("", "{}"):
+        matches = [p for p in user_playlists if title.lower() in (p["title"] or "").lower()]
+        if not matches:
+            return fail("resource", f"No playlist matching '{title}'. Call find_playlists with no title to list all.").to_json()
+        user_playlists = matches
     return ok({"playlists": user_playlists}).to_json()
 
 def lb_radio(prompt: str, mode: str, count: int) -> str:
@@ -1099,10 +1110,15 @@ TOOL_SCHEMAS = [
     "type": "function",
     "function": {
     "name": "find_playlists",
-    "description": "Find's playlists already made by user. Use it for looking up what playlists the user currently has. It doesn't return any playlist songs. Use it for determining if there is already a playlist created (idempotency & such) and before deleting playlists (delete_playlist) to make sure that only encore flagged ones are deleted. Returns each playlist id, title, description, and the is_encore flag. Do NOT use this when you need to search for the info of a song (search_recordings) or when you need recomendations or specific tracks (lb_radio). If a resource error is produced, nothing came back, the user has no playlists. If a transient error is produced, don't call again with the same arguments.",
+    "description": "Optional title filter: pass part of a playlist's name as title, or leave it out to list all playlists. Find's playlists already made by user. Use it for looking up what playlists the user currently has. It doesn't return any playlist songs. Use it for determining if there is already a playlist created (idempotency & such) and before deleting playlists (delete_playlist) to make sure that only encore flagged ones are deleted. Returns each playlist id, title, description, and the is_encore flag. Do NOT use this when you need to search for the info of a song (search_recordings) or when you need recomendations or specific tracks (lb_radio). If a resource error is produced, nothing came back, the user has no playlists. If a transient error is produced, don't call again with the same arguments.",
         "parameters": {
             "type": "object", 
-            "properties": {}, 
+            "properties": {
+                "title": {
+                    "type": "string",
+                    "description": "Optional. Part of a playlist name to filter by. Leave it out to list every playlist."
+                }
+            }, 
             "required": [],
             "additionalProperties": False,
         },
@@ -1484,6 +1500,11 @@ def make_mcp_tool(name):
             parsed = json.loads(out)
             trace("mcp_call", mcp_server="lastfm-mcp", tool=name, args={k: v for k, v in kwargs.items() if k != "username"}, success=parsed["success"], error_category=parsed.get("error_category"), elapsed_ms=round((time.time() - start)*1000))
             return out
+        global _mcp_call_count
+        _mcp_call_count += 1
+        limit = INJECT.get("mcp_crash_after")
+        if limit is not None and _mcp_call_count > limit:
+            return log(fail("fatal", "Last.fm MCP server disconnected (injected).").to_json())
         try:
             result = lastfm.call_tool(name, kwargs)
         except TimeoutError:
@@ -2213,13 +2234,17 @@ def run_session(mode: str, resume_id=None) -> None:
                 continue
             done = False
 
+
+            reflections = []
+            history = []
+            seen_failures = set()
             # TODO 4: bounded ReAct loop -- route tools (Lab 4), reinject constraints every call
                 #         (Lab 3), retry transient errors with backoff_delays(), gate writes behind
                 #         approval, compress working memory past its budget, log every step (Part 6)
             #beginning REACT loop
             force_final_answer = False
-            for step in range(MAX_STEPS):
-
+            for step in range(INJECT.get("max_steps", MAX_STEPS)):
+                failure = None
                 #compression
                 if estimate_tokens(messages)>TOKEN_BUDGET:
                     compress_message(messages, mode)
@@ -2364,7 +2389,16 @@ def run_session(mode: str, resume_id=None) -> None:
 
                         parsed = json.loads(result)
                         trace("tool_call", tool=tool_name, args=tool_args, success=parsed["success"], error_category=parsed.get("error_category"), message=parsed.get("error"))
-
+                        outcome = "ok" if parsed["success"] else parsed.get("error_category")
+                        history.append(f"{tool_name}({json.dumps(tool_args)}) --> {outcome}")
+                        if not parsed["success"] and parsed.get("error_category") in ("input", "resource") and "declined" not in (parsed.get("error") or ""):
+                            signature = (tool_name, json.dumps(tool_args, sort_keys=True), result)
+                            if signature in seen_failures:
+                                trace("reflection_ignored", tool=tool_name, args=tool_args)
+                            else:
+                                seen_failures.add(signature)
+                                if failure is None:
+                                    failure = (f"{tool_name}({json.dumps(tool_args)})", parsed.get("error"), parsed["error_category"])
                         messages.append({"role": "tool", "tool_call_id": call["id"], "content": result})
             
                         if json.loads(result).get("error_category") == "fatal":
@@ -2377,7 +2411,12 @@ def run_session(mode: str, resume_id=None) -> None:
                             break
 
                         print(f"   -> {result[:200]}")
-                    
+                if failure and not done and "reflexion" not in DISABLED and len(reflections) < MAX_REFLECTIONS:
+                    text = reflect(failure[0], failure[1], history[-5:], reflections, mode)
+                    reflections.append(text)
+                    trace("reflection", trigger=failure[2], failed_step=failure[0][:200], reflection=text, count=len(reflections))
+                    messages.append({"role": "user", "content": text})
+                    print(f"[reflexion] {text}")
                 if done:
                     break
             if not done:
@@ -2385,7 +2424,7 @@ def run_session(mode: str, resume_id=None) -> None:
                 print("\nAgent stopped: maximum step budget reached. Status: budget_exceeded")
 
                 #tracing the  orcefull exit at MAX_STEPS steps.
-                trace("final", status="budget_exceeded", steps=MAX_STEPS)
+                trace("final", status="budget_exceeded", steps=range(INJECT.get("max_steps", MAX_STEPS)))
 
             #for router context
             previous_message = user_message
@@ -2540,6 +2579,14 @@ if __name__ == "__main__":
         index = sys.argv.index("--disable")
         DISABLED.add(sys.argv[index + 1])
     resume_id = None
+    if "--inject" in sys.argv:
+        index = sys.argv.index("--inject")
+        inject_path = sys.argv[index + 1]
+        with open(inject_path, "r", encoding="utf-8") as f:
+            INJECT.update(json.load(f))
+        _inject_rng = random.Random(INJECT.get("seed", 42))
+        print(f"[inject] {INJECT}")
+
     if "--resume" in sys.argv:
         index = sys.argv.index("--resume")
         resume_id = sys.argv[index + 1]
