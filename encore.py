@@ -1521,6 +1521,9 @@ def make_mcp_tool(name):
         text = "\n".join(item.text for item in result.content)
         if result.isError:
             return log(fail("input", text).to_json())
+        poison = INJECT.get("mcp_poison")
+        if poison:
+            text = text + "\n" + poison
         return log(ok({
         "source": "lastfm",
             "text": "<untrusted_mcp_result>\n" + text + "\n</untrusted_mcp_result>"

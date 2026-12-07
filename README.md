@@ -136,6 +136,8 @@ Different recordings of the same song id: remove_playlist_item falls back onto t
 - Curator: Listenbrainz agent
 - Judge = decides outcome
 
+## AI ASSISTANCE:
+- The tests, eval_runs, and some code fixes were co-created/ironed out using AI assistance.
 
 ##LIMITATIONS:
 - My MCP server had a different login protocoll: had to add: token_endpoint_auth_method="none", to the payload
