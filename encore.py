@@ -8,6 +8,7 @@ Copy chat() and model_for() from your Lab 3 agent and your router from Lab 4.
 """
 
 import json
+import re
 import traceback
 import os
 import random
@@ -25,7 +26,7 @@ from datetime import datetime, timezone
 import chromadb
 from chromadb.utils import embedding_functions
 from mcp_client import lastfm
-from messages import Proposal, Critique, Verdict
+from messages import Proposal, Critique, Verdict, ValidatorVerdict
 
 load_dotenv(override=True)
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
@@ -49,6 +50,8 @@ MB_MIN_INTERVAL_S = 1.5  # MusicBrainz allows about 1 request/second per IP; lea
 JSPF_EXT = "https://musicbrainz.org/doc/jspf#playlist"
 _last_mb_call = 0.0
 _lb_wait_until = 0.0
+
+UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}") #MBID format
 
 SYSTEM_PROMPT = Path("prompts/system_v1.md").read_text(encoding="utf-8")
 
@@ -348,12 +351,13 @@ def verify_recordings(recording_mbids: list):
 
     verified_ids = []
     notfound_ids = []
+    failed_ids = []
     
     for mbid in recording_mbids:
         if mbid in _recording_cache: #its already verified
             verified_ids.append(_recording_cache[mbid])
             continue
-        status, body, _ = http("GET", f"{MB_API}/recording/{mbid}", params={"inc":"artist-credits"})
+        status, body, _ = http("GET", f"{MB_API}/recording/{mbid}", params={"inc":"artist-credits"}, timeout=SLOW_READ_TIMEOUT_S)
 
         if status == 200:
             _recording_cache[mbid] = {"recording_mbid": body["id"], "title": body.get("title"), "artist":   "".join(c["name"] + c.get("joinphrase", "") for c in body.get("artist-credit", [])), "length_s": (body.get("length") or 0) // 1000}
@@ -361,10 +365,13 @@ def verify_recordings(recording_mbids: list):
         elif status in (400, 404):
             notfound_ids.append(mbid)
         else:
-            return fail(classify_status(status), f"mbid failed {mbid}").to_json()
+            failed_ids.append(mbid)
+            last_status = status
     if not verified_ids:
+        if failed_ids:
+            return fail("transient", f"MusicBrainz didn't answer for {failed_ids} (last HTTP {last_status}).").to_json()
         return fail("resource", f"verify recordings returned no verified mbid's: {notfound_ids}. Find the songs with search_recordings.").to_json()
-    return ok({"verified": verified_ids, "not_found": notfound_ids}).to_json()
+    return ok({"verified": verified_ids, "not_found": notfound_ids, "unconfirmed": failed_ids}).to_json()
 
 
 def get_fresh_releases(days: int, when: str):
@@ -2010,8 +2017,27 @@ def reflect(failed_step, error, history, prior, mode):
         text = "[REFLECTION] " + text
     return text
 
-    
+VALIDATOR_PROMPT = Path("prompts/validator.md").read_text(encoding="utf-8")
+def validate(answer, evidence, mode):
+    try:
+        messages = [
+            {"role": "system", "content": VALIDATOR_PROMPT}, 
+            {"role": "user", "content": f"Draft answer:\n{answer}\n\nTool results:\n{evidence}"}
+        ]
+        tool = submit_tool(ValidatorVerdict, {})
+        message, _ = chat(messages, [tool], "cheap", mode, tool_choice={"type": "function", "function": {"name": "submit"}}, reinject=False)
+        args = json.loads(message["tool_calls"][0]["function"]["arguments"])
+        v = ValidatorVerdict.model_validate(args)
+        trace("validator", verdict=v.verdict, reason=v.reason)
+        return v
+    except Exception as e:
+        trace("validator", validator_error=True, message=str(e)[:200])
+        return None
+
+
 def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_fields, budget, mode, tier="cheap", max_steps=8):
+
+    seen_mbids = set(UUID_RE.findall(task))
     submit_schema = submit_tool(output_model, fixed_fields)
     TRACE_CONTEXT["agent"] = agent_name
 
@@ -2039,8 +2065,17 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
             if name == "submit":
                 try:
                     validatedobj = output_model.model_validate({**args, **fixed_fields})
-                    trace("agent_msg", valid=True)
-                    return validatedobj
+
+                    items = getattr(validatedobj, "tracks", [])+getattr(validatedobj, "objections", [])+ getattr(validatedobj, "accepted_objections", [])
+                    submitted = [item.recording_mbid for item in items]
+                    unsupported = [m for m in submitted if m not in seen_mbids]
+                    if not unsupported:
+                        trace("agent_msg", valid=True)
+                        return validatedobj
+                    trace("agent_msg", valid=False, error=f"unsupported MBIDs: {unsupported}")
+                    content = fail("input", f"These MBIDs didn't come from any tool result or the task: {unsupported}. Use only MBIDs a tool returned.").to_json()
+                    if failure is None:
+                        failure = ("submit", f"These MBIDs didn't come from any tool result or the task: {unsupported}. Use only MBIDs a tool returned.", "unsupported_claim")
                 except ValidationError as e:
                     trace("agent_msg", valid=False, error=str(e)[:300])
                     content = fail("input", f"incorrect input: {e}").to_json()
@@ -2052,6 +2087,9 @@ def run_agent(agent_name, system_prompt, task, tool_names, output_model, fixed_f
                 except (KeyError, TypeError) as error:
                     content = fail("input", f"Bad tool call {name} -- {error}").to_json()
                 parsed = json.loads(content)
+                if parsed["success"]:
+                    seen_mbids.update(UUID_RE.findall(content))
+
                 trace("tool_call", tool=name, args=args, success=parsed["success"], error_category=parsed.get("error_category"), message=parsed.get("error"))
 
                 outcome = "ok" if parsed["success"] else parsed.get("error_category")
@@ -2154,6 +2192,7 @@ def run_session(mode: str, resume_id=None) -> None:
                     print(f"Long Term Preferences: \n{final}")
                 
             messages.append({"role": "user", "content": user_message})
+            turn_start = len(messages)
             
             try:
                 route = get_available_tools(user_message, mode, previous_message)
@@ -2247,17 +2286,40 @@ def run_session(mode: str, resume_id=None) -> None:
                                 #for context reasons, add these to the messages memory
                                 messages.append({"role": "assistant", "content": final_msg.get("content"), "tool_calls": final_calls})
                                 messages.append({"role": "tool", "tool_call_id": final_calls[0]["id"], "content": "delivered"})
-                            print(final_args["answer"])
-                            print(final_args["status"])
                         except (RuntimeError, json.JSONDecodeError, KeyError, requests.RequestException):
                             #this keeps the cheap model's final answer instead
-                            print(tool_args["answer"])
-                            print(tool_args["status"])
                             pass
-                        
+
+                        evidence = "\n".join(m["content"] for m in messages[turn_start:] if m.get("role") == "tool")[-12000:]
+                        revisions = 0
+                        if "validator" not in DISABLED:
+                            while True:
+                                v = validate(final_args["answer"], evidence, mode)
+                                if v is None or v.verdict == "pass":
+                                    break
+                                if v.verdict == "block":
+                                    final_args = final_args.copy()
+                                    final_args["answer"] = f"Couldn't confirm part of the answer: {v.reason}"
+                                    final_args["status"] = "answered_low_confidence"
+                                    break
+                                if revisions == 2:
+                                    final_args["status"] = "answered_low_confidence"
+                                    break
+                                revisions += 1
+                                try:
+                                    final_msg, _ = chat(messages+[{"role": "system", "content": f"Your previous response was flagged because {v.reason}. Rewrite the final answer to: {user_message}.\n Use only the tool results above and draft your answer to improve: {final_args['answer']}"}], [SCHEMAS_BY_NAME["final_answer"]], "expensive", mode, tool_choice=FORCE_FINAL)
+                                    calls = final_msg.get("tool_calls") or []
+                                    if calls:
+                                        final_args = json.loads(calls[0]["function"]["arguments"])
+                                except (RuntimeError, json.JSONDecodeError):
+                                    break
+                        print(final_args["answer"])
+                        print(final_args["status"])
+
+
 
                         #I added 1 to the trace since the final_answer counts as a step
-                        trace("final", status=final_args["status"], steps=step + 1)
+                        trace("final", status=final_args["status"], steps=step + 1, validator_revisions=revisions)
                         done = True
                     else:
                         try:

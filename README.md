@@ -148,3 +148,22 @@ get_track_info
 - Run 171800 = first reflexion success
 - Reflexions built off of eachother: the curator retried after taking advice from reflexion 1 but it failed again, so reflection 2 told the curator to abandon it; the accumulation worked. 
 - Reflexion was mediocre, it took 2 reflections because searching by title alone wasn't going to find the artist's name, which just exemplifies why reflections need to accumulate
+
+g -Path traces\session_20261206_171800.jsonl  -Pattern '"reflection'
+
+traces\session_20261206_171800.jsonl:26:{"ts": "2026-12-07T00:19:08.808023+00:00", 
+"session_id": "20261206_171800", "event": "reflection", "run_id": "c8853498", "agent": 
+"lastfm_curator", "stage": "propose_lastfm", "trigger": "resource", "failed_step": 
+"search_recordings({\"title\": \"Silverada\", \"artist\": \"Silverada\", \"limit\": 
+5})", "reflection": "[REFLECTION] MusicBrainz has no recording titled 
+\u201cSilverada\u201d by artist \u201cSilverada\u201d; retry with just the title and no 
+artist filter, or choose a different track from Pony Bradshaw or Tyler Childers.", 
+"count": 1}
+traces\session_20261206_171800.jsonl:39:{"ts": "2026-12-07T00:19:42.906521+00:00", 
+"session_id": "20261206_171800", "event": "reflection", "run_id": "c8853498", "agent": 
+"lastfm_curator", "stage": "propose_lastfm", "trigger": "resource", "failed_step": 
+"search_recordings({\"title\": \"Silverada\", \"artist\": \"\", \"limit\": 5})", 
+"reflection": "[REFLECTION] MusicBrainz has no recording titled \u201cSilverada\u201d 
+at all, even without an artist filter, so the title itself is invalid; abandon it and 
+search for a different track such as one by Tyler Childers, Sturgill Simpson, or Colter 
+Wall.", "count": 2}

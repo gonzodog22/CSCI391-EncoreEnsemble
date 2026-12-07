@@ -30,3 +30,9 @@
 
 ## v2.3
 - Added a reflection prompt, stating its purpose and how its suppose to go about analyzing failed tool steps.
+
+## v2.4
+- Added a validator prompt, stating its purpose and using rules from errors that I've experienced in previous runs. 
+## v2.4.1
+- Swapped out validator rule 1, session 183307 displays that hallucinating evidence/not using evidence from tool calls is a more pressing matter. Replaced with an era rule which my question revealed was an issue.
+- changed aspects of the verify_recordings function to be more transient error friendly

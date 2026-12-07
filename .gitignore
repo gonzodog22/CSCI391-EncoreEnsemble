@@ -13,4 +13,5 @@ memory_examples/.venv/
 .mcp_auth/
 checkpoints/
 
+test_validate.py
 test_reflect.py

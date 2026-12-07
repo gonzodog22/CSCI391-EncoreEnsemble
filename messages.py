@@ -36,3 +36,8 @@ class Verdict(BaseModel):
     tracks: list[Track]
     accepted_objections: list[Objection]
     reasoning: str
+
+class ValidatorVerdict(BaseModel):
+    verdict: Literal["pass", "revise", "block"]
+    reason: str
+
