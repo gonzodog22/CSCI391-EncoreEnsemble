@@ -20,3 +20,10 @@ A-R4,1,,answered_low_confidence,,2,7,1,0,0,3448,12230,3006,0.002583,39.33,final_
 A-R5,1,,answered,,3,11,0,0,0,7439,41155,6248,0.008585,89.83,final_dec7_on,1,0,0,0,0,1,0,0,0,reflexion,on,0
 A-R5,1,,answered,,5,9,2,0,0,7439,35566,3042,0.005340,46.22,final_dec7_off,1,0,0,0,0,0,0,0,0,reflexion,off,1
 A-V1,1,,answered_low_confidence,,22,13,9,0,0,13686,103732,24646,0.028191,386.61,final_dec7_on,1,0,0,0,0,3,0,0,0,validator,on,0
+A-V1,1,,answered,,6,11,0,0,0,12558,86682,10842,0.014261,164.35,final_dec7_off,1,0,0,0,0,0,0,0,0,validator,off,0
+A-V2,1,,answered,,1,7,0,0,0,2767,10877,4074,0.002822,61.18,final_dec7_on,1,0,0,0,0,0,0,0,0,validator,on,0
+A-V2,1,,answered,,3,8,0,0,0,6437,30611,4463,0.004923,61.17,final_dec7_off,1,0,0,0,0,0,0,0,0,validator,off,0
+A-V3,1,,answered,,4,10,0,0,0,9486,52173,7689,0.008681,108.69,final_dec7_on,1,0,0,0,0,0,0,0,0,validator,on,0
+A-V3,1,,answered_low_confidence,,4,9,0,0,0,9460,49464,5199,0.008012,81.44,final_dec7_off,1,0,0,0,0,0,0,0,0,validator,off,0
+A-V4,1,,answered,,4,11,0,0,0,7803,44480,6301,0.006838,78.35,final_dec7_on,1,0,0,0,1,0,0,0,0,validator,on,0
+A-V4,1,,answered,,5,12,0,1,0,8736,55883,6309,0.008347,101.0,final_dec7_off,1,0,0,0,1,0,0,0,0,validator,off,0

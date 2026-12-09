@@ -122,7 +122,26 @@ Model Quirk: When implementing episodic memory, i noticed that the model wrote c
 Different recordings of the same song id: remove_playlist_item falls back onto the title now if it can't find the song with a specific id in a playlist.
 
 ### Known limitations and misc. fixes - FINAL
+#### MCP
 - My MCP server had a different login protocoll: had to add: token_endpoint_auth_method="none", to the payload
+- The OAuth token expires, a login prompt can appear mid run
+- Every single Last.fm call opems a new connection which makes it take longer
+- Last.fm calls are never retried (if it fails it fails)
+#### DEBATE
+- Debate trigger takes requests that have their own seed rules, so a debate alwasy seeds from loved artists
+- The judge is slow, one call took almost 3 minutes and ate 13,864 tokens on the cheap tier
+- Last.fm curator uses artist names as song titles
+- Verification shrinks the playlist, dropping bad picks from the curators
+- The dropped songs print their MBID, not their song/artist names
+#### REFLEXION
+- Reflection can't see tool schemas, hindering the advice it can give
+- error label's are trusted highly, which can lead to answers like 20261207_100449
+#### Validator/playlist rewrite
+- things can be made up with going back through after a final_answer
+- validator only runs on the main loop and not on the debate
+#### Main loop
+- Fatal MCP errors stop the whole request
+- There is no tool to list a playlist's tracks
 
 ## MCP (Last.fm) ALLOWLIST:
 get_similar_artists, get_similar_tracks, get_artist_info,
@@ -140,5 +159,3 @@ get_track_info
 
 ## Cost:
 - changed the judges model to the cheap tier due to timeout issues.
-g -Path traces\session_20261206_171800.jsonl  -Pattern '"reflection'
-

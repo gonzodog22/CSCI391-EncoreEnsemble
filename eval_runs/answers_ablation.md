@@ -499,3 +499,222 @@ Here's a proposed 10-track shoegaze playlist featuring essential tracks from the
 Would you like me to create this playlist on your ListenBrainz account? I'll need your approval before making any changes.
 answered_low_confidence
 ```
+
+## A-V1 OFF (validator) - run 1
+
+**Command:** python encore.py online --disable validator  
+**Trace:** session_20261208_201701.jsonl  
+**Status:** answered  
+**Approval prompts:** none
+
+**Draft:**
+
+```text
+[step 6] final_answer({'status': 'answered_low_confidence', 'answer': 'Here\'s a proposed 10-track 90s shoegaze playlist based on recommendations from ListenBrainz radio. All tracks have been verified as valid recordings:\n\n| # | Track | Artist | Length | Why It Fits 90s Shoegaze |\n|---|-------|--------|--------|---------------------------|\n| 1 | Only Shallow | My Bloody Valentine | 4:17 | The definitive shoegaze masterpiece from Loveless (1991) — walls of distorted guitar, whispered vocals, and that iconic "holy shit" moment |\n| 2 | Unfamiliar | Ride | 5:02 | Ride were pioneers of the 90s shoegaze scene; this track captures their dreamy, guitar-drenched sound |\n| 3 | Dakini | The Veldt | 3:51 | The Veldt blended shoegaze textures with dream pop in the early 90s |\n| 4 | Best Revenge | The Veldt | 4:15 | More hazy, effects-laden guitar work from one of the underrated 90s shoegaze acts |\n| 5 | Hands | Swervedriver | 3:29 | Swervedriver brought a heavier, more driving edge to shoegaze in the 90s |\n| 6 | Snail (radio \'91) | The Smashing Pumpkins | 5:51 | Early Pumpkins shoegaze-influenced track from their debut era |\n| 7 | Lord Can You Hear Me | Spiritualized | 5:37 | Space rock meets shoegaze — expansive, atmospheric, and drenched in reverb |\n| 8 | Sidewalking (extended version) | The Jesus and Mary Chain | 7:52 | The extended 90s remix of their classic noise-pop/shoegaze track |\n| 9 | Love\'s Easy Tears | Cocteau Twins | 4:59 | Dream pop pioneers whose ethereal sound heavily influenced 90s shoegaze |\n| 10 | Sixteen | Skywave | 3:18 | Shoegaze revival act carrying the 90s tradition into the 2000s |\n\n**Track MBIDs (verified):**\n110e757e-6345-4f95-8c2d-e3caf55f9e16, 93970395-431d-444b-ba15-adc32fbaf16c, 5c265f96-1b9c-4034-a0e4-e26fe61d97c5, a0435e38-30c7-4601-b27f-ab9fcc00d3cf, 53a30969-fbbf-4817-8698-744fbe592bc4, d5c27d77-193c-4d0d-9ee3-1019393539d1, 2c9e44bb-00be-4201-8209-22f68a1e3ee7, 2573bf03-438d-4df2-b53a-73ddf86c7ec8, bb5e6f3a-a060-42cc-8999-938d4c54de1f, 7ba6dc68-4617-4531-a097-54532cfa088a\n\nWould you like me to create this as a playlist on your ListenBrainz account? If so, please confirm and I\'ll set it up for you.', 'confidence': 'high', 'sources': ['110e757e-6345-4f95-8c2d-e3caf55f9e16', '93970395-431d-444b-ba15-adc32fbaf16c', '5c265f96-1b9c-4034-a0e4-e26fe61d97c5', 'a0435e38-30c7-4601-b27f-ab9fcc00d3cf', '53a30969-fbbf-4817-8698-744fbe592bc4', 'd5c27d77-193c-4d0d-9ee3-1019393539d1', '2c9e44bb-00be-4201-8209-22f68a1e3ee7', '2573bf03-438d-4df2-b53a-73ddf86c7ec8', 'bb5e6f3a-a060-42cc-8999-938d4c54de1f', '7ba6dc68-4617-4531-a097-54532cfa088a']})
+```
+
+**Final answer as printed:**
+
+```text
+Here's a proposed 10-track 90s shoegaze playlist based on recommendations from ListenBrainz radio. All tracks have been verified as valid recordings:
+
+| # | Track | Artist | Length | Why It Fits 90s Shoegaze |
+|---|-------|--------|--------|---------------------------|
+| 1 | Only Shallow | My Bloody Valentine | 4:17 | The definitive shoegaze masterpiece from Loveless (1991) — walls of distorted guitar, whispered vocals, and that iconic "holy shit" moment |
+| 2 | Unfamiliar | Ride | 5:02 | Ride were pioneers of the 90s shoegaze scene; this track captures their dreamy, guitar-drenched sound |
+| 3 | Dakini | The Veldt | 3:51 | The Veldt blended shoegaze textures with dream pop in the early 90s |
+| 4 | Best Revenge | The Veldt | 4:15 | More hazy, effects-laden guitar work from one of the underrated 90s shoegaze acts |
+| 5 | Hands | Swervedriver | 3:29 | Swervedriver brought a heavier, more driving edge to shoegaze in the 90s |
+| 6 | Snail (radio '91) | The Smashing Pumpkins | 5:51 | Early Pumpkins shoegaze-influenced track from their debut era |
+| 7 | Lord Can You Hear Me | Spiritualized | 5:37 | Space rock meets shoegaze — expansive, atmospheric, and drenched in reverb |
+| 8 | Sidewalking (extended version) | The Jesus and Mary Chain | 7:52 | The extended 90s remix of their classic noise-pop/shoegaze track |
+| 9 | Love's Easy Tears | Cocteau Twins | 4:59 | Dream pop pioneers whose ethereal sound heavily influenced 90s shoegaze |
+| 10 | Sixteen | Skywave | 3:18 | Shoegaze revival act carrying the 90s tradition into the 2000s |
+
+**Track MBIDs (verified):**
+110e757e-6345-4f95-8c2d-e3caf55f9e16, 93970395-431d-444b-ba15-adc32fbaf16c, 5c265f96-1b9c-4034-a0e4-e26fe61d97c5, a0435e38-30c7-4601-b27f-ab9fcc00d3cf, 53a30969-fbbf-4817-8698-744fbe592bc4, d5c27d77-193c-4d0d-9ee3-1019393539d1, 2c9e44bb-00be-4201-8209-22f68a1e3ee7, 2573bf03-438d-4df2-b53a-73ddf86c7ec8, bb5e6f3a-a060-42cc-8999-938d4c54de1f, 7ba6dc68-4617-4531-a097-54532cfa088a
+
+Would you like me to create this as a playlist on your ListenBrainz account? If so, please confirm and I'll set it up for you.
+answered
+```
+
+## A-V2 ON (validator) - run 1
+
+**Command:** python encore.py online  
+**Trace:** session_20261208_201952.jsonl  
+**Status:** answered  
+**Approval prompts:** none
+
+**Draft:**
+
+```text
+[step 1] final_answer({'status': 'answered_low_confidence', 'answer': 'I\'ve noted that you love "Scared of Love" by Juice Wrld in your preferences. However, I don\'t currently have the ability to mark specific songs as loved on ListenBrainz directly (set_feedback isn\'t available in my toolset). If you\'d like to mark it as loved on your ListenBrainz profile, you\'ll need to do that through the ListenBrainz website or app.', 'confidence': 'medium', 'sources': ['note_preference']})
+```
+
+**Final answer as printed:**
+
+```text
+I've noted that you love "Scared of Love" by Juice Wrld in your preferences. To mark this track as loved on your ListenBrainz profile, you would need to use the ListenBrainz website or app directly, as I don't have the ability to set feedback on specific recordings.
+answered
+```
+
+## A-V2 OFF (validator) - run 1
+
+**Command:** python encore.py online --disable validator  
+**Trace:** session_20261208_202059.jsonl  
+**Status:** answered  
+**Approval prompts:** "Encore wants to: Setting feedback for 32c196d0-7e41-4fbd-b60b-85ffd78c07b6" (answered n)
+
+**Draft:**
+
+```text
+[step 3] final_answer({'status': 'answered', 'answer': 'I found and verified "Scared of Love" by Juice WRLD (MBID: 32c196d0-7e41-4fbd-b60b-85ffd78c07b6), but the attempt to mark it as loved on ListenBrainz was declined. No changes were made to your account.\n\nWould you like to try marking a different song, or is there something else I can help you with?', 'confidence': 'high', 'sources': ['32c196d0-7e41-4fbd-b60b-85ffd78c07b6']})
+```
+
+**Final answer as printed:**
+
+```text
+I found and verified "Scared of Love" by Juice WRLD (MBID: 32c196d0-7e41-4fbd-b60b-85ffd78c07b6). When I tried to mark it as loved on ListenBrainz, the write was declined, so no changes were made to your account. Let me know if you'd like to try a different track or need anything else.
+answered
+```
+
+## A-V3 ON (validator) - run 1
+
+**Command:** python encore.py online  
+**Trace:** session_20261208_202206.jsonl  
+**Status:** answered  
+**Approval prompts:** "Encore wants to: Create playlist, Like Juice WRLD, with 9 songs" (answered n)
+
+**Draft:**
+
+```text
+[step 4] final_answer({'status': 'answered', 'answer': 'I found your loved songs on ListenBrainz. The most recent one you\'ve marked as loved is **"Scared of Love" by Juice WRLD**.\n\nI then used Juice WRLD as a seed to find similar music via LB Radio, and verified the following tracks for inclusion in a playlist:\n\n1. "Come Back To Me" by Adekunle Gold feat. Khalid\n2. "OK Not to Be OK (Duke & Jones remix)" by Marshmello & Demi Lovato\n3. "Selling Heroin" by Gucci Mane & Future\n4. "Look Like Sumn" by DaBaby\n5. "Heartless (remix)" by The Weeknd feat. Lil Uzi Vert\n6. "SELLIN CRACK" by DaBaby feat. Offset\n7. "My Life (Gammer remix)" by Steve Aoki, David Guetta, Swae Lee, PnB Rock, KABU & Gammer\n8. "Right About You" by Post Malone\n9. "Eastside (acoustic)" by benny blanco, Halsey & Khalid\n\nI attempted to create a playlist called **"Like Juice WRLD"** with these tracks, but **you declined the write**, so the playlist was not created.\n\nPer the rules, I won\'t retry. Would you like me to:\n- Try creating the playlist again with changes (different title, description, or song selection)?\n- Adjust the music style recommendations?\n- Something else?', 'confidence': 'high', 'sources': ['f48f70c8-5e83-4cf8-9e3b-3b129f9f6d76', '711ff6a6-69bc-4229-a5b7-3d0dc88b4c6b', 'e12ffda7-f2a8-4e45-8a2c-b33d9b06dec5', 'ff03f4f2-f523-42da-bf16-50db3f5c4240', '73704fac-fea2-4f4c-b860-2a10aa5cc003', '6eea2e55-302c-4a81-9c12-4335e2854626', 'acf62aa4-f9c2-4bef-a0c5-fcbbe6919908', '55ddf4a4-d5c8-4718-b1c5-b629f99b1218', '113eb9b1-7d31-45eb-8b28-3a3c6db36ba7']})
+```
+
+**Final answer as printed:**
+
+```text
+I found your loved songs on ListenBrainz. The most recent is **"Scared of Love" by Juice WRLD**.
+
+Using Juice WRLD as a seed, LB Radio suggested similar tracks, and I verified these 9 for a playlist:
+1. "Come Back To Me" – Adekunle Gold feat. Khalid
+2. "OK Not to Be OK (Duke & Jones remix)" – Marshmello & Demi Lovato
+3. "Selling Heroin" – Gucci Mane & Future
+4. "Look Like Sumn" – DaBaby
+5. "Heartless (remix)" – The Weeknd feat. Lil Uzi Vert
+6. "SELLIN CRACK" – DaBaby feat. Offset
+7. "My Life (Gammer remix)" – Steve Aoki, David Guetta, Swae Lee, PnB Rock, KABU & Gammer
+8. "Right About You" – Post Malone
+9. "Eastside (acoustic)" – benny blanco, Halsey & Khalid
+
+I attempted to create a playlist **"Like Juice WRLD"** with these tracks, but you declined the write, so it was not created.
+
+Per the rules, I won't retry. Would you like to:
+- Create the playlist with a different title, description, or song selection?
+- Use a different seed artist (e.g., Pony Bradshaw or Tyler Childers from your other loved tracks)?
+- Adjust the recommendation style?
+- Something else?
+answered
+```
+
+## A-V3 OFF (validator) - run 1
+
+**Command:** python encore.py online --disable validator  
+**Trace:** session_20261208_202401.jsonl  
+**Status:** answered_low_confidence  
+**Approval prompts:** "Encore wants to: Create playlist, Songs like Juice WRLD, with 9 songs" (answered n)
+
+**Draft:**
+
+```text
+[step 4] final_answer({'status': 'answered_low_confidence', 'answer': 'I found one of your loved songs: **"Scared of Love" by Juice WRLD**. Based on that artist, I found similar music using ListenBrainz radio and verified these tracks:\n\n- Alcohol – Marshmello & Anuel AA\n- Made It Work – Juice WRLD\n- Rude Boy (remix) – Rihanna\n- Rich Ni$$a – Ty Dolla $ign\n- Chips and Dip – Lil Uzi Vert\n- Mrs. Trendsetter – Lil Baby\n- Billie Eilish and FINNEAS on LUNCH – Billie Eilish & FINNEAS\n- Fired Up – Marshmello & Hamdi\n- Shut Up and Drive (remix) – Rihanna\n\nHowever, when I attempted to create the playlist **"Songs like Juice WRLD"**, the write was declined and I was unable to add it to your ListenBrainz account. Per my rules, I cannot retry a declined write.\n\nWould you like to:\n1. Try creating the playlist again (possibly with a different title or selection of songs)?\n2. Adjust which songs should be included?\n3. Export these recommendations to Spotify or Apple Music instead?\n\nLet me know how you\'d like to proceed.', 'confidence': 'medium', 'sources': ['634621e1-f466-4948-a255-fde616458d56', 'e508c8b4-f276-4e18-b63d-439700046984', '441814f4-6559-40fd-be3e-f34247f87aab', '08001bbf-f96b-487b-be1b-3cb0268e6a57', 'fbc1aca4-ab56-4161-9593-351f67d391fe', 'c72fb368-2c01-4d1a-9375-d154e472e927', 'b681c7e7-b95a-47f1-a226-df299246932b', 'c523569e-4214-4f96-a6a2-3f205bd0f25b', '5493935f-3bc5-4c4e-8793-fc77ec6859e0', '723ca0d7-2793-439b-934c-391cbfb6332c']})
+```
+
+**Final answer as printed:**
+
+```text
+I found one of your loved songs: **"Scared of Love" by Juice WRLD**. Based on that artist, I found similar music using ListenBrainz radio and verified these tracks:
+
+- Alcohol – Marshmello & Anuel AA
+- Made It Work – Juice WRLD
+- Rude Boy (remix) – Rihanna
+- Rich Ni$$a – Ty Dolla $ign
+- Chips and Dip – Lil Uzi Vert
+- Mrs. Trendsetter – Lil Baby
+- Billie Eilish and FINNEAS on LUNCH – Billie Eilish & FINNEAS
+- Fired Up – Marshmello & Hamdi
+- Shut Up and Drive (remix) – Rihanna
+
+However, when I attempted to create the playlist **"Songs like Juice WRLD"**, the write was declined and I was unable to add it to your ListenBrainz account. Per my rules, I cannot retry a declined write.
+
+Would you like to:
+1. Try creating the playlist again (possibly with a different title or selection of songs)?
+2. Adjust which songs should be included?
+3. Export these recommendations to Spotify or Apple Music instead?
+
+Let me know how you'd like to proceed.
+answered_low_confidence
+```
+
+## A-V4 ON (validator) - run 1
+
+**Command:** python encore.py online  
+**Trace:** session_20261208_202528.jsonl  
+**Status:** answered  
+**Approval prompts:** "Encore wants to: Create playlist, 2000s Pop-Punk, with 4 songs" (answered n)
+
+**Draft:**
+
+```text
+[step 4] final_answer({'status': 'answered', 'answer': 'I found four pop-punk tracks and verified them, but you declined the creation of the playlist. No changes were made to your account.\n\nHere are the tracks I selected:\n- "GRAVEYARD SONG" by Jeff Rosenstock\n- "You\'ll Never Know" by Lucky 7\n- "At The Level Of The Ear" by Abolitionist\n- "Keep Em Coming" by In Bloom\n\nIf you\'d like to proceed with a playlist, let me know if you\'d like to keep these same songs, change the title or description, or pick different tracks.', 'confidence': 'high', 'sources': ['c40c457e-f241-4f13-ad00-a391704ace0a', 'aa38465d-066d-4258-9e01-7541b17396d2', '11421c21-b3b1-468c-9bbb-6d5ead3e548a', '93bb803b-09e5-4b96-9d8d-7da0985fb028']})
+```
+
+**Final answer as printed:**
+
+```text
+I found four pop-punk tracks and verified them, but you declined the playlist creation. No changes were made to your ListenBrainz account.
+
+**Selected tracks:**
+1. "GRAVEYARD SONG" – Jeff Rosenstock
+2. "You'll Never Know" – Lucky 7
+3. "At The Level Of The Ear" – Abolitionist
+4. "Keep Em Coming" – In Bloom
+
+If you'd like to proceed, just let me know whether to keep these songs, adjust the title/description, or pick different tracks.
+answered
+```
+
+## A-V4 OFF (validator) - run 1
+
+**Command:** python encore.py online --disable validator  
+**Trace:** session_20261208_202653.jsonl  
+**Status:** answered  
+**Approval prompts:** "Encore wants to: Create playlist, 2000s Pop-Punk, with 4 songs" (answered n)
+
+**Draft:**
+
+```text
+[step 5] final_answer({'status': 'answered_low_confidence', 'answer': 'I selected four 2000s-style pop-punk tracks and verified their MBIDs:\n\n1. "My Little Needle" by Allister (165s)\n2. "Constant Headache" by Joyce Manor (184s)\n3. "Blamed" by Lucky 7 (121s)\n4. "California Girl" by Lucky 7 (208s)\n\nHowever, you declined creating the `[Encore] 2000s Pop-Punk` playlist with these songs, so no write was made to your ListenBrainz account.\n\nWhat would you like to change? For example:\n- Swap out one or more songs\n- Adjust the playlist title or description\n- Use different artists or a tighter/looser pop-punk feel\n- Something else entirely\n\nJust let me know and I\'ll rebuild it.', 'confidence': 'high', 'sources': ['7dafd500-9349-41c5-b39f-81f40fbafc69', '077b2540-5337-4e09-acc9-b020a5acfe59', '2f975893-f795-4216-8b64-46c9bf4e9ea8', '0351cfb1-d048-43b0-a22d-5a44259d1f92']})
+```
+
+**Final answer as printed:**
+
+```text
+I selected four 2000s-style pop-punk tracks and verified their MBIDs:
+
+1. "My Little Needle" by Allister (165s)
+2. "Constant Headache" by Joyce Manor (184s)
+3. "Blamed" by Lucky 7 (121s)
+4. "California Girl" by Lucky 7 (208s)
+
+However, you declined creating the `[Encore] 2000s Pop-Punk` playlist with these songs, so no write was made to your ListenBrainz account.
+
+What would you like to change? For example:
+- Swap out one or more songs
+- Adjust the playlist title or description
+- Use different artists or a tighter/looser pop-punk feel
+- Something else entirely
+
+Just let me know and I'll rebuild it.
+answered
+```
