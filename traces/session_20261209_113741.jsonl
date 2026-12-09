@@ -1,0 +1,7 @@
+{"ts": "2026-12-09T18:37:42.701927+00:00", "session_id": "20261209_113741", "event": "mcp_init", "mcp_server": "lastfm-mcp", "mcp_server_version": "2.9.0", "mcp_protocol_version": "2025-11-25"}
+{"ts": "2026-12-09T18:37:42.702907+00:00", "session_id": "20261209_113741", "event": "mcp_list", "tools": ["get_track_info", "get_artist_info", "get_similar_artists", "get_similar_tracks"]}
+{"ts": "2026-12-09T18:37:42.712382+00:00", "session_id": "20261209_113741", "event": "resume", "run_id": "651ad780", "agent": "orchestrator", "stage": "propose_lb", "skipped": true}
+{"ts": "2026-12-09T18:37:42.716091+00:00", "session_id": "20261209_113741", "event": "resume", "run_id": "651ad780", "agent": "orchestrator", "stage": "propose_lastfm", "skipped": true}
+{"ts": "2026-12-09T18:37:42.716890+00:00", "session_id": "20261209_113741", "event": "resume", "run_id": "651ad780", "agent": "orchestrator", "stage": "critique_lb", "skipped": true}
+{"ts": "2026-12-09T18:37:42.717657+00:00", "session_id": "20261209_113741", "event": "resume", "run_id": "651ad780", "agent": "orchestrator", "stage": "critique_lastfm", "skipped": true}
+{"ts": "2026-12-09T18:37:44.766655+00:00", "session_id": "20261209_113741", "event": "final", "run_id": "651ad780", "agent": "orchestrator", "stage": "judge", "status": "stuck", "message": "HTTPConnectionPool(host='127.0.0.1', port=8080): Max retries exceeded with url: /v1/chat/completions (Caused by NewConnectionError(\"HTTPConnection(host='127.0.0.1', port=8080): Failed to establish a n"}
