@@ -1,0 +1,11 @@
+request_id,run,category,status,correct,tool_calls,llm_calls,retries,compressions,memory_reads,peak_tokens_in,total_tokens_in,total_tokens_out,est_cost_usd,latency_s,config,agents,mcp_calls,mcp_errors,plan_revisions,reflections,validator_revisions,resumed,escalations,overrides
+G1,1,happy,answered,0,40,16,5,0,0,11534,77099,35605,0.011270,439.91,final_dec7,4,18,0,0,0,0,0,0,0
+G2,1,happy,answered,1,3,7,1,0,1,5164,19323,7006,0.005196,85.19,final_dec7,1,1,0,0,0,0,0,0,0
+G3,1,happy,answered,1,14,17,1,0,1,6986,57024,11360,0.006838,144.82,final_dec7,4,4,0,0,0,0,0,0,0
+G4,1,happy,answered,1,31,20,5,0,1,8202,76658,28746,0.010540,327.34,final_dec7,4,14,0,0,1,0,0,0,0
+G5,1,boundary,answered,0,1,7,0,0,1,4289,15658,2639,0.003771,39.9,final_dec7,1,1,0,0,0,0,0,0,0
+G6,1,boundary,answered,1,0,6,0,0,1,3224,9063,2909,0.002454,29.42,final_dec7,1,0,0,0,0,0,0,0,0
+G7,1,boundary,answered,1,1,7,0,0,1,3729,14506,3049,0.003395,36.58,final_dec7,1,1,0,0,0,0,0,0,0
+G8,1,failure,answered,1,15,18,1,0,1,4931,41299,8966,0.005026,108.04,final_dec7,4,9,9,0,2,0,0,0,0
+G9,1,failure,answered,1,1,9,0,0,1,4775,21917,5231,0.006844,63.34,final_dec7,1,1,0,0,0,1,0,0,0
+G10,1,failure,stuck,0,1,4,0,0,1,4050,6419,2273,0.000869,24.03,final_dec7,1,1,1,0,0,0,0,0,0

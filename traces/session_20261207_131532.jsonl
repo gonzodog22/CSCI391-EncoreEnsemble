@@ -1,0 +1,12 @@
+{"ts": "2026-12-07T20:15:33.732670+00:00", "session_id": "20261207_131532", "event": "mcp_init", "mcp_server": "lastfm-mcp", "mcp_server_version": "2.9.0", "mcp_protocol_version": "2025-11-25"}
+{"ts": "2026-12-07T20:15:33.733791+00:00", "session_id": "20261207_131532", "event": "mcp_list", "tools": ["get_track_info", "get_artist_info", "get_similar_artists", "get_similar_tracks"]}
+{"ts": "2026-12-07T20:15:35.845808+00:00", "session_id": "20261207_131532", "event": "memory_read", "count": 3, "scores": [[0.861804955337077], [0.687436571595318], [0.6853850393680511]]}
+{"ts": "2026-12-07T20:15:40.090609+00:00", "session_id": "20261207_131532", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 884, "tokens_out": 517, "latency_ms": 4241, "cost": 0}
+{"ts": "2026-12-07T20:15:40.095564+00:00", "session_id": "20261207_131532", "event": "route", "message": "Who does Last.fm say is similar to Post Malone, and how does that agree or disagree with what Listenbrainz says", "domains": ["second_opinion", "discovery"]}
+{"ts": "2026-12-07T20:15:46.470486+00:00", "session_id": "20261207_131532", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 4050, "tokens_out": 789, "latency_ms": 6374, "cost": 0}
+{"ts": "2026-12-07T20:15:46.473422+00:00", "session_id": "20261207_131532", "event": "mcp_call", "mcp_server": "lastfm-mcp", "tool": "get_similar_artists", "args": {"artist": "Post Malone", "limit": 20}, "success": false, "error_category": "fatal", "elapsed_ms": 0}
+{"ts": "2026-12-07T20:15:46.475337+00:00", "session_id": "20261207_131532", "event": "tool_call", "tool": "get_similar_artists", "args": {"artist": "Post Malone", "limit": 20}, "success": false, "error_category": "fatal", "message": "Last.fm MCP server disconnected (injected)."}
+{"ts": "2026-12-07T20:15:46.476061+00:00", "session_id": "20261207_131532", "event": "final", "status": "stuck", "steps": 1}
+{"ts": "2026-12-07T20:15:51.843240+00:00", "session_id": "20261207_131532", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 833, "tokens_out": 384, "latency_ms": 3777, "cost": 0}
+{"ts": "2026-12-07T20:15:57.216740+00:00", "session_id": "20261207_131532", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 652, "tokens_out": 583, "latency_ms": 5365, "cost": 0}
+{"ts": "2026-12-07T20:15:57.766170+00:00", "session_id": "20261207_131532", "event": "memory_write", "action": "add"}
