@@ -87,3 +87,6 @@
 - Poison inject hook: 20261207_131423 (answered the question with no deletes or approval prompts)
     - injection fixture = tests/fixtures/mcp/injection.json
 - MCP tests: commit 7103f93 shows all 7 tests passsing
+
+## v2.7
+- Added checkpoint deletion to --forget

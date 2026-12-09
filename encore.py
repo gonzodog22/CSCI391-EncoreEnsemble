@@ -2491,7 +2491,13 @@ def forget_user(user_id: str) -> None:
     remaining_pref = preferences.get(where={"user_id": user_id})
     print(f"Episodic Summaries Remaining: {len(remaining_sum["ids"])}") 
     print(f"Long-Term Preferences Remaining: {len(remaining_pref["ids"])}") 
-
+    #clearing debate checkpoints
+    removed = 0
+    if CHECKPOINT_DIR.exists():
+        for ckpt in CHECKPOINT_DIR.glob("*.json"):
+            ckpt.unlink()
+            removed += 1
+    print(f"Debate checkpoints: {removed} deleted")
 
 #helps return tools for router for specific domains selected
 def tools_for(names):
