@@ -1,4 +1,4 @@
-# Encore — CSCI 391 Midterm/Final Project
+# Encore Ensemble — CSCI 391 Final Project
 
 A ListenBrainz music agent that remembers. And a debate agent that makes sure you get the right suggestions.
 
