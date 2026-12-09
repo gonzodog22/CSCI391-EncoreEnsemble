@@ -1,0 +1,6 @@
+{"ts": "2026-12-09T03:17:03.419702+00:00", "session_id": "20261208_201701", "event": "mcp_init", "mcp_server": "lastfm-mcp", "mcp_server_version": "2.9.0", "mcp_protocol_version": "2025-11-25"}
+{"ts": "2026-12-09T03:17:03.420510+00:00", "session_id": "20261208_201701", "event": "mcp_list", "tools": ["get_track_info", "get_artist_info", "get_similar_artists", "get_similar_tracks"]}
+{"ts": "2026-12-09T03:17:10.454241+00:00", "session_id": "20261208_201701", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 882, "tokens_out": 610, "latency_ms": 5351, "cost": 0}
+{"ts": "2026-12-09T03:17:10.458263+00:00", "session_id": "20261208_201701", "event": "route", "message": "Make me a 10-track 90s shoegaze playlist and explain why each fits my taste.", "domains": ["discovery", "library", "catalog", "listening"]}
+{"ts": "2026-12-09T03:17:15.821319+00:00", "session_id": "20261208_201701", "event": "llm_call", "model": "nvidia/nemotron-3.5-super-vl:free", "tier": "cheap", "tokens_in": 6843, "tokens_out": 408, "latency_ms": 5363, "cost": 0}
+{"ts": "2026-12-09T03:17:18.924075+00:00", "session_id": "20261208_201701", "event": "tool_call", "tool": "lb_radio", "args": {"prompt": "tag:(shoegaze) tag:(90s)", "mode": "easy", "count": 20}, "success": true, "error_category": null, "message": null}

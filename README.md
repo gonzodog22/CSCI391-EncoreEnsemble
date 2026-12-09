@@ -64,26 +64,6 @@ all-MiniLM-L6-v2, just like the chapter 7 example. Runs locally for free and fas
 - --resume <run_id>> continues a debate that stopped
 - --inject inject/server_down.json fakes a failure
 
-
-# Known limitations and misc. fixes
-
-Known limitations:
-The router doesnt have the same context as the main model, so when asking a follow up question with little elaboration, it may not have the tools to execute.  - Fixed with previous message reinjection for the router.
-
-NO_RETRY: Makes sure writes are not retried automatically = idempotency.
-
-Final Answer tool: In a normal loop step, the model sometimes spits out plain text instead of calling a tool. tool_choice is supposed to prevent this by acting as a rule about the reply. If tool_choice names a specific tool, that tool has to be called, and if it's just "required", the model has to call some tool. The provider is responsible for enforcing this, and the provider serving the cheap model doesn't do it often. In testing, the router call that uses one tool (classify_intent), always returned a tool call. The agent loop handles plain-text replies with a flag. When a step returns no tool call, the loop appends a hint, "Reply by calling final_answer", and sets force_final_answer to True. On the next step, the flag makes the loop send only the final_answer tool and schema, so it is the only tool the model can call. If the model still replies in plain text, the loop uses that text as the answer and marks the status as low confidence. Requests where this happens take one or two extra model calls. A fix for this would be to choose a different cheap model whose provider actually enforces the tool_choice parameter.
-
-Router Error: Sometimes the router gives library but not catalog, so there is no way for verify_recordings to be accessed for some tools that need it. I fixed it by forcefully injecting the catalog domain in whenvever library was present.
-
-Cheap model choosing tools: When deciding what tool to choose, even with explicit schema, it takes a few steps of trial and error for this cheaper model to settle on the correct tool. It gets dangerously close to the max step ceiling on some runs.
-
-Model Quirk: When implementing episodic memory, i noticed that the model wrote calls as plain json text, so summarize_session now accepts both depending on what the model chooses.
-
-Different recordings of the same song id: remove_playlist_item falls back onto the title now if it can't find the song with a specific id in a playlist.
-
-
-
 # Final Project Additions:
 
 - Multiagent Debate system with validator as a wrapper and reflexion for planning. 
@@ -123,24 +103,42 @@ Different recordings of the same song id: remove_playlist_item falls back onto t
 ## AI ASSISTANCE:
 - The tests, eval_runs, and some code fixes were co-created/ironed out using AI assistance.
 
-## LIMITATIONS:
+# LIMITATIONS:
+## Known limitations and misc. fixes - MIDTERM
+
+Known limitations:
+The router doesnt have the same context as the main model, so when asking a follow up question with little elaboration, it may not have the tools to execute.  - Fixed with previous message reinjection for the router.
+
+NO_RETRY: Makes sure writes are not retried automatically = idempotency.
+
+Final Answer tool: In a normal loop step, the model sometimes spits out plain text instead of calling a tool. tool_choice is supposed to prevent this by acting as a rule about the reply. If tool_choice names a specific tool, that tool has to be called, and if it's just "required", the model has to call some tool. The provider is responsible for enforcing this, and the provider serving the cheap model doesn't do it often. In testing, the router call that uses one tool (classify_intent), always returned a tool call. The agent loop handles plain-text replies with a flag. When a step returns no tool call, the loop appends a hint, "Reply by calling final_answer", and sets force_final_answer to True. On the next step, the flag makes the loop send only the final_answer tool and schema, so it is the only tool the model can call. If the model still replies in plain text, the loop uses that text as the answer and marks the status as low confidence. Requests where this happens take one or two extra model calls. A fix for this would be to choose a different cheap model whose provider actually enforces the tool_choice parameter.
+
+Router Error: Sometimes the router gives library but not catalog, so there is no way for verify_recordings to be accessed for some tools that need it. I fixed it by forcefully injecting the catalog domain in whenvever library was present.
+
+Cheap model choosing tools: When deciding what tool to choose, even with explicit schema, it takes a few steps of trial and error for this cheaper model to settle on the correct tool. It gets dangerously close to the max step ceiling on some runs.
+
+Model Quirk: When implementing episodic memory, i noticed that the model wrote calls as plain json text, so summarize_session now accepts both depending on what the model chooses.
+
+Different recordings of the same song id: remove_playlist_item falls back onto the title now if it can't find the song with a specific id in a playlist.
+
+## Known limitations and misc. fixes - FINAL
 - My MCP server had a different login protocoll: had to add: token_endpoint_auth_method="none", to the payload
 
-MCP (Last.fm) ALLOWLIST:
+# MCP (Last.fm) ALLOWLIST:
 get_similar_artists, get_similar_tracks, get_artist_info,
 get_track_info
 
-- REFLEXION:
+# REFLEXION:
 - Run 171800 = first reflexion success
 - Reflexions built off of eachother: the curator retried after taking advice from reflexion 1 but it failed again, so reflection 2 told the curator to abandon it; the accumulation worked. 
 - Reflexion was mediocre, it took 2 reflections because searching by title alone wasn't going to find the artist's name, which just exemplifies why reflections need to accumulate
 - Added reflexion to the main loop: helps with find_playlist and other functions that make repeated tool calls with bad arguments.
 
-- Testing:
+# Testing:
 - injection works, user sees a nice message instead of a written answer when 
 - server_down (disconnect), transient, crash, and max_steps injection worked and produced expected results.
 
-Cost:
+# Cost:
 - changed the judges model to the cheap tier due to timeout issues.
 g -Path traces\session_20261206_171800.jsonl  -Pattern '"reflection'
 
