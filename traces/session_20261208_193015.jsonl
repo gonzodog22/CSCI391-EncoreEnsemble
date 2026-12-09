@@ -1,0 +1,2 @@
+{"ts": "2026-12-09T02:30:27.363817+00:00", "session_id": "20261208_193015", "event": "mcp_init", "mcp_server": "lastfm-mcp", "mcp_server_version": "2.9.0", "mcp_protocol_version": "2025-11-25"}
+{"ts": "2026-12-09T02:30:27.364896+00:00", "session_id": "20261208_193015", "event": "mcp_list", "tools": ["get_track_info", "get_artist_info", "get_similar_artists", "get_similar_tracks"]}

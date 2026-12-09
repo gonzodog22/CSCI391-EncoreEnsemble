@@ -2,19 +2,6 @@
 
 A ListenBrainz music agent that remembers. And a debate agent that makes sure you get the right suggestions.
 
-```
-encore.py            the starter: complete every TODO (Part 8)
-prompts/             procedural memory: system_v1.md (700-word limit) and CHANGELOG.md
-traces/              one JSONL trace per session (Part 6)
-memory_examples/     runnable examples and guides for every memory store (see its README)
-tests/unit/          48 offline tests of the provided tools and helpers
-tests/live/          28 tests against the real ListenBrainz and MusicBrainz APIs:
-  test_live_apis.py        14  the provided tools, end to end (read-only)
-  test_live_endpoints.py   10  every endpoint your Part 3 tools call (read-only)
-  test_live_writes.py       4  write round trips on your account (opt-in, restored)
-.env.example         copy to .env and fill in
-```
-
 ## Setup
 
 ```
@@ -31,60 +18,22 @@ python -m pytest tests/live     # real APIs, read-only, about a minute
 python -m pytest                # both
 ```
 
-`test_live_endpoints.py` is executable documentation: each test shows the URL,
-parameters, and response shape one of your tools depends on. The LB Radio and
-popularity tests need `LISTENBRAINZ_TOKEN`: ListenBrainz refuses anonymous calls
-to those endpoints (HTTP 401), so your tools must send the token there too.
-
-
 ## RESPONSE: ALL TESTS PASSED
 
-### Write round trips (opt-in)
-
-```
-ENCORE_WRITE_TESTS=1 python -m pytest tests/live/test_live_writes.py -v
-# PowerShell:  $env:ENCORE_WRITE_TESTS=1; python -m pytest tests/live/test_live_writes.py -v
-```
-
-These use your token on `LISTENBRAINZ_USER`. They create a private playlist titled
-`[Encore test] …`, add and remove a track, and delete it; then love one recording,
-clear it, and restore whatever feedback you had before. Cleanup runs even when a
-test fails, and leftover `[Encore test]` playlists are deleted on the next run.
-If a test prints `CLEANUP FAILED`, fix that item by hand on listenbrainz.org.
-
-### Export: manual check (not automated)
-
-Exporting creates a real playlist in Spotify or Apple Music that no test can
-remove, so check it once by hand after `export_playlist` works:
-
-1. In ListenBrainz settings, confirm the service is connected with playlist permission.
-2. Ask Encore to make a two-song playlist, then to export it; approve the prompt.
-3. Confirm the playlist appears in your Spotify or Apple Music library, then delete it there.
-4. Disconnect the service in ListenBrainz and export again: Encore must report a
-   `fatal` error that tells you what to fix, and must not retry.
-
-Record the date and result in your README.
 ## Export Result
 
 11/5/2026: exported my "[Encore] Ragaee Playlist" to spotify. sucessfull export.
 
 Trace: {"ts": "2026-11-06T02:44:10.722391+00:00", "session_id": "20261105_194331", "event": "tool_call", "tool": "export_playlist", "args": {"playlist_mbid": "0d44fe94-777d-4c9f-9dc9-3a898d727555", "service": "spotify"}, "success": true, "error_category": null, "message": null}
 
-
-You can also open a test file and press VS Code's Run button. The live tests skip
-with a reason if the APIs can't be reached. Don't run them during class:
-MusicBrainz limits requests per IP address, and the class shares one on campus.
-
-These tests cover the provided code and must keep passing. If you change a
-provided function on purpose, update its tests and explain why in this README.
-Add tests for the tools you write in the same two layers.
-
 ## Your README
 
 How to run Encore:
 1. Install requirements
 2. Copy the env over and fill in the correct API information, encore user id and username
-3. "python encore.py online" or "python encore.py offline"
+3. run smoke_test.py to make sure the MCP is connected
+4. "python encore.py online" or "python encore.py offline"
+5. log in to your Last.fm account through the link provided, token will be stored after first log in
 
 Retrieval: all outputs are saved in results/
 
@@ -129,17 +78,46 @@ Different recordings of the same song id: remove_playlist_item falls back onto t
 
 
 
-#Final Project Additions:
+# Final Project Additions:
 
 - Multiagent Debate system with validator as a wrapper and reflexion for planning. 
 - Adversary: Last.fm agent
 - Curator: Listenbrainz agent
 - Judge = decides outcome
 
+## Contents
+- encore.py = the main agent/single agent ReAct loop, router, tools, memory, approval gate, the debate orchestrator, reflexion, and the validator.
+- messages.py = the pydantic message types the debate agents pass -- Track, Proposal, Objection, Critique, Verdict, ValidatorVerdict
+- mcp_client/
+  - lastfm.py = the Last.fm MCP client, OAuth login and token storage, tool discovery with only 4 tools exposed "get_similar_artists", "get_similar_tracks", "get_artist_info", "get_track_info"
+  - smoke_test.py = connection check, logs in, prints server version, and makes a real call to make sure the MCP is connected
+- prompts = holds the system prompt and the prompts for the debate pattern
+  - system_v1.md = for the main base encore agent, the main agent rules
+  - lb_curator.md / lastfm_curator.md = the last_fm and listenbrains prompts for the debate cycle
+  - judge.md = the debate judge's prompt: picks the final tracks using only the two proposals if both returned. there are only 4 valid kinds of objections it can raise
+  - reflection.md = prompt to diagnose failed steps and provides advice on what to try next, without guessing
+  - validator.md = prompt for the validator that runs three checks on the final answer: era/album, taste, and "created" claims.
+  - changelog: the changelog marking changes between versions for the whole code (traces inserted where applicable)
+- inject/ = for injecting failures and other tests for the evaluation runs (--inject): transient, outage, crash, server_down, max_steps, and poison
+  - eval_regression.json / eval_feature.json = the eval request sets (28 regression and 10 feature) each with explicit ideas on what the "answer_must" and "answer_must_not" do.
+- eval_runs/ = md's and csv's for the eval test runs on my code (one row per run: status, correct, calls, tokens, cost, latency)
+- tests
+  - unit/ = offline tests
+  - live/ = tests with real connection against the ListenBrainz and MusicBrainz APIs.
+  - fixtures/mcp/ = saved Last.fm responses + injection.json which tests a fake response with an injection attack
+- traces/ = saved information on previous runs in a json format with tool_calls, token, and latency info
+- build_kb.py = builds the knowledge base 
+  - kb_text = source docs for the knowledge base
+
+### gitignored
+- checkpoints/
+- memory/
+- etc.
+
 ## AI ASSISTANCE:
 - The tests, eval_runs, and some code fixes were co-created/ironed out using AI assistance.
 
-##LIMITATIONS:
+## LIMITATIONS:
 - My MCP server had a different login protocoll: had to add: token_endpoint_auth_method="none", to the payload
 
 MCP (Last.fm) ALLOWLIST:
