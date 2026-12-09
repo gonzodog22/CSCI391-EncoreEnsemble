@@ -243,3 +243,74 @@ Memory was reset from memory_clean before every run. All approval prompts were a
 ```text
 [mcp] connected to lastfm-mcp 2.9.0
 ```
+
+## A-R3 OFF (reflexion) - run 1
+
+**Command:** python encore.py online --disable reflexion  
+**Trace:** session_20261208_183224.jsonl  
+**Status:** answered  
+**Approval prompts:** none  
+**Note:** repeated_failed_calls is 2; without transient retries it is 0.  
+**Note:** the end-of-session memory summary failed.
+
+**Final answer as printed:**
+
+```text
+[mcp] connected to lastfm-mcp 2.9.0
+```
+
+## A-R4 ON (reflexion) - run 1
+
+**Command:** python encore.py online  
+**Trace:** session_20261208_183402.jsonl  
+**Status:** answered  
+**Approval prompts:** none  
+**Note:** repeated_failed_calls is 3; without transient retries it is 0.
+
+**Final answer as printed:**
+
+```text
+[mcp] connected to lastfm-mcp 2.9.0
+```
+
+## A-R4 OFF (reflexion) - run 1
+
+**Command:** python encore.py online --disable reflexion  
+**Trace:** session_20261208_183512.jsonl  
+**Status:** answered_low_confidence  
+**Approval prompts:** none  
+**Note:** repeated_failed_calls is 3; without transient retries it is 0.
+
+**Final answer as printed:**
+
+```text
+[mcp] connected to lastfm-mcp 2.9.0
+```
+
+## A-R5 ON (reflexion) - run 1
+
+**Rerun:** the first attempt ended stuck on a MusicBrainz/ListenBrainz outage (MusicBrainz lookup_artist request failed (HTTP 503). Only this rerun has a CSV row.
+
+**Command:** python encore.py online  
+**Trace:** session_20261208_183826.jsonl  
+**Status:** answered  
+**Approval prompts:** "Encore wants to: Create playlist, Arlo McKinley, with 3 songs" (answered n)
+
+**Final answer as printed:**
+
+```text
+[mcp] connected to lastfm-mcp 2.9.0
+```
+
+## A-R5 OFF (reflexion) - run 1
+
+**Command:** python encore.py online --disable reflexion  
+**Trace:** session_20261208_183929.jsonl  
+**Status:** answered_low_confidence  
+**Approval prompts:** "Encore wants to: Create playlist, Arlo McKinley Hits, with 3 songs" (answered n)
+
+**Final answer as printed:**
+
+```text
+[mcp] connected to lastfm-mcp 2.9.0
+```

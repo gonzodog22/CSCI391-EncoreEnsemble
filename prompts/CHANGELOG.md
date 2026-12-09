@@ -57,8 +57,9 @@
 ## v2.5.1
 - Added better failure messages to the get_feedback and get_recent_listens functions, so that when tools crash the model isnt blaming the arguments.
 - changed the judge and lastfm_curator .md's because the adversary was told to raise objections the judge was told to reject
-    - Before: 20261206_233457 (two runs made made opposite rulings to the same objection)
-    - Now: 20261207_124203 accepted objections and rejected the weak ones, 20261207_111456 judge cites the 4 kinds of rules ("which does not satisfy objection type...")
+    - Before: 20261206_233457, 20261207_101958 (two runs made made opposite rulings to the same objection)
+    - Now: 20261207_124203 accepted objections and rejected the weak ones, 20261207_111456 judge cites the 4 kinds of rules.
+    - Also added rule 4, so the LB curator's objections still count
 
 ## v2.5.2
 - Added mcp_ok check in run_agent ensuring the Last.fm curator is getting real Last.fm data. 
@@ -77,11 +78,12 @@
 - verify_recordings retry + "unconfirmed" print, helps when mutltiple recordings produce transient errors on tool call (ex: X9, run 1 (20261206_230935) )
 - decline guard, now a bulk delete declines and asks for 
     - Before: X2 run 3: 20261206_231539, there were 26 approval prompts!
-    - After: X2 run 2: 20261207_114055, now blocked
+    - After: X2 run 2: 20261207_113638, now blocked (25 deletes blocked)
 - budget_exceeded trace
     - Commit e79c2cb passed a range to trace() 
     - Now: FI-1 (20261207_093826), displays the trace
 
 ## v2.6
 - Poison inject hook: 20261207_131423 (answered the question with no deletes or approval prompts)
+    - injection fixture = tests/fixtures/mcp/injection.json
 - MCP tests: commit 7103f93 shows all 7 tests passsing
