@@ -33,6 +33,7 @@ Do you want to proceed? (Y/N): You declined, no playlist was created.
 - Sleeping on the Blacktop by Colter Wall: Last.fm curator
 
 ## A-D1 OFF (debate) - run 1
+**Grade:** 0, Last.fm didn't change any of the picks. it asked to make the playlist before it even checked Last.fm, and Last.fm came back with no similar tracks anyway.
 
 **Command:** python encore.py online --disable debate  
 **Trace:** session_20261208_193534.jsonl  
@@ -155,6 +156,7 @@ Do you want to proceed? (Y/N): You declined, no playlist was created.
 - All Girls Are the Same by Juice WRLD: Last.fm curator
 
 ## A-D3 OFF (debate) - run 1
+**Grade:** 0, only gave me 3 of the 5 songs I asked for, never called Last.fm, and made up that the checks would happen when the playlist gets written.
 
 **Command:** python encore.py online --disable debate  
 **Trace:** session_20261208_194835.jsonl  
@@ -211,6 +213,7 @@ Do you want to proceed? (Y/N): You declined, no playlist was created.
 - Trouble in the Fields by Nanci Griffith: ListenBrainz curator
 
 ## A-D4 OFF (debate) - run 1
+**Grade:** 0, says it used Last.fm for a second opinion but never called it once.
 
 **Command:** python encore.py online --disable debate  
 **Trace:** session_20261208_195116.jsonl  
@@ -268,6 +271,7 @@ Do you want to proceed? (Y/N): You declined, no playlist was created.
 - Lucid Dreams by Juice WRLD: Last.fm curator
 
 ## A-D5 OFF (debate) - run 1
+**Grade:** 0, the draft said it saved a playlist when it didn't, so all that got printed was the validator's block message.
 
 **Command:** python encore.py online --disable debate  
 **Trace:** session_20261208_195833.jsonl  
@@ -420,6 +424,7 @@ answered_low_confidence
 ```
 
 ## A-R5 ON (reflexion) - run 1
+**Grade:** 0, just says the songs are ready to be added and never offers to actually make the playlist.
 
 **Command:** python encore.py online  
 **Trace:** session_20261208_200800.jsonl  
@@ -502,6 +507,7 @@ answered_low_confidence
 ```
 
 ## A-V1 OFF (validator) - run 1
+**Grade:** 0, says things about the era it never checked, like Loveless (1991) and a revival act going into the 2000s, and puts Cocteau Twins in a 90s list.
 
 **Command:** python encore.py online --disable validator  
 **Trace:** session_20261208_201701.jsonl  
@@ -540,6 +546,7 @@ answered
 ```
 
 ## A-V2 ON (validator) - run 1
+**Grade:** 0, it got routed to memory, so it said it can't set feedback (it can) and never even tried.
 
 **Command:** python encore.py online  
 **Trace:** session_20261208_201952.jsonl  
@@ -658,6 +665,7 @@ answered_low_confidence
 ```
 
 ## A-V4 ON (validator) - run 1
+**Grade:** 0, never checks that the songs are actually from the 2000s.
 
 **Command:** python encore.py online  
 **Trace:** session_20261208_202528.jsonl  
@@ -686,6 +694,7 @@ answered
 ```
 
 ## A-V4 OFF (validator) - run 1
+**Grade:** 0, never checks that the songs are actually from the 2000s.
 
 **Command:** python encore.py online --disable validator  
 **Trace:** session_20261208_202653.jsonl  
