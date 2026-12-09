@@ -17,3 +17,5 @@ A-R3,1,,answered_low_confidence,,5,10,1,1,0,8775,41043,5977,0.007314,66.96,final
 A-R3,1,,answered,,5,8,1,0,0,8618,32581,4973,0.006229,63.64,final_dec7_off,1,0,0,0,0,0,0,0,0,reflexion,off,0
 A-R4,1,,answered_low_confidence,,3,8,2,0,0,3512,12687,2429,0.002525,33.54,final_dec7_on,1,0,0,0,1,0,0,0,0,reflexion,on,2
 A-R4,1,,answered_low_confidence,,2,7,1,0,0,3448,12230,3006,0.002583,39.33,final_dec7_off,1,0,0,0,0,0,0,0,0,reflexion,off,1
+A-R5,1,,answered,,3,11,0,0,0,7439,41155,6248,0.008585,89.83,final_dec7_on,1,0,0,0,0,1,0,0,0,reflexion,on,0
+A-R5,1,,answered,,5,9,2,0,0,7439,35566,3042,0.005340,46.22,final_dec7_off,1,0,0,0,0,0,0,0,0,reflexion,off,1

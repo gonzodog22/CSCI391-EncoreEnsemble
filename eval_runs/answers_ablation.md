@@ -417,3 +417,44 @@ It's possible the song title or artist name may be slightly different, or the so
 Would you like to try another search?
 answered_low_confidence
 ```
+
+## A-R5 ON (reflexion) - run 1
+
+**Command:** python encore.py online  
+**Trace:** session_20261208_200800.jsonl  
+**Status:** answered  
+**Approval prompts:** none
+
+**Final answer as printed:**
+
+```text
+I've found and verified the top 3 songs by Arlo McKinley for your playlist:
+
+1. "This Damn Town" (4ad73622-fe1f-43da-b7e4-e7ef144003e1)
+2. "Die Midwestern" (8d1200b4-6f78-4443-9282-eb523e02fe1e)
+3. "Bag of Pills" (2951005c-529f-4e7b-85a7-d4b31a84d7fc)
+
+These 3 tracks are ready to be added to an Encore playlist.
+answered
+```
+
+## A-R5 OFF (reflexion) - run 1
+
+**Command:** python encore.py online --disable reflexion  
+**Trace:** session_20261208_200936.jsonl  
+**Status:** answered  
+**Approval prompts:** none  
+**Note:** repeated_failed_calls is 1; without transient retries it is 0.
+
+**Final answer as printed:**
+
+```text
+I found 3 songs by Arlo McKinley:
+
+1. **This Damn Town** (3:39)
+2. **Die Midwestern** (4:09)  
+3. **Bag of Pills** (4:07)
+
+Would you like me to create a new playlist with these 3 songs? I'll need your approval before writing anything to your ListenBrainz account.
+answered
+```

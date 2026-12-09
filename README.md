@@ -31,7 +31,6 @@ Trace: {"ts": "2026-11-06T02:44:10.722391+00:00", "session_id": "20261105_194331
 How to run Encore:
 1. Install requirements
 2. Copy the env over and fill in the correct API information, encore user id and username
-3. run smoke_test.py to make sure the MCP is connected
 4. "python encore.py online" or "python encore.py offline"
 5. log in to your Last.fm account through the link provided, token will be stored after first log in
 
@@ -53,10 +52,17 @@ Embedding model:
 all-MiniLM-L6-v2, just like the chapter 7 example. Runs locally for free and fast enough in testing.
 
 ## How to run:
-- 1. Python -m pip install -r requirements.txt
-- 2. use .env.example and fill in the required information (ids and keys)
+- 1. python -m pip install -r requirements.txt
+- 2. use .env and fill in the required information (ids and keys)
 - 3. python build_kb.py #for the knowledge base
-- 4. python encore.py online #offline, --forget, or --now with the date, is also avaliable for testing
+  - Optional Extra - python -m pytest tests/unit = to check everything passes offline
+- 4. run the smoke_test to make sure the MCP is connected: python -m mcp_client.smoke_test
+- 5. python encore.py online #offline, --forget, or --now with the date, is also avaliable for testing
+
+## TAGS
+- --disable debate (or reflexion or validator) turns off one pattern
+- --resume <run_id>> continues a debate that stopped
+- --inject inject/server_down.json fakes a failure
 
 
 # Known limitations and misc. fixes
@@ -138,19 +144,3 @@ Cost:
 - changed the judges model to the cheap tier due to timeout issues.
 g -Path traces\session_20261206_171800.jsonl  -Pattern '"reflection'
 
-traces\session_20261206_171800.jsonl:26:{"ts": "2026-12-07T00:19:08.808023+00:00", 
-"session_id": "20261206_171800", "event": "reflection", "run_id": "c8853498", "agent": 
-"lastfm_curator", "stage": "propose_lastfm", "trigger": "resource", "failed_step": 
-"search_recordings({\"title\": \"Silverada\", \"artist\": \"Silverada\", \"limit\": 
-5})", "reflection": "[REFLECTION] MusicBrainz has no recording titled 
-\u201cSilverada\u201d by artist \u201cSilverada\u201d; retry with just the title and no 
-artist filter, or choose a different track from Pony Bradshaw or Tyler Childers.", 
-"count": 1}
-traces\session_20261206_171800.jsonl:39:{"ts": "2026-12-07T00:19:42.906521+00:00", 
-"session_id": "20261206_171800", "event": "reflection", "run_id": "c8853498", "agent": 
-"lastfm_curator", "stage": "propose_lastfm", "trigger": "resource", "failed_step": 
-"search_recordings({\"title\": \"Silverada\", \"artist\": \"\", \"limit\": 5})", 
-"reflection": "[REFLECTION] MusicBrainz has no recording titled \u201cSilverada\u201d 
-at all, even without an artist filter, so the title itself is invalid; abandon it and 
-search for a different track such as one by Tyler Childers, Sturgill Simpson, or Colter 
-Wall.", "count": 2}
