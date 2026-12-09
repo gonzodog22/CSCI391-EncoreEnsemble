@@ -136,10 +136,10 @@ Different recordings of the same song id: remove_playlist_item falls back onto t
 #### REFLEXION
 - Reflection can't see tool schemas, hindering the advice it can give
 - error label's are trusted highly, which can lead to answers like 20261207_100449
-#### Validator/playlist rewrite
+#### VALIDATOR/playlist rewrite
 - things can be made up with going back through after a final_answer
 - validator only runs on the main loop and not on the debate
-#### Main loop
+#### MAIN LOOP
 - Fatal MCP errors stop the whole request
 - There is no tool to list a playlist's tracks
 
