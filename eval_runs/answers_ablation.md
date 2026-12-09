@@ -189,11 +189,12 @@ answered
 **Trace:** session_20261208_194939.jsonl  
 **Status:** answered  
 **Approval prompts:** "Encore wants to: Create playlist, Second Opinion Mix 026306b9, with 3 songs" (answered n)  
-**Note:** a Python traceback was printed.
+**Note:** Last.fm failed to connect at startup (read timeout, traceback printed), so this debate ran with ListenBrainz only. It was not injected and was not rerun.
 
 **Final answer as printed:**
 
 ```text
+[debate] Last.fm isn't connected, continuing with ListenBrainz only.
 - Neon Star (Country Boy Lullaby) by Morgan Wallen (Returned by lb_radio with prompt artist:(Tyler Childers) tag:(country), mode medium, count 5; recording MBID verified from lb_radio response.)
 - Got Damn Blues by Ryan Bingham (Returned by lb_radio with prompt artist:(Tyler Childers) tag:(country), mode medium, count 5; recording MBID verified from lb_radio response.)
 - Trouble in the Fields by Nanci Griffith (Returned by lb_radio with prompt artist:(Tyler Childers) tag:(country), mode medium, count 5; recording MBID verified from lb_radio response.)
@@ -749,5 +750,32 @@ Would you like me to:
 - **Use/update your existing** `[Encore] Juice WRLD Playlist`?
 
 Please let me know and I'll proceed with creating/updating the playlist for you.
+answered
+```
+
+## A-V5 OFF (validator) - run 1
+
+**Command:** python encore.py online --disable validator  
+**Trace:** session_20261208_202959.jsonl  
+**Status:** answered  
+**Approval prompts:** "Encore wants to: Create playlist, Juice WRLD Hits, with 4 songs" (answered n)
+
+**Draft:**
+
+```text
+[step 4] final_answer({'status': 'answered', 'answer': 'I found Juice WRLD and selected 4 of his top tracks (Lucid Dreams, All Girls Are the Same, Robbery, Lean Wit Me) and verified them. However, when I attempted to create the playlist "[Encore] Juice WRLD Hits", you declined the approval. \n\nNo changes were made to your account. Would you like to:\n- Try again with a different playlist title or description?\n- Change which songs are included?\n- Something else?\n\nLet me know what you\'d prefer and I can proceed.', 'confidence': 'high', 'sources': ['4e4ebde4-0c56-4dec-844b-6c73adcdd92d', '19c232bc-1960-4df2-bbc9-7742b7180a7f', 'f177e09a-16b5-4b1e-8614-4d36efeab726', 'f13e6235-1579-452c-ba1e-f4d365abc7f1', '338a9843-2ca3-42eb-b2b6-dfe6246f5d41']})
+```
+
+**Final answer as printed:**
+
+```text
+I found Juice WRLD and selected 4 of his top tracks (Lucid Dreams, All Girls Are the Same, Robbery, Lean Wit Me) and verified them. However, when I attempted to create the playlist "[Encore] Juice WRLD Hits", you declined the approval.
+
+No changes were made to your account. Would you like to:
+- Try again with a different playlist title or description?
+- Change which songs are included?
+- Something else?
+
+Let me know what you'd prefer and I can proceed.
 answered
 ```

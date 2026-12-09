@@ -60,6 +60,7 @@ all-MiniLM-L6-v2, just like the chapter 7 example. Runs locally for free and fas
 - 5. python encore.py online #offline, --forget, or --now with the date, is also avaliable for testing
 
 ## TAGS
+- --forget (clears episodic memory/hot state)
 - --disable debate (or reflexion or validator) turns off one pattern
 - --resume <run_id>> continues a debate that stopped
 - --inject inject/server_down.json fakes a failure
