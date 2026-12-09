@@ -100,11 +100,11 @@ all-MiniLM-L6-v2, just like the chapter 7 example. Runs locally for free and fas
 - memory/
 - etc.
 
-## AI ASSISTANCE:
+### AI ASSISTANCE:
 - The tests, eval_runs, and some code fixes were co-created/ironed out using AI assistance.
 
-# LIMITATIONS:
-## Known limitations and misc. fixes - MIDTERM
+## LIMITATIONS:
+### Known limitations and misc. fixes - MIDTERM
 
 Known limitations:
 The router doesnt have the same context as the main model, so when asking a follow up question with little elaboration, it may not have the tools to execute.  - Fixed with previous message reinjection for the router.
@@ -121,24 +121,24 @@ Model Quirk: When implementing episodic memory, i noticed that the model wrote c
 
 Different recordings of the same song id: remove_playlist_item falls back onto the title now if it can't find the song with a specific id in a playlist.
 
-## Known limitations and misc. fixes - FINAL
+### Known limitations and misc. fixes - FINAL
 - My MCP server had a different login protocoll: had to add: token_endpoint_auth_method="none", to the payload
 
-# MCP (Last.fm) ALLOWLIST:
+## MCP (Last.fm) ALLOWLIST:
 get_similar_artists, get_similar_tracks, get_artist_info,
 get_track_info
 
-# REFLEXION:
+## REFLEXION:
 - Run 171800 = first reflexion success
 - Reflexions built off of eachother: the curator retried after taking advice from reflexion 1 but it failed again, so reflection 2 told the curator to abandon it; the accumulation worked. 
 - Reflexion was mediocre, it took 2 reflections because searching by title alone wasn't going to find the artist's name, which just exemplifies why reflections need to accumulate
 - Added reflexion to the main loop: helps with find_playlist and other functions that make repeated tool calls with bad arguments.
 
-# Testing:
+## Testing:
 - injection works, user sees a nice message instead of a written answer when 
 - server_down (disconnect), transient, crash, and max_steps injection worked and produced expected results.
 
-# Cost:
+## Cost:
 - changed the judges model to the cheap tier due to timeout issues.
 g -Path traces\session_20261206_171800.jsonl  -Pattern '"reflection'
 
