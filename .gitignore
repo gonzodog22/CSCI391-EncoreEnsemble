@@ -12,6 +12,7 @@ memory_examples/neo4j_data/
 memory_examples/.venv/
 .mcp_auth/
 checkpoints/
-
+memory_backup/
+memory_clean/
 test_validate.py
 test_reflect.py
